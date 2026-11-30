@@ -1,0 +1,137 @@
+"use client";
+
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import {
+  MOTION_KEY,
+  isMotionPref,
+  readStored,
+  subscribeToRootAttributes,
+  writeStored,
+  type MotionPref,
+} from "@/lib/prefs";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type MotionContextValue = {
+  enabled: boolean;
+  setEnabled: (next: boolean) => void;
+  /** Read at call time (a ref, not state): the instance only matters when scrolling. */
+  lenisRef: RefObject<Lenis | null>;
+};
+
+const MotionContext = createContext<MotionContextValue | null>(null);
+
+const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+
+const getMotionSnapshot = () => document.documentElement.dataset.motion !== "off";
+/* On the server (and during hydration) we assume motion OFF: components render their final,
+   fully readable state, and animations only kick in once the client confirms motion is allowed. */
+const getServerMotionSnapshot = () => false;
+
+function applyMotion(pref: MotionPref) {
+  document.documentElement.dataset.motion = pref;
+}
+
+/**
+ * Global motion switch.
+ * - Default: follows the OS `prefers-reduced-motion` setting (live).
+ * - The status-bar toggle stores an explicit choice, which then wins over the OS setting.
+ * - When enabled, starts Lenis smooth scrolling driven by GSAP's ticker, so Lenis and
+ *   ScrollTrigger share one animation frame loop and never drift apart.
+ */
+export function MotionProvider({ children }: { children: ReactNode }) {
+  const enabled = useSyncExternalStore(
+    subscribeToRootAttributes,
+    getMotionSnapshot,
+    getServerMotionSnapshot,
+  );
+  const lenisRef = useRef<Lenis | null>(null);
+
+  // Follow OS changes while the user hasn't made an explicit choice.
+  useEffect(() => {
+    const media = window.matchMedia(REDUCED_QUERY);
+    const onChange = () => {
+      if (!isMotionPref(readStored(MOTION_KEY))) applyMotion(media.matches ? "off" : "on");
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    const instance = new Lenis({ autoRaf: false, anchors: false });
+    const onTick = (time: number) => instance.raf(time * 1000); // gsap time is in seconds
+    instance.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0); // don't let gsap "catch up" after a tab switch: Lenis handles it
+    lenisRef.current = instance;
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      instance.destroy();
+      lenisRef.current = null;
+    };
+  }, [enabled]);
+
+  const setEnabled = useCallback((next: boolean) => {
+    const pref: MotionPref = next ? "on" : "off";
+    writeStored(MOTION_KEY, pref);
+    applyMotion(pref);
+  }, []);
+
+  const value = useMemo(() => ({ enabled, setEnabled, lenisRef }), [enabled, setEnabled]);
+
+  return <MotionContext.Provider value={value}>{children}</MotionContext.Provider>;
+}
+
+function useMotionContext() {
+  const ctx = useContext(MotionContext);
+  if (!ctx) throw new Error("Motion hooks must be used inside <MotionProvider>.");
+  return ctx;
+}
+
+/** `true` when animations may run. When `false`, render final states instantly. */
+export function useMotionEnabled() {
+  return useMotionContext().enabled;
+}
+
+export function useMotionToggle() {
+  const { enabled, setEnabled } = useMotionContext();
+  return { enabled, setEnabled, toggle: () => setEnabled(!enabled) };
+}
+
+/** Scrolls to an element: Lenis when motion is on, an instant jump when it's off. */
+export function useScrollTo() {
+  const { lenisRef } = useMotionContext();
+  return useCallback(
+    (target: HTMLElement) => {
+      const header = document.querySelector<HTMLElement>("[data-topbar]");
+      const offset = -(header?.offsetHeight ?? 0);
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.scrollTo(target, { offset });
+      } else {
+        const top = target.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({ top, behavior: "instant" });
+      }
+    },
+    [lenisRef],
+  );
+}

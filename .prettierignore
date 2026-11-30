@@ -1,0 +1,7 @@
+.next
+node_modules
+pnpm-lock.yaml
+design
+public
+CLAUDE.md
+AGENTS.md

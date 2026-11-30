@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Rayen Zalila — Software engineer",
+    "description": "Rayen Zalila, software engineer in Sousse, Tunisia. Web, mobile and data products, built end to end."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "stagesNav": "Compiler stages",
+    "statusBar": "Editor status",
+    "home": "Rayen Zalila, back to source",
+    "lineNumbers": "Line numbers"
+  },
+  "stages": {
+    "source": "source",
+    "lex": "lex",
+    "parse": "parse",
+    "compile": "compile",
+    "link": "link",
+    "run": "run"
+  },
+  "nav": {
+    "palette": "search / run",
+    "paletteLabel": "Open command palette (coming soon)",
+    "hire": "./hire --rayen"
+  },
+  "status": {
+    "position": "Ln {line}, Col {col}",
+    "encoding": "UTF-8",
+    "city": "Sousse",
+    "timeLabel": "Local time in Sousse",
+    "open": "open to opportunities",
+    "language": "Language",
+    "theme": {
+      "label": "Switch theme, current: {theme}",
+      "ink": "ink",
+      "paper": "paper"
+    },
+    "motion": {
+      "value": "motion: {state}",
+      "on": "on",
+      "off": "off"
+    }
+  },
+  "sections": {
+    "pending": "// stage pending: content compiles in a later build"
+  },
+  "footer": {
+    "exit": "exit 0",
+    "copyright": "© 2026 Rayen Zalila",
+    "built": "built with Next.js — compiled in Sousse",
+    "back": "back to source ↑"
+  }
+}

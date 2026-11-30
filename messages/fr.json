@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Rayen Zalila — Ingénieur logiciel",
+    "description": "Rayen Zalila, ingénieur logiciel à Sousse, en Tunisie. Des produits web, mobile et data, conçus de bout en bout."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu",
+    "stagesNav": "Étapes de compilation",
+    "statusBar": "Barre d'état de l'éditeur",
+    "home": "Rayen Zalila, retour à la source",
+    "lineNumbers": "Numéros de ligne"
+  },
+  "stages": {
+    "source": "source",
+    "lex": "lex",
+    "parse": "parse",
+    "compile": "compile",
+    "link": "link",
+    "run": "run"
+  },
+  "nav": {
+    "palette": "chercher / lancer",
+    "paletteLabel": "Ouvrir la palette de commandes (bientôt)",
+    "hire": "./hire --rayen"
+  },
+  "status": {
+    "position": "Ln {line}, Col {col}",
+    "encoding": "UTF-8",
+    "city": "Sousse",
+    "timeLabel": "Heure locale à Sousse",
+    "open": "ouvert aux opportunités",
+    "language": "Langue",
+    "theme": {
+      "label": "Changer de thème, actuel : {theme}",
+      "ink": "encre",
+      "paper": "papier"
+    },
+    "motion": {
+      "value": "anim : {state}",
+      "on": "on",
+      "off": "off"
+    }
+  },
+  "sections": {
+    "pending": "// étape en attente : le contenu sera compilé dans un prochain build"
+  },
+  "footer": {
+    "exit": "exit 0",
+    "copyright": "© 2026 Rayen Zalila",
+    "built": "fait avec Next.js — compilé à Sousse",
+    "back": "retour à la source ↑"
+  }
+}

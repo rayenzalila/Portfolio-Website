@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayen Zalila — portfolio layout reference (static mockup)</title>
+<!-- LAYOUT REFERENCE for Claude Code. Reproduce this structure exactly (section order,
+     components, hierarchy, copy placement). It is static: animations, interactions,
+     i18n and real fonts (Clash Display / General Sans) come from CLAUDE.md. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0E}
+a{color:#ECE9E2}a:hover{color:#FF4D2E}
+</style>
+</head>
+<body>
+<div style="background:#0C0C0E; color:#ECE9E2; font-family:Inter, sans-serif; min-height:100vh; background-image:linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg, #ffffff06 1px, transparent 1px); background-size:32px 32px; position:relative">
+
+<!-- NAV -->
+<header style="position:sticky; top:0; z-index:5; background:#0C0C0Ee6; border-bottom:1px solid #2A2A33; backdrop-filter:blur(6px)">
+<div style="max-width:1320px; margin:0 auto; padding:14px 40px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap">
+<a href="#source" style="font-family:'Geist Mono', monospace; font-size:16px; text-decoration:none; font-weight:500"><span style="color:#8A8794">&lt;</span>rz<span style="color:#FF4D2E">/</span><span style="color:#8A8794">&gt;</span></a>
+<nav aria-label="Compiler stages" style="display:flex; align-items:center; gap:6px; font-family:'Geist Mono', monospace; font-size:12px; flex-wrap:wrap">
+<a href="#source" style="text-decoration:none; padding:6px 10px; border:1px solid #FF4D2E; color:#FF4D2E; border-radius:999px">● 00 source</a>
+<span style="color:#2A2A33">──</span>
+<a href="#lex" style="text-decoration:none; padding:6px 10px; color:#8A8794">01 lex</a>
+<span style="color:#2A2A33">──</span>
+<a href="#parse" style="text-decoration:none; padding:6px 10px; color:#8A8794">02 parse</a>
+<span style="color:#2A2A33">──</span>
+<a href="#compile" style="text-decoration:none; padding:6px 10px; color:#8A8794">03 compile</a>
+<span style="color:#2A2A33">──</span>
+<a href="#link" style="text-decoration:none; padding:6px 10px; color:#8A8794">04 link</a>
+<span style="color:#2A2A33">──</span>
+<a href="#run" style="text-decoration:none; padding:6px 10px; color:#8A8794">05 run</a>
+</nav>
+<div style="display:flex; gap:10px; align-items:center">
+<button type="button" aria-label="Open command palette" style="font-family:'Geist Mono', monospace; font-size:12px; background:#141418; color:#8A8794; border:1px solid #2A2A33; border-radius:8px; padding:9px 12px; cursor:pointer">⌘K &nbsp;search / run</button>
+<a href="#run" style="font-family:'Geist Mono', monospace; font-size:12px; background:#FF4D2E; color:#0C0C0E; text-decoration:none; border-radius:8px; padding:10px 14px; font-weight:500">./hire --rayen</a>
+</div>
+</div>
+</header>
+
+<main style="max-width:1320px; margin:0 auto; padding:0 40px">
+
+<!-- 00 SOURCE / HERO -->
+<section id="source" style="padding:88px 0 72px; display:flex; flex-wrap:wrap; gap:56px; align-items:center">
+<div style="flex:999 1 560px; min-width:0">
+<p style="font-family:'Geist Mono', monospace; font-size:13px; color:#85828F; margin:0 0 24px">// 00 — source &nbsp;·&nbsp; software engineer · sousse, tunisia</p>
+<h1 style="font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(64px, 10vw, 152px); line-height:0.86; letter-spacing:-0.045em; margin:0">RAYEN<br>ZALILA<span style="color:#FF4D2E">_</span></h1>
+<p style="font-size:20px; line-height:1.5; color:#C9C5BD; max-width:520px; margin:32px 0 36px">Software engineer. I build products end-to-end — from the database schema to the last pixel of the interface.</p>
+<div style="display:flex; gap:12px; flex-wrap:wrap">
+<a href="#compile" style="background:#ECE9E2; color:#0C0C0E; text-decoration:none; padding:15px 22px; border-radius:10px; font-weight:600; font-size:15px">See the build artifacts →</a>
+<a href="#" style="border:1px solid #2A2A33; text-decoration:none; padding:15px 22px; border-radius:10px; font-size:15px; font-family:'Geist Mono', monospace">↓ cv.pdf &nbsp;<span style="color:#8A8794">EN / FR</span></a>
+</div>
+</div>
+
+<div style="flex:1 1 460px; min-width:0; background:#141418; border:1px solid #2A2A33; border-radius:14px; overflow:hidden; box-shadow:0 30px 80px #00000080">
+<div style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid #2A2A33; background:#1C1C22">
+<span style="width:10px; height:10px; border-radius:50%; background:#2A2A33"></span><span style="width:10px; height:10px; border-radius:50%; background:#2A2A33"></span><span style="width:10px; height:10px; border-radius:50%; background:#2A2A33"></span>
+<span style="margin-left:12px; font-family:'Geist Mono', monospace; font-size:12px; padding:4px 10px; background:#141418; border:1px solid #2A2A33; border-bottom-color:#FF4D2E; border-radius:6px 6px 0 0">rayen.zl</span>
+</div>
+<pre style="margin:0; padding:20px 18px; font-family:'Geist Mono', monospace; font-size:14px; line-height:1.85; white-space:pre-wrap; color:#ECE9E2"><span style="color:#4A4855">1 </span> <span style="color:#85828F">// software engineer · sousse, tn</span>
+<span style="color:#4A4855">2 </span> <span style="color:#B48CFF">let</span> engineer = <span style="color:#5EC8FF">Rayen.Zalila</span> {
+<span style="color:#4A4855">3 </span>   builds:  [<span style="color:#7FD48A">"web"</span>, <span style="color:#7FD48A">"mobile"</span>, <span style="color:#7FD48A">"data"</span>],
+<span style="color:#4A4855">4 </span>   stack:   React | Next | TypeScript | Node | PostgreSQL,
+<span style="color:#4A4855">5 </span>   age:     <span style="color:#FFB547">21</span>,
+<span style="color:#4A4855">6 </span>   status:  <span style="color:#7FD48A">"open to opportunities"</span>,
+<span style="color:#4A4855">7 </span> }
+<span style="color:#4A4855">8 </span> <span style="color:#5EC8FF">compile</span>(engineer)<span style="background:#FF4D2E; color:#FF4D2E">▍</span></pre>
+<div style="border-top:1px solid #2A2A33; padding:14px 18px; font-family:'Geist Mono', monospace; font-size:12px; line-height:1.9; color:#8A8794; background:#101013">
+<div>lexing ............ <span style="color:#7FD48A">ok</span></div>
+<div>parsing ........... <span style="color:#7FD48A">ok</span></div>
+<div>linking ........... <span style="color:#7FD48A">ok</span></div>
+<div style="color:#ECE9E2"><span style="color:#7FD48A">✓</span> compiled in 0.42s — scroll to run ↓</div>
+</div>
+</div>
+</section>
+
+<!-- STAGE DIVIDER -->
+<div aria-hidden="true" style="display:flex; align-items:center; gap:16px; font-family:'Geist Mono', monospace; font-size:12px; color:#85828F"><span style="color:#7FD48A">✓</span> source loaded<span style="flex:1; height:1px; background:#2A2A33"></span>next: lex</div>
+
+<!-- 01 LEX -->
+<section id="lex" style="padding:96px 0">
+<p style="font-family:'Geist Mono', monospace; font-size:13px; color:#85828F; margin:0 0 14px">// 01 — lex</p>
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:56px; letter-spacing:-0.03em; line-height:1; margin:0 0 40px">Who's behind the code.</h2>
+<div style="display:flex; flex-wrap:wrap; gap:40px">
+<div style="flex:999 1 560px; min-width:0">
+<div aria-hidden="true" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; font-family:'Geist Mono', monospace; font-size:13px">
+<span style="border:1px solid #2A2A33; border-radius:6px; padding:6px 10px"><span style="color:#85828F; font-size:10px">IDENT </span><span style="color:#5EC8FF">Rayen</span></span>
+<span style="border:1px solid #2A2A33; border-radius:6px; padding:6px 10px"><span style="color:#85828F; font-size:10px">KEYWORD </span><span style="color:#B48CFF">studies</span></span>
+<span style="border:1px solid #2A2A33; border-radius:6px; padding:6px 10px"><span style="color:#85828F; font-size:10px">STRING </span><span style="color:#7FD48A">"Génie Logiciel"</span></span>
+<span style="border:1px solid #2A2A33; border-radius:6px; padding:6px 10px"><span style="color:#85828F; font-size:10px">STRING </span><span style="color:#7FD48A">"Sousse"</span></span>
+<span style="border:1px solid #2A2A33; border-radius:6px; padding:6px 10px"><span style="color:#85828F; font-size:10px">FN </span><span style="color:#5EC8FF">ships()</span></span>
+<span style="border:1px solid #FF4D2E; border-radius:6px; padding:6px 10px; transform:translateY(-6px) rotate(-2deg); display:inline-block"><span style="color:#85828F; font-size:10px">NUMBER </span><span style="color:#FFB547">2027</span></span>
+<span style="border:1px dashed #2A2A33; border-radius:6px; padding:6px 10px; opacity:.5"><span style="color:#85828F; font-size:10px">COMMENT </span><span style="color:#85828F">// assembling…</span></span>
+</div>
+<p style="font-size:19px; line-height:1.65; color:#C9C5BD; margin:0 0 16px; max-width:640px">I'm <span style="color:#ECE9E2">Rayen</span>, a third-year Software Engineering student at École Polytechnique de Sousse. I've shipped a cross-platform mobile app in production, and I'm building my own product, Unilane, from schema to UI.</p>
+<p style="font-size:19px; line-height:1.65; color:#C9C5BD; margin:0; max-width:640px">I care about the parts users never see — error handling, data rules, performance — as much as the parts they do.</p>
+<button type="button" style="margin-top:24px; background:none; border:1px solid #2A2A33; color:#8A8794; font-family:'Geist Mono', monospace; font-size:12px; padding:9px 12px; border-radius:8px; cursor:pointer">↻ view as tokens</button>
+</div>
+<div style="flex:1 1 360px; min-width:0; border:1px solid #2A2A33; border-radius:12px; background:#141418; font-family:'Geist Mono', monospace; font-size:13px">
+<div style="padding:12px 16px; border-bottom:1px solid #2A2A33; color:#8A8794">symbol_table</div>
+<div style="padding:12px 16px; border-bottom:1px solid #1C1C22"><span style="color:#5EC8FF">location</span> <span style="color:#85828F">: str =</span> <span style="color:#7FD48A">"Sousse, TN"</span></div>
+<div style="padding:12px 16px; border-bottom:1px solid #1C1C22"><span style="color:#5EC8FF">degree</span> <span style="color:#85828F">: str =</span> <span style="color:#7FD48A">"Licence Génie Logiciel"</span></div>
+<div style="padding:12px 16px; border-bottom:1px solid #1C1C22"><span style="color:#5EC8FF">graduates</span> <span style="color:#85828F">: int =</span> <span style="color:#FFB547">2027</span></div>
+<div style="padding:12px 16px; border-bottom:1px solid #1C1C22"><span style="color:#5EC8FF">languages</span> <span style="color:#85828F">: str[] =</span> [<span style="color:#7FD48A">"ar"</span>, <span style="color:#7FD48A">"en"</span>, <span style="color:#7FD48A">"fr"</span>]</div>
+<div style="padding:12px 16px"><span style="color:#5EC8FF">status</span> <span style="color:#85828F">: str =</span> <span style="color:#FF4D2E">"open to opportunities"</span></div>
+</div>
+</div>
+</section>
+
+<!-- 02 PARSE -->
+<section id="parse" style="padding:96px 0; border-top:1px solid #2A2A33">
+<p style="font-family:'Geist Mono', monospace; font-size:13px; color:#85828F; margin:0 0 14px">// 02 — parse</p>
+<div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:48px">
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:56px; letter-spacing:-0.03em; line-height:1; margin:0">The stack, as a syntax tree.</h2>
+<p style="font-family:'Geist Mono', monospace; font-size:12px; color:#8A8794; margin:0">hover a node → see where it was used</p>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start">
+<div style="flex:999 1 640px; min-width:0">
+<div style="display:flex; justify-content:center"><div style="font-family:'Geist Mono', monospace; font-size:13px; border:1px solid #ECE9E2; border-radius:8px; padding:10px 18px"><span style="color:#85828F; font-size:10px">PROGRAM </span>rayen</div></div>
+<div aria-hidden="true" style="width:1px; height:28px; background:#2A2A33; margin:0 auto"></div>
+<div style="height:1px; background:#2A2A33; margin:0 8%"></div>
+<div style="display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:12px; font-family:'Geist Mono', monospace; font-size:12px">
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:1px; height:22px; background:#2A2A33"></span><span style="border:1px solid #B48CFF; color:#B48CFF; border-radius:6px; padding:7px 8px">Frontend</span><span style="color:#C9C5BD">React</span><span style="color:#C9C5BD">Next.js</span><span style="color:#C9C5BD">TypeScript</span><span style="color:#C9C5BD">Tailwind</span></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:1px; height:22px; background:#2A2A33"></span><span style="border:1px solid #B48CFF; color:#B48CFF; border-radius:6px; padding:7px 8px">Mobile</span><span style="color:#C9C5BD">React Native</span><span style="color:#C9C5BD">Expo</span></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:1px; height:22px; background:#FF4D2E"></span><span style="border:1px solid #FF4D2E; color:#FF4D2E; border-radius:6px; padding:7px 8px">Backend</span><span style="color:#C9C5BD">Node / Express</span><span style="color:#0C0C0E; background:#FF4D2E; border-radius:4px; padding:3px 6px">Supabase</span><span style="color:#C9C5BD">PHP</span></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:1px; height:22px; background:#2A2A33"></span><span style="border:1px solid #B48CFF; color:#B48CFF; border-radius:6px; padding:7px 8px">Data</span><span style="color:#C9C5BD">PostgreSQL</span><span style="color:#C9C5BD">MySQL</span><span style="color:#C9C5BD">Oracle</span><span style="color:#C9C5BD">Power BI</span></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:1px; height:22px; background:#2A2A33"></span><span style="border:1px solid #B48CFF; color:#B48CFF; border-radius:6px; padding:7px 8px">Quality</span><span style="color:#C9C5BD">Software testing</span><span style="color:#C9C5BD">Selenium</span><span style="color:#C9C5BD">UML</span></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:8px"><span style="width:1px; height:22px; background:#2A2A33"></span><span style="border:1px solid #B48CFF; color:#B48CFF; border-radius:6px; padding:7px 8px">Scripting</span><span style="color:#C9C5BD">Python</span><span style="color:#C9C5BD">pandas</span></div>
+</div>
+</div>
+<aside style="flex:1 1 280px; min-width:0; border:1px solid #FF4D2E; border-radius:12px; padding:18px; background:#141418">
+<p style="font-family:'Geist Mono', monospace; font-size:11px; color:#8A8794; margin:0 0 6px">node: Backend › Supabase</p>
+<p style="font-family:'Space Grotesk', sans-serif; font-size:22px; margin:0 0 14px">used in 1 artifact</p>
+<a href="#compile" style="display:block; text-decoration:none; border:1px solid #2A2A33; border-radius:8px; padding:12px; font-size:14px">Freeness mobile app →<br><span style="color:#8A8794; font-size:12px; font-family:'Geist Mono', monospace">auth · storage · community data</span></a>
+</aside>
+</div>
+</section>
+
+<!-- 03 COMPILE -->
+<section id="compile" style="padding:96px 0; border-top:1px solid #2A2A33">
+<p style="font-family:'Geist Mono', monospace; font-size:13px; color:#85828F; margin:0 0 14px">// 03 — compile</p>
+<div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:36px">
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:56px; letter-spacing:-0.03em; line-height:1; margin:0">Build artifacts.</h2>
+<div style="display:flex; gap:8px; flex-wrap:wrap; font-family:'Geist Mono', monospace; font-size:12px">
+<button type="button" style="background:#ECE9E2; color:#0C0C0E; border:0; border-radius:999px; padding:9px 14px">all</button>
+<button type="button" style="background:none; color:#C9C5BD; border:1px solid #2A2A33; border-radius:999px; padding:9px 14px">web</button>
+<button type="button" style="background:none; color:#C9C5BD; border:1px solid #2A2A33; border-radius:999px; padding:9px 14px">mobile</button>
+<button type="button" style="background:none; color:#C9C5BD; border:1px solid #2A2A33; border-radius:999px; padding:9px 14px">data</button>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px">
+
+<article style="border:1px solid #FF4D2E; border-radius:14px; background:#141418; overflow:hidden">
+<div style="font-family:'Geist Mono', monospace; font-size:11px; padding:12px 16px; border-bottom:1px solid #2A2A33; display:flex; justify-content:space-between; color:#8A8794"><span>artifact: freeness-mobile</span><span style="color:#7FD48A">✓ shipped</span></div>
+<div style="height:3px; background:linear-gradient(90deg, #FF4D2E 64%, #2A2A33 64%)"></div>
+<div style="height:220px; background:repeating-linear-gradient(135deg, #1C1C22 0 12px, #18181D 12px 24px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-size:72px; color:#2E2E37">FR</div>
+<div style="padding:20px">
+<p style="font-family:'Geist Mono', monospace; font-size:11px; color:#85828F; margin:0 0 8px">target: android · ios &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; intern</p>
+<h3 style="font-family:'Space Grotesk', sans-serif; font-size:26px; margin:0 0 8px">Freeness mobile app</h3>
+<p style="color:#C9C5BD; line-height:1.55; margin:0 0 16px; font-size:15px">Mobile and web app for a Tunisian recruitment platform: onboarding, community feed and CV builder.</p>
+<div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'Geist Mono', monospace; font-size:11px; margin-bottom:18px"><span style="color:#5EC8FF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">React Native</span><span style="color:#5EC8FF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">Expo</span><span style="color:#B48CFF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">Supabase</span><span style="color:#FFB547; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">TypeScript</span></div>
+<a href="#" style="font-family:'Geist Mono', monospace; font-size:13px; color:#FF4D2E; text-decoration:none">read the build log →</a>
+</div>
+</article>
+
+<article style="border:1px solid #2A2A33; border-radius:14px; background:#141418; overflow:hidden">
+<div style="font-family:'Geist Mono', monospace; font-size:11px; padding:12px 16px; border-bottom:1px solid #2A2A33; display:flex; justify-content:space-between; color:#8A8794"><span>artifact: unilane</span><span style="color:#FFB547">◐ in build</span></div>
+<div style="height:220px; background:radial-gradient(circle at 1px 1px, #2A2A33 1px, transparent 0) 0 0/16px 16px, #18181D; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-size:72px; color:#2E2E37">UL</div>
+<div style="padding:20px">
+<p style="font-family:'Geist Mono', monospace; font-size:11px; color:#85828F; margin:0 0 8px">target: web &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; founder & dev</p>
+<h3 style="font-family:'Space Grotesk', sans-serif; font-size:26px; margin:0 0 8px">Unilane</h3>
+<p style="color:#C9C5BD; line-height:1.55; margin:0 0 16px; font-size:15px">A study-abroad copilot for Tunisian students: a clear, step-by-step path from local documents to visa.</p>
+<div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'Geist Mono', monospace; font-size:11px; margin-bottom:18px"><span style="color:#5EC8FF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">Next.js</span><span style="color:#B48CFF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">Express</span><span style="color:#B48CFF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">PostgreSQL · RLS</span></div>
+<a href="#" style="font-family:'Geist Mono', monospace; font-size:13px; color:#FF4D2E; text-decoration:none">read the build log →</a>
+</div>
+</article>
+
+<article style="border:1px solid #2A2A33; border-radius:14px; background:#141418; overflow:hidden">
+<div style="font-family:'Geist Mono', monospace; font-size:11px; padding:12px 16px; border-bottom:1px solid #2A2A33; display:flex; justify-content:space-between; color:#8A8794"><span>artifact: vitanova</span><span style="color:#7FD48A">✓ shipped</span></div>
+<div style="height:220px; background:repeating-linear-gradient(0deg, #1C1C22 0 1px, #18181D 1px 18px); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-size:72px; color:#2E2E37">VN</div>
+<div style="padding:20px">
+<p style="font-family:'Geist Mono', monospace; font-size:11px; color:#85828F; margin:0 0 8px">target: web &nbsp;·&nbsp; full-stack</p>
+<h3 style="font-family:'Space Grotesk', sans-serif; font-size:26px; margin:0 0 8px">Vitanova</h3>
+<p style="color:#C9C5BD; line-height:1.55; margin:0 0 16px; font-size:15px">A French-language e-commerce store for natural supplements, built without frameworks.</p>
+<div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'Geist Mono', monospace; font-size:11px; margin-bottom:18px"><span style="color:#B48CFF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">PHP</span><span style="color:#B48CFF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">MySQL</span><span style="color:#5EC8FF; border:1px solid #2A2A33; padding:4px 8px; border-radius:4px">JavaScript</span></div>
+<a href="#" style="font-family:'Geist Mono', monospace; font-size:13px; color:#FF4D2E; text-decoration:none">read the build log →</a>
+</div>
+</article>
+</div>
+
+<p style="font-family:'Geist Mono', monospace; font-size:12px; color:#85828F; margin:48px 0 12px">// other artifacts</p>
+<div style="font-family:'Geist Mono', monospace; font-size:14px; border-top:1px solid #2A2A33">
+<a href="#" style="display:grid; grid-template-columns:2fr 1fr 2fr 60px; gap:16px; padding:16px 0; border-bottom:1px solid #2A2A33; text-decoration:none"><span>bi-pipeline</span><span style="color:#8A8794">data</span><span style="color:#8A8794">MariaDB · Power BI</span><span style="color:#8A8794; text-align:right">→</span></a></div>
+</section>
+
+<!-- 04 LINK -->
+<section id="link" style="padding:96px 0; border-top:1px solid #2A2A33">
+<p style="font-family:'Geist Mono', monospace; font-size:13px; color:#85828F; margin:0 0 14px">// 04 — link</p>
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:56px; letter-spacing:-0.03em; line-height:1; margin:0 0 12px">git log --experience</h2>
+<p style="color:#8A8794; margin:0 0 44px; font-size:16px">Roles run in parallel branches. Click a commit for the full diff.</p>
+<div style="font-family:'Geist Mono', monospace; font-size:14px">
+
+<div style="display:grid; grid-template-columns:90px 110px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid #1C1C22">
+<div style="display:flex; gap:14px; justify-content:center"><span style="width:12px; height:12px; border-radius:50%; border:2px solid #7FD48A; margin-top:4px"></span><span style="width:12px; height:12px; border-radius:50%; background:#5EC8FF; margin-top:4px"></span><span style="width:2px; height:100%; background:#B48CFF"></span></div>
+<div><span style="color:#FFB547">a3f9c21</span><br><span style="color:#85828F; font-size:12px">Oct 2026 → now</span></div>
+<div><span style="color:#ECE9E2">Business Development Manager</span> <span style="color:#8A8794">@ Freeness.tn</span> <span style="font-size:11px; border:1px solid #2A2A33; padding:2px 6px; border-radius:4px; color:#7FD48A">HEAD</span><div style="margin-top:8px; color:#7FD48A; font-size:13px">+ part-time, alongside final year</div></div>
+</div>
+
+<div style="display:grid; grid-template-columns:90px 110px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid #1C1C22; background:#141418">
+<div style="display:flex; gap:14px; justify-content:center"><span style="width:2px; background:#7FD48A"></span><span style="width:12px; height:12px; border-radius:50%; background:#5EC8FF; margin-top:4px"></span><span style="width:2px; background:#B48CFF"></span></div>
+<div><span style="color:#FFB547">7e10b4d</span><br><span style="color:#85828F; font-size:12px">Jun → Sep 2026</span></div>
+<div><span style="color:#ECE9E2">Frontend Development Intern</span> <span style="color:#8A8794">@ Freeness.tn</span> <span style="font-size:11px; border:1px solid #FF4D2E; padding:2px 6px; border-radius:4px; color:#FF4D2E">tag: v1.0-shipped</span>
+<div style="margin-top:8px; color:#7FD48A; font-size:13px; line-height:1.8">+ built the Android/iOS app: onboarding, community, CV builder<br>+ redesigned web community and onboarding</div>
+<div style="color:#FFB547; font-size:13px">~ fixed Netlify deploy previews in a monorepo</div></div>
+</div>
+
+<div style="display:grid; grid-template-columns:90px 110px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid #1C1C22">
+<div style="display:flex; gap:14px; justify-content:center"><span style="width:2px; background:#7FD48A"></span><span style="width:14px"></span><span style="width:12px; height:12px; border-radius:50%; background:#B48CFF; margin-top:4px"></span></div>
+<div><span style="color:#FFB547">c52e8a0</span><br><span style="color:#85828F; font-size:12px">Aug 2025 → Dec 2026</span></div>
+<div><span style="color:#ECE9E2">Team Leader iGV · OC President · OCVP Marketing</span> <span style="color:#8A8794">@ AIESEC Hadrumet</span><div style="margin-top:8px; color:#7FD48A; font-size:13px">+ led a team of 5; organizing committee of 15</div></div>
+</div>
+
+<div style="display:grid; grid-template-columns:90px 110px 1fr; gap:20px; padding:20px 0">
+<div style="display:flex; gap:14px; justify-content:center"><span style="width:12px; height:12px; border-radius:50%; background:#7FD48A; margin-top:4px"></span><span style="width:14px"></span><span style="width:14px"></span></div>
+<div><span style="color:#FFB547">0d1e2f3</span><br><span style="color:#85828F; font-size:12px">→ 2027</span></div>
+<div><span style="color:#ECE9E2">Licence en Génie Logiciel</span> <span style="color:#8A8794">@ École Polytechnique de Sousse</span> <span style="font-size:11px; border:1px solid #2A2A33; padding:2px 6px; border-radius:4px; color:#8A8794">main</span></div>
+</div>
+</div>
+</section>
+
+<!-- 05 RUN -->
+<section id="run" style="padding:96px 0 120px; border-top:1px solid #2A2A33">
+<p style="font-family:'Geist Mono', monospace; font-size:13px; color:#85828F; margin:0 0 14px">// 05 — run</p>
+<h2 style="font-family:'Space Grotesk', sans-serif; font-size:clamp(56px, 7vw, 104px); letter-spacing:-0.04em; line-height:0.95; margin:0 0 48px">Let's run something<br>together<span style="color:#FF4D2E">.</span></h2>
+<div style="display:flex; flex-wrap:wrap; gap:32px">
+<form style="flex:999 1 560px; min-width:0; background:#141418; border:1px solid #2A2A33; border-radius:14px; padding:24px; font-family:'Geist Mono', monospace; font-size:14px; line-height:2">
+<div style="color:#8A8794">visitor@rayen.dev:~$ <span style="color:#ECE9E2">./rayen --hire</span></div>
+<label style="display:flex; gap:10px; align-items:center"><span style="color:#5EC8FF; min-width:110px">? name</span><input value="Amira Ben Salah" style="flex:1; background:none; border:0; border-bottom:1px solid #2A2A33; color:#ECE9E2; font:inherit; padding:4px 0"></label>
+<label style="display:flex; gap:10px; align-items:center"><span style="color:#5EC8FF; min-width:110px">? email</span><input value="amira@company.tn" style="flex:1; background:none; border:0; border-bottom:1px solid #2A2A33; color:#ECE9E2; font:inherit; padding:4px 0"></label>
+<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap"><span style="color:#5EC8FF; min-width:110px">? type</span><span style="color:#0C0C0E; background:#FF4D2E; padding:0 8px; border-radius:4px">freelance project</span><span style="color:#8A8794">job</span><span style="color:#8A8794">internship</span><span style="color:#8A8794">collaboration</span><span style="color:#8A8794">other</span></div>
+<label style="display:flex; gap:10px; align-items:flex-start"><span style="color:#5EC8FF; min-width:110px">? message</span><textarea rows="2" style="flex:1; background:none; border:0; border-bottom:1px solid #2A2A33; color:#ECE9E2; font:inherit; resize:none; padding:4px 0">We have a web app idea and would love to talk…</textarea></label>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; gap:12px">
+<button type="button" style="background:none; border:0; color:#8A8794; font:inherit; font-size:12px; text-decoration:underline; cursor:pointer">use classic form</button>
+<button type="submit" style="background:#FF4D2E; color:#0C0C0E; border:0; border-radius:8px; padding:12px 18px; font:inherit; font-weight:500; cursor:pointer">↵ execute</button>
+</div>
+</form>
+<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:12px; font-family:'Geist Mono', monospace; font-size:14px">
+<button type="button" style="text-align:left; background:#141418; border:1px solid #2A2A33; color:#ECE9E2; border-radius:10px; padding:16px; font:inherit; cursor:pointer">rayenzalila@gmail.com <span style="float:right; color:#8A8794">copy ⧉</span></button>
+<a href="#" style="border:1px solid #2A2A33; border-radius:10px; padding:16px; text-decoration:none">LinkedIn <span style="float:right; color:#8A8794">↗</span></a>
+<a href="#" style="border:1px solid #2A2A33; border-radius:10px; padding:16px; text-decoration:none">GitHub <span style="float:right; color:#8A8794">↗</span></a>
+<a href="#" style="border:1px solid #2A2A33; border-radius:10px; padding:16px; text-decoration:none">cv.pdf — EN / FR <span style="float:right; color:#8A8794">↓</span></a>
+<p style="color:#7FD48A; font-size:13px; margin:8px 0 0">● open to opportunities</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="border-top:1px solid #2A2A33; padding:28px 40px 72px; max-width:1320px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'Geist Mono', monospace; font-size:12px; color:#8A8794">
+<span><span style="color:#7FD48A">exit 0</span> &nbsp;·&nbsp; © 2026 Rayen Zalila</span>
+<span>built with Next.js — compiled in Sousse</span>
+<a href="#source" style="color:#8A8794">back to source ↑</a>
+</footer>
+
+<!-- STATUS BAR -->
+<div role="status" style="position:sticky; bottom:0; z-index:5; background:#141418; border-top:1px solid #2A2A33; font-family:'Geist Mono', monospace; font-size:11px; color:#8A8794">
+<div style="padding:8px 20px; display:flex; gap:20px; align-items:center; flex-wrap:wrap">
+<span style="background:#FF4D2E; color:#0C0C0E; padding:2px 8px; border-radius:3px">00 SOURCE</span>
+<span>Ln 1, Col 1</span>
+<span>UTF-8</span>
+<span>Sousse 21:20</span>
+<span style="flex:1"></span>
+<span style="color:#7FD48A">● open to opportunities</span>
+<button type="button" style="background:none; border:0; color:#ECE9E2; font:inherit; cursor:pointer">EN <span style="color:#8A8794">/ FR</span></button>
+<button type="button" style="background:none; border:0; color:#8A8794; font:inherit; cursor:pointer">◐ ink</button>
+<button type="button" style="background:none; border:0; color:#8A8794; font:inherit; cursor:pointer">motion: on</button>
+</div>
+</div>
+
+</div>
+</body>
+</html>
