@@ -44,7 +44,7 @@ export const ProfileSchema = z.object({
   /** Spoken languages. `code` is ISO 639-1; labels are translated in messages/ (lex.languages). */
   languages: z.array(
     z.object({
-      code: z.enum(["ar", "fr", "en"]),
+      code: z.enum(["ar", "en", "fr"]),
       level: z.enum(["native", "fluent", "intermediate", "basic"]),
     }),
   ),
@@ -88,7 +88,7 @@ export const profile = ProfileSchema.parse({
     ],
     fr: [
       "Je suis Rayen, 21 ans, étudiant en troisième année de Génie Logiciel à l'École Polytechnique de Sousse, diplôme prévu en 2027.",
-      "J'aime prendre un produit en main de bout en bout — base de données, API, interface — et transformer un besoin flou en quelque chose de fiable, que les gens utilisent vraiment. J'ai développé l'application mobile Freeness pour Android et iOS, et je construis mon propre produit, Unilane, du schéma à l'interface.",
+      "J'aime porter un produit de bout en bout — base de données, API, interface — et transformer un besoin flou en quelque chose de fiable, que les gens utilisent vraiment. J'ai développé l'application mobile Freeness pour Android et iOS, et je construis mon propre produit, Unilane, du schéma à l'interface.",
       "La suite : d'autres produits full-stack, et un master en Europe.",
     ],
   },
@@ -98,9 +98,10 @@ export const profile = ProfileSchema.parse({
     graduationYear: 2027,
   },
   languages: [
+    // Ordered by level: shown in this order in the symbol table.
     { code: "ar", level: "native" },
-    { code: "fr", level: "intermediate" },
     { code: "en", level: "fluent" },
+    { code: "fr", level: "intermediate" },
   ],
   contact: {
     email: "rayenzalila@gmail.com",

@@ -47,7 +47,7 @@ export const LEX_TOKENS: Record<"en" | "fr", LexTokens> = {
       ...shared,
       développé: { type: "KEYWORD" },
       construis: { type: "KEYWORD" },
-      prendre: { type: "FN", display: "prendre()" },
+      porter: { type: "FN", display: "porter()" },
       transformer: { type: "FN", display: "transformer()" },
     },
     legend,
