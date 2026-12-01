@@ -219,15 +219,6 @@
   animation: rz-failsafe 0.3s 2.5s forwards;
 }
 
-/* The ≥12vw name outgrows the 1320px column above ~1500px: there, the hero alone widens to
-   90rem (negative margins; below 1320px --hero-w equals the column, so they resolve to 0). */
-@media (width >= 64rem) {
-  .rz-hero-breakout {
-    --hero-w: max(100%, min(100vw - 5rem, 90rem));
-    margin-inline: calc((100% - var(--hero-w)) / 2);
-  }
-}
-
 @keyframes rz-blink {
   50% {
     opacity: 0;

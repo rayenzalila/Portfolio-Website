@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { StageLink } from "@/components/chrome/StageLink";
-import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { useLenisRef, useMotionEnabled } from "@/components/motion/MotionProvider";
 import { CodeView } from "./CodeView";
 import type { HeroSource } from "./source";
 
@@ -48,17 +48,33 @@ export function HeroStage({
 }) {
   const t = useTranslations("hero");
   const enabled = useMotionEnabled();
+  const lenisRef = useLenisRef();
   const rootRef = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState<Run | null>(null);
+  /* Both sequences play once per page load. These refs survive motion toggles and
+     breakpoint changes; only a refresh (a new mount) resets them. */
+  const typedOnceRef = useRef(false);
+  const lockedRef = useRef(false);
 
   // Motion off (and the server render) always shows the finished state.
   const live = enabled ? run : null;
   const typed = live?.typed ?? source.length;
   const logShown = live?.log ?? LOG_ROWS;
 
+  /* ── 0. A refresh starts at the top (scroll restoration is off, see prefs.ts), unless the
+     URL targets a #section: then the hero skips straight to its finished state. ── */
+  useLayoutEffect(() => {
+    if (window.location.hash.length > 1) {
+      typedOnceRef.current = true;
+      lockedRef.current = true;
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
   /* ── 1. Load sequence: type rayen.zl, then stream the build log. Any key/click skips it. ── */
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || typedOnceRef.current) return;
     const total = source.length;
     const typeMs = Math.min(TYPE_MS_MAX, total * 5);
     const logAt = LOG_DELAYS_MS.map((d) => typeMs + d);
@@ -68,9 +84,13 @@ export function HeroStage({
     const stop = () => {
       cancelAnimationFrame(raf);
       SKIP_EVENTS.forEach((e) => window.removeEventListener(e, finish));
+      // Once a frame has actually played, it counts as played (React's dev double-mount
+      // cleans up before the first frame, so it still gets its real run).
+      if (t0) typedOnceRef.current = true;
     };
     function finish() {
       stop();
+      typedOnceRef.current = true;
       setRun(null);
     }
     const tick = (now: number) => {
@@ -91,7 +111,7 @@ export function HeroStage({
      [data-hero="ssr"]) so the full code never flashes before being "typed". */
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (root && (run || !enabled)) root.dataset.hero = "live";
+    if (root && (run || !enabled || typedOnceRef.current)) root.dataset.hero = "live";
   }, [run, enabled]);
 
   /* ── 2. Scroll choreography (desktop) / simple entrance (mobile). ── */
@@ -107,9 +127,29 @@ export function HeroStage({
       word: q(`[data-hero-word="${k}"]`),
       token: q(`[data-name="${k}"]`),
     }));
+
+    /** The finished layout: giant name, subtitle + CTAs, editor dimmed in its column. */
+    const applyFinal = () => {
+      gsap.set(editor, { x: 0, scale: 0.94, opacity: 0.45 });
+      gsap.set(
+        words.map((w) => w.token),
+        { opacity: 0.15 },
+      );
+      gsap.set(
+        words.map((w) => w.word),
+        { x: 0, y: 0, scale: 1, opacity: 1 },
+      );
+      gsap.set(reveals, { opacity: 1, y: 0 });
+    };
+
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 1024px)", () => {
+    mm.add("(min-width: 1024px)", (context) => {
+      if (lockedRef.current) {
+        applyFinal();
+        return;
+      }
+
       /* Where each name token sits at progress 0: its layout position inside the editor,
          passed through the editor's start transform (centred + scaled, origin = centre).
          Computed from layout boxes, so it's correct whatever the current scroll/transform. */
@@ -135,9 +175,47 @@ export function HeroStage({
         return { dx, flights };
       };
 
+      /* Lock: once the sequence has finished AND the visitor is past the pin, the trigger is
+         killed for good. kill(true) unpins and removes the pin spacer (and resets the
+         timeline), so we re-apply the final state and shift the scroll up by exactly the
+         spacer's height: the content under the viewport doesn't move by a single pixel. */
+      let lockQueued = false;
+      const lock = () => {
+        const st = tl.scrollTrigger;
+        if (!st || lockedRef.current) return;
+        lockedRef.current = true;
+        const pinDistance = st.end - st.start;
+        const lenis = lenisRef.current;
+        const y = lenis ? lenis.animatedScroll : window.scrollY;
+        // A smooth scroll still in flight (wheel inertia, a rail link): keep its destination.
+        const target = lenis?.isScrolling === "smooth" ? lenis.targetScroll : null;
+
+        st.kill(true);
+        tl.kill();
+        context.add(applyFinal);
+
+        if (lenis) {
+          lenis.resize();
+          lenis.scrollTo(y - pinDistance, { immediate: true, force: true });
+          if (target !== null) lenis.scrollTo(target - pinDistance, { force: true });
+        } else {
+          window.scrollTo(0, y - pinDistance);
+        }
+        ScrollTrigger.refresh();
+      };
+      const maybeLock = () => {
+        const st = tl.scrollTrigger;
+        if (lockQueued || !st || st.progress < 1 || tl.progress() < 1) return;
+        lockQueued = true;
+        // Next frame: never kill a trigger from inside its own update.
+        requestAnimationFrame(lock);
+      };
+
       const header = document.querySelector<HTMLElement>("[data-topbar]");
       const tl = gsap.timeline({
         defaults: { ease: "none" },
+        // The scrub catches up after the scroll: lock when both have reached the end.
+        onComplete: maybeLock,
         scrollTrigger: {
           trigger: section,
           start: () => `top ${header?.offsetHeight ?? 0}px`,
@@ -145,6 +223,7 @@ export function HeroStage({
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
+          onLeave: maybeLock,
         },
       });
 
@@ -155,14 +234,14 @@ export function HeroStage({
         { x: 0, scale: 0.94, opacity: 0.45, ease: "power2.inOut", duration: 1 },
         0,
       );
-      // The name tokens detach: a ghost stays in the code…
+      // The name tokens detach: a ghost stays in the code...
       tl.fromTo(
         words.map((w) => w.token),
         { opacity: 1 },
         { opacity: 0.15, duration: 0.15 },
         0.02,
       );
-      // …while the real words fly and scale into the <h1>.
+      // ...while the real words fly and scale into the <h1>.
       words.forEach(({ word }, i) => {
         tl.fromTo(
           word,
@@ -183,11 +262,11 @@ export function HeroStage({
         0.6,
       );
 
-      // Keyboard users tabbing to a CTA before the sequence ends: jump to the end of it.
+      // Keyboard users tabbing to a CTA before the sequence ends: jump past it (it then locks).
       const onFocusIn = (event: FocusEvent) => {
         const st = tl.scrollTrigger;
         if (st && st.progress < 1 && reveals.some((r) => r.contains(event.target as Node))) {
-          st.scroll(st.end);
+          st.scroll(st.end + 1);
         }
       };
       root.addEventListener("focusin", onFocusIn);
@@ -195,7 +274,10 @@ export function HeroStage({
     });
 
     mm.add("(max-width: 1023.98px)", () => {
-      // Mobile: no pin, no flight, just a short fade/slide in.
+      // Already played (or locked on desktop): the plain layout is the final state here.
+      if (lockedRef.current) return;
+      // Mobile: no pin, no flight, just a short fade/slide in, once.
+      lockedRef.current = true;
       gsap.fromTo(
         [...words.map((w) => w.word), ...reveals],
         { opacity: 0, y: 28 },
@@ -207,7 +289,7 @@ export function HeroStage({
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => mm.revert();
-  }, [enabled]);
+  }, [enabled, lenisRef]);
 
   const typing = live !== null;
 
@@ -215,10 +297,12 @@ export function HeroStage({
     <div
       ref={rootRef}
       data-hero="ssr"
-      className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,33rem)]"
+      className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]"
     >
-      <div className="min-w-0">
-        <h1 className="relative z-10 font-display text-[clamp(56px,21vw,128px)] leading-[0.86] font-semibold tracking-[-0.045em] whitespace-nowrap uppercase lg:text-[min(12vw,232px,25svh)]">
+      {/* The name column is a size container: the name is capped at 25cqi so "ZALILA_"
+          (about 3.8em wide) fills at most ~95% of it and never reaches the editor. */}
+      <div className="[container-type:inline-size] min-w-0">
+        <h1 className="relative z-10 font-display text-[min(21vw,128px,25cqi)] leading-[0.86] font-semibold tracking-[-0.045em] whitespace-nowrap uppercase lg:text-[min(12vw,232px,25svh,25cqi)]">
           <span data-hero-word="first" className="inline-block">
             {firstName}
           </span>

@@ -29,24 +29,18 @@ export async function Hero() {
     status: tStatus("open"),
   });
 
-  /* The name is ≥12vw, which outgrows the 1320px page column above ~1500px. On wide screens
-     the hero alone breaks out to 90rem so the giant name and the editor both fit side by side.
-     The breakout lives on a wrapper: the section itself gets pinned, and GSAP's pin spacer
-     would otherwise re-measure it and drop the negative margins. */
   return (
-    <div className="rz-hero-breakout">
-      <SectionShell
-        stage={STAGES[0]}
-        labelSuffix={label}
-        className="flex flex-col justify-center pt-14 pb-16 sm:pt-20 lg:min-h-[calc(100svh-var(--header-h)-2.25rem)] lg:pt-16"
-      >
-        <HeroStage
-          source={source}
-          firstName={profile.firstName}
-          lastName={profile.lastName}
-          cvMenu={<CvMenu locale={locale} />}
-        />
-      </SectionShell>
-    </div>
+    <SectionShell
+      stage={STAGES[0]}
+      labelSuffix={label}
+      className="flex flex-col justify-center pt-14 pb-16 sm:pt-20 lg:min-h-[calc(100svh-var(--header-h)-2.25rem)] lg:pt-16"
+    >
+      <HeroStage
+        source={source}
+        firstName={profile.firstName}
+        lastName={profile.lastName}
+        cvMenu={<CvMenu locale={locale} />}
+      />
+    </SectionShell>
   );
 }

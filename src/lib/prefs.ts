@@ -15,8 +15,10 @@ export const MOTION_KEY = "rz-motion";
 export const isTheme = (v: unknown): v is Theme => v === "ink" || v === "paper";
 export const isMotionPref = (v: unknown): v is MotionPref => v === "on" || v === "off";
 
-/** Runs in <head> before the body is parsed. Keep it tiny and dependency-free. */
-export const prefsInitScript = `(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("${THEME_KEY}"),m=s.getItem("${MOTION_KEY}");if(t!=="ink"&&t!=="paper"){t=matchMedia("(prefers-color-scheme: light)").matches?"paper":"ink"}if(m!=="on"&&m!=="off"){m=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on"}d.dataset.theme=t;d.dataset.motion=m;d.style.colorScheme=t==="paper"?"light":"dark"}catch(e){}})();`;
+/** Runs in <head> before the body is parsed. Keep it tiny and dependency-free.
+ *  It also turns off the browser's scroll restoration: a refresh must never land mid-way
+ *  through the hero's scroll sequence (it starts at the top, or at the #section in the URL). */
+export const prefsInitScript = `(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("${THEME_KEY}"),m=s.getItem("${MOTION_KEY}");if(t!=="ink"&&t!=="paper"){t=matchMedia("(prefers-color-scheme: light)").matches?"paper":"ink"}if(m!=="on"&&m!=="off"){m=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on"}d.dataset.theme=t;d.dataset.motion=m;d.style.colorScheme=t==="paper"?"light":"dark";history.scrollRestoration="manual"}catch(e){}})();`;
 
 export function subscribeToRootAttributes(callback: () => void) {
   const observer = new MutationObserver(callback);

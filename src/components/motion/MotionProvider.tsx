@@ -117,6 +117,11 @@ export function useMotionToggle() {
   return { enabled, setEnabled, toggle: () => setEnabled(!enabled) };
 }
 
+/** The live Lenis instance (null when motion is off). Read `.current` at call time. */
+export function useLenisRef() {
+  return useMotionContext().lenisRef;
+}
+
 /** Scrolls to an element: Lenis when motion is on, an instant jump when it's off. */
 export function useScrollTo() {
   const { lenisRef } = useMotionContext();
