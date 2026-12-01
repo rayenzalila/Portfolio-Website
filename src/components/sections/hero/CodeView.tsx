@@ -56,7 +56,7 @@ export function CodeView({
   };
 
   return (
-    <code className="block min-w-max">
+    <code className="block sm:min-w-max">
       {source.lines.map((line, li) => {
         const lineStart = starts[li];
         const lineLen = line.reduce((n, s) => n + s.text.length, 0);
@@ -66,10 +66,11 @@ export function CodeView({
           typed >= lineStart && typed <= lineStart + lineLen ? typed - lineStart : null;
 
         return (
-          <span key={li} className="block">
+          // Hanging indent: on phones long lines wrap under the code, not under the numbers.
+          <span key={li} className="block pl-[2.6ch] -indent-[2.6ch]">
             <span
               aria-hidden="true"
-              className="mr-[1.6ch] inline-block w-[1ch] text-right text-gutter select-none"
+              className="mr-[1.6ch] inline-block w-[1ch] text-right indent-0 text-gutter select-none"
             >
               {li + 1}
             </span>
@@ -83,7 +84,7 @@ export function CodeView({
                 <span
                   key={seg.start}
                   data-name={nameMark[seg.start]}
-                  className={`${ROLE_CLASS[seg.role]} ${nameMark[seg.start] ? "inline-block" : ""}`}
+                  className={`${ROLE_CLASS[seg.role]} ${nameMark[seg.start] ? "inline-block indent-0" : ""}`}
                 >
                   {shown === len ? seg.text : seg.text.slice(0, shown)}
                   {caretHere && <Caret blinking={!typing} />}

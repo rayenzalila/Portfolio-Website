@@ -119,7 +119,7 @@ test.describe("scroll sequence (motion on)", () => {
       };
     });
     expect(state.y).toBe(0);
-    expect(state).toMatchObject({ editor: "0.45", word: "1", subtitle: "1" });
+    expect(state).toMatchObject({ editor: "1", word: "1", subtitle: "1" });
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
   });
 
@@ -146,7 +146,7 @@ test.describe("scroll sequence (motion on)", () => {
       lexTop: Math.round(document.getElementById("lex")!.getBoundingClientRect().top),
       editor: document.querySelector<HTMLElement>("[data-hero-editor]")!.style.opacity,
     }));
-    expect(state.editor).toBe("0.45");
+    expect(state.editor).toBe("1");
     expect(state.lexTop).toBeLessThan(200); // landed on #lex, under the top bar
   });
 });

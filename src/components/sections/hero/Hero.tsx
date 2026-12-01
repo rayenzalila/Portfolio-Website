@@ -33,7 +33,7 @@ export async function Hero() {
     <SectionShell
       stage={STAGES[0]}
       labelSuffix={label}
-      className="flex flex-col justify-center pt-14 pb-16 sm:pt-20 lg:min-h-[calc(100svh-var(--header-h)-2.25rem)] lg:pt-16"
+      className="pt-14 pb-16 sm:pt-20 lg:pt-[88px] lg:pb-[72px]"
     >
       <HeroStage
         source={source}

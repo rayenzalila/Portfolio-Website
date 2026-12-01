@@ -128,12 +128,12 @@ export function HeroStage({
       token: q(`[data-name="${k}"]`),
     }));
 
-    /** The finished layout: giant name, subtitle + CTAs, editor dimmed in its column. */
+    /** The finished layout (= the mockup): giant name, subtitle + CTAs, editor in its column. */
     const applyFinal = () => {
-      gsap.set(editor, { x: 0, scale: 0.94, opacity: 0.45 });
+      gsap.set(editor, { x: 0, scale: 1, opacity: 1 });
       gsap.set(
         words.map((w) => w.token),
-        { opacity: 0.15 },
+        { opacity: 1 },
       );
       gsap.set(
         words.map((w) => w.word),
@@ -227,11 +227,11 @@ export function HeroStage({
         },
       });
 
-      // The editor recedes from centre stage to its column.
+      // The editor moves from centre stage to its column.
       tl.fromTo(
         editor,
         { x: () => geometry().dx, scale: EDITOR_START_SCALE, opacity: 1 },
-        { x: 0, scale: 0.94, opacity: 0.45, ease: "power2.inOut", duration: 1 },
+        { x: 0, scale: 1, opacity: 1, ease: "power2.inOut", duration: 1 },
         0,
       );
       // The name tokens detach: a ghost stays in the code...
@@ -240,6 +240,12 @@ export function HeroStage({
         { opacity: 1 },
         { opacity: 0.15, duration: 0.15 },
         0.02,
+      );
+      // ...and settle back into the code once the name has landed.
+      tl.to(
+        words.map((w) => w.token),
+        { opacity: 1, duration: 0.2 },
+        0.8,
       );
       // ...while the real words fly and scale into the <h1>.
       words.forEach(({ word }, i) => {
@@ -297,12 +303,12 @@ export function HeroStage({
     <div
       ref={rootRef}
       data-hero="ssr"
-      className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]"
+      className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]"
     >
       {/* The name column is a size container: the name is capped at 25cqi so "ZALILA_"
           (about 3.8em wide) fills at most ~95% of it and never reaches the editor. */}
       <div className="[container-type:inline-size] min-w-0">
-        <h1 className="relative z-10 font-display text-[min(21vw,128px,25cqi)] leading-[0.86] font-semibold tracking-[-0.045em] whitespace-nowrap uppercase lg:text-[min(12vw,232px,25svh,25cqi)]">
+        <h1 className="relative z-10 font-display text-[min(19vw,112px,22cqi)] leading-[0.86] font-semibold tracking-[-0.03em] whitespace-nowrap uppercase lg:text-[min(10vw,152px,21cqi,24svh)]">
           <span data-hero-word="first" className="inline-block">
             {firstName}
           </span>
@@ -354,7 +360,7 @@ export function HeroStage({
 
         <pre
           data-hero-code
-          className="overflow-x-auto px-3 py-4 font-mono text-[clamp(8px,calc((100cqi-2.75rem)/36.5),14px)] leading-[1.85] sm:px-[18px] sm:py-5"
+          className="overflow-x-auto px-3 py-4 font-mono text-[12px] leading-[1.85] whitespace-pre-wrap sm:px-[18px] sm:py-5 sm:text-[clamp(10px,calc((100cqi-2.75rem)/36.5),14px)] sm:whitespace-pre"
         >
           <CodeView source={source} typed={typed} typing={typing} />
         </pre>
@@ -364,10 +370,11 @@ export function HeroStage({
           aria-live="off"
           className="border-t border-line bg-[var(--editor-log)] px-3 py-3.5 font-mono text-[clamp(10px,2.4cqi,12px)] leading-[1.9] text-muted sm:px-[18px]"
         >
+          {/* Fade only on reveal: hiding is instant, so the log never flashes before typing. */}
           {LOG_STEPS.map((step, i) => (
             <div
               key={step}
-              className={`flex items-baseline gap-2 transition-opacity duration-150 ${i < logShown ? "opacity-100" : "opacity-0"}`}
+              className={`flex items-baseline gap-2 ${i < logShown ? "opacity-100 transition-opacity duration-150" : "opacity-0"}`}
             >
               <span>{t(`log.${step}`)}</span>
               <span
@@ -378,7 +385,7 @@ export function HeroStage({
             </div>
           ))}
           <div
-            className={`text-fg transition-opacity duration-150 ${logShown === LOG_ROWS ? "opacity-100" : "opacity-0"}`}
+            className={`text-fg ${logShown === LOG_ROWS ? "opacity-100 transition-opacity duration-150" : "opacity-0"}`}
           >
             <span aria-hidden="true" className="text-str">
               ✓
