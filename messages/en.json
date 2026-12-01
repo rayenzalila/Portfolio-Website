@@ -86,5 +86,25 @@
       "en": "English"
     },
     "tableLabel": "Key facts"
+  },
+  "parse": {
+    "title": "The stack, as a syntax tree.",
+    "hint": "hover a node → see where it was used",
+    "hintTouch": "tap a tool → see where it was used",
+    "treeLabel": "Skills tree. Arrow keys move between nodes, Enter opens the projects.",
+    "listLabel": "Skills, as a list",
+    "node": "node: {path}",
+    "usedIn": "used in {count, plural, =0 {no listed artifact yet} one {# artifact} other {# artifacts}}",
+    "nodeLabel": "{label}, {domain}, used in {count, plural, =0 {no project} one {# project} other {# projects}}",
+    "domainLabel": "{label}, {count} tools",
+    "panelLabel": "Where the selected skill is used",
+    "back": "Esc — back to the tree"
+  },
+  "projects": {
+    "status": {
+      "shipped": "shipped",
+      "in-build": "in build",
+      "completed": "completed"
+    }
   }
 }

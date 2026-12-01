@@ -86,5 +86,25 @@
       "en": "anglais"
     },
     "tableLabel": "Infos clés"
+  },
+  "parse": {
+    "title": "La stack, en arbre syntaxique.",
+    "hint": "survolez un nœud → voyez où il a servi",
+    "hintTouch": "touchez un outil → voyez où il a servi",
+    "treeLabel": "Arbre des compétences. Les flèches passent d’un nœud à l’autre, Entrée ouvre les projets.",
+    "listLabel": "Les compétences, en liste",
+    "node": "nœud : {path}",
+    "usedIn": "{count, plural, =0 {dans aucun artefact listé pour l’instant} one {utilisé dans # artefact} other {utilisé dans # artefacts}}",
+    "nodeLabel": "{label}, {domain}, {count, plural, =0 {aucun projet} one {# projet} other {# projets}}",
+    "domainLabel": "{label}, {count} outils",
+    "panelLabel": "Où la compétence choisie a servi",
+    "back": "Échap — retour à l’arbre"
+  },
+  "projects": {
+    "status": {
+      "shipped": "en ligne",
+      "in-build": "en construction",
+      "completed": "terminé"
+    }
   }
 }

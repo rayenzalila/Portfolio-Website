@@ -12,12 +12,15 @@ import { z } from "zod";
 export const ToolSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, "kebab-case id"),
   label: z.string().min(1),
+  /** French label, only when it differs from `label`. */
+  labelFr: z.string().min(1).optional(),
   inTree: z.boolean().default(true),
 });
 
 export const DomainSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   label: z.string().min(1),
+  labelFr: z.string().min(1).optional(),
   tools: z.array(ToolSchema).min(1),
 });
 
@@ -73,6 +76,7 @@ export const skills = SkillsSchema.parse([
   {
     id: "data",
     label: "Data",
+    labelFr: "Données",
     tools: [
       { id: "postgresql", label: "PostgreSQL" },
       { id: "mysql", label: "MySQL" },
@@ -86,9 +90,10 @@ export const skills = SkillsSchema.parse([
   {
     id: "quality",
     label: "Quality",
+    labelFr: "Qualité",
     tools: [
       // ISTQB syllabus, coursework only (not a certification).
-      { id: "software-testing", label: "Software testing" },
+      { id: "software-testing", label: "Software testing", labelFr: "Tests logiciels" },
       { id: "selenium", label: "Selenium" },
       { id: "uml", label: "UML" },
     ],
