@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/hero/Hero";
+import { Lex } from "@/components/sections/lex/Lex";
 import { SectionShell } from "@/components/sections/SectionShell";
 import { StageDivider } from "@/components/sections/StageDivider";
 import { STAGES } from "@/lib/stages";
@@ -8,7 +9,7 @@ import { STAGES } from "@/lib/stages";
  * Stages without content yet render an empty shell; real sections replace them one by one.
  */
 export default function HomePage() {
-  const [, ...rest] = STAGES;
+  const [, , ...pending] = STAGES;
 
   return (
     <main
@@ -18,13 +19,10 @@ export default function HomePage() {
     >
       <Hero />
       <StageDivider from="source" to="lex" />
-      {rest.map((stage, i) => (
-        <SectionShell
-          key={stage.id}
-          stage={stage}
-          // 01 — lex follows the divider (mockup): no top border on it.
-          className={i === 0 ? "min-h-[70svh]" : "min-h-[70svh] border-t border-line"}
-        />
+      {/* 01 — lex follows the divider (mockup): no top border on it. */}
+      <Lex />
+      {pending.map((stage) => (
+        <SectionShell key={stage.id} stage={stage} className="min-h-[70svh] border-t border-line" />
       ))}
     </main>
   );

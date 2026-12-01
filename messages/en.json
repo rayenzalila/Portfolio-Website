@@ -73,5 +73,18 @@
   "divider": {
     "loaded": "{stage} loaded",
     "next": "next: {stage}"
+  },
+  "lex": {
+    "title": "Who's behind the code.",
+    "viewTokens": "view as tokens",
+    "viewText": "view as text",
+    "assembling": "// assembling…",
+    "done": "// learning every day",
+    "languages": {
+      "ar": "Arabic",
+      "fr": "French",
+      "en": "English"
+    },
+    "tableLabel": "Key facts"
   }
 }

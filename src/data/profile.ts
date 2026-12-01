@@ -31,17 +31,20 @@ export const ProfileSchema = z.object({
     .min(1)
     .max(6),
   status: z.string().min(1),
-  /** Short intro paragraphs for 01 — Lex. The lexer tokenizes these at build time. */
-  bio: z.array(z.string().min(1)).min(1).max(3),
+  /** Short intro paragraphs for 01 — Lex, per locale. Tokenized at build time (lib/lexer/prose). */
+  bio: z.object({
+    en: z.array(z.string().min(1)).min(1).max(3),
+    fr: z.array(z.string().min(1)).min(1).max(3),
+  }),
   education: z.object({
     degree: z.string(),
     school: z.string(),
     graduationYear: z.number().int(),
   }),
-  /** Spoken languages. `code` is ISO 639-1; labels are translated in messages/. */
+  /** Spoken languages. `code` is ISO 639-1; labels are translated in messages/ (lex.languages). */
   languages: z.array(
     z.object({
-      code: z.string().length(2),
+      code: z.enum(["ar", "fr", "en"]),
       level: z.enum(["native", "fluent", "intermediate", "basic"]),
     }),
   ),
@@ -77,11 +80,18 @@ export const profile = ProfileSchema.parse({
   builds: ["web", "mobile", "data"],
   stack: ["React", "Next", "TypeScript", "Node", "PostgreSQL"],
   status: "open to opportunities",
-  bio: [
-    "I'm Rayen, 21, a third-year Software Engineering student at École Polytechnique de Sousse, graduating in 2027.",
-    "I like owning a product end to end — database, API, interface — and turning a vague need into something reliable people actually use. I built the Freeness mobile app for Android and iOS, and I'm building my own product, Unilane, from schema to UI.",
-    "Next: more full-stack products, and a master's in Europe.",
-  ],
+  bio: {
+    en: [
+      "I'm Rayen, 21, a third-year Software Engineering student at École Polytechnique de Sousse, graduating in 2027.",
+      "I like owning a product end to end — database, API, interface — and turning a vague need into something reliable people actually use. I built the Freeness mobile app for Android and iOS, and I'm building my own product, Unilane, from schema to UI.",
+      "Next: more full-stack products, and a master's in Europe.",
+    ],
+    fr: [
+      "Je suis Rayen, 21 ans, étudiant en troisième année de Génie Logiciel à l'École Polytechnique de Sousse, diplôme prévu en 2027.",
+      "J'aime prendre un produit en main de bout en bout — base de données, API, interface — et transformer un besoin flou en quelque chose de fiable, que les gens utilisent vraiment. J'ai développé l'application mobile Freeness pour Android et iOS, et je construis mon propre produit, Unilane, du schéma à l'interface.",
+      "La suite : d'autres produits full-stack, et un master en Europe.",
+    ],
+  },
   education: {
     degree: "Licence en Génie Logiciel",
     school: "École Polytechnique de Sousse",
@@ -89,8 +99,8 @@ export const profile = ProfileSchema.parse({
   },
   languages: [
     { code: "ar", level: "native" },
-    { code: "en", level: "fluent" },
     { code: "fr", level: "intermediate" },
+    { code: "en", level: "fluent" },
   ],
   contact: {
     email: "rayenzalila@gmail.com",

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { StageLink } from "@/components/chrome/StageLink";
 import { useLenisRef, useMotionEnabled } from "@/components/motion/MotionProvider";
+import { layoutBox } from "@/lib/layoutBox";
 import { CodeView } from "./CodeView";
 import type { HeroSource } from "./source";
 
@@ -21,19 +22,6 @@ const SKIP_EVENTS = ["keydown", "pointerdown", "wheel", "touchstart"] as const;
 const EDITOR_START_SCALE = 1.08;
 
 type Run = { typed: number; log: number };
-
-/** Layout position of `el` inside `ancestor`, ignoring CSS transforms (offset* skip them). */
-function layoutBox(el: HTMLElement, ancestor: HTMLElement) {
-  let x = 0;
-  let y = 0;
-  let node: HTMLElement | null = el;
-  while (node && node !== ancestor) {
-    x += node.offsetLeft;
-    y += node.offsetTop;
-    node = node.offsetParent as HTMLElement | null;
-  }
-  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
-}
 
 export function HeroStage({
   source,
