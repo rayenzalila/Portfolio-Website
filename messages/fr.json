@@ -100,6 +100,23 @@
     "panelLabel": "Où la compétence choisie a servi",
     "back": "Échap — retour à l’arbre"
   },
+  "compile": {
+    "title": "Artefacts compilés.",
+    "filterLabel": "Filtrer les artefacts par cible",
+    "filters": {
+      "all": "tout",
+      "web": "web",
+      "mobile": "mobile",
+      "data": "données"
+    },
+    "count": "{count, plural, =0 {Aucun artefact pour cette cible} one {# artefact} other {# artefacts}}",
+    "status": "statut",
+    "stackLabel": "Stack",
+    "readLog": "lire le journal de build",
+    "other": "// autres artefacts",
+    "emptyFeatured": "// aucun artefact phare pour la cible : {target}. voir plus bas ↓",
+    "emptyOther": "// aucun autre artefact pour la cible : {target}"
+  },
   "projects": {
     "status": {
       "shipped": "en ligne",

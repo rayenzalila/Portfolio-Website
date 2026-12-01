@@ -1,3 +1,4 @@
+import { Compile } from "@/components/sections/compile/Compile";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Lex } from "@/components/sections/lex/Lex";
 import { Parse } from "@/components/sections/parse/Parse";
@@ -10,7 +11,7 @@ import { STAGES } from "@/lib/stages";
  * Stages without content yet render an empty shell; real sections replace them one by one.
  */
 export default function HomePage() {
-  const [, , , ...pending] = STAGES;
+  const [, , , , ...pending] = STAGES;
 
   return (
     <main
@@ -23,6 +24,7 @@ export default function HomePage() {
       {/* 01 — lex follows the divider (mockup): no top border on it. */}
       <Lex />
       <Parse />
+      <Compile />
       {pending.map((stage) => (
         <SectionShell key={stage.id} stage={stage} className="min-h-[70svh] border-t border-line" />
       ))}

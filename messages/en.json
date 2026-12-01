@@ -100,6 +100,23 @@
     "panelLabel": "Where the selected skill is used",
     "back": "Esc — back to the tree"
   },
+  "compile": {
+    "title": "Build artifacts.",
+    "filterLabel": "Filter artifacts by target",
+    "filters": {
+      "all": "all",
+      "web": "web",
+      "mobile": "mobile",
+      "data": "data"
+    },
+    "count": "{count, plural, =0 {No artifact for this target} one {# artifact} other {# artifacts}}",
+    "status": "status",
+    "stackLabel": "Stack",
+    "readLog": "read the build log",
+    "other": "// other artifacts",
+    "emptyFeatured": "// no featured artifact for target: {target}. see below ↓",
+    "emptyOther": "// no other artifact for target: {target}"
+  },
   "projects": {
     "status": {
       "shipped": "shipped",

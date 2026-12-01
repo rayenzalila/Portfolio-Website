@@ -32,6 +32,8 @@
   --grain-opacity: 0.07;
   --editor-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
   --editor-log: #101013;
+  /* Placeholder artifact visuals (03 · compile): pattern base between surface and surface-2. */
+  --visual-base: #18181d;
 }
 
 :root[data-theme="paper"] {
@@ -59,6 +61,7 @@
   --grain-opacity: 0.05;
   --editor-shadow: 0 24px 60px rgb(20 20 24 / 0.12);
   --editor-log: #faf9f6;
+  --visual-base: #f1efe9;
 }
 
 @media (prefers-color-scheme: light) {
@@ -83,6 +86,7 @@
     --grain-opacity: 0.05;
     --editor-shadow: 0 24px 60px rgb(20 20 24 / 0.12);
     --editor-log: #faf9f6;
+    --visual-base: #f1efe9;
   }
 }
 
@@ -106,6 +110,7 @@
   --color-fn: var(--fn);
   --color-cm: var(--cm);
   --color-gutter: var(--gutter);
+  --color-visual-base: var(--visual-base);
 
   --font-display: var(--font-clash), "Arial Narrow", sans-serif;
   --font-sans: var(--font-general), ui-sans-serif, system-ui, sans-serif;
