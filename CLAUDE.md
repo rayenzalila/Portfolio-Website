@@ -90,6 +90,15 @@ The portfolio is a program, and scrolling it compiles me.
 - **Deploy:** Vercel.
 - **Quality:** ESLint + Prettier, `pnpm` as package manager, Playwright for a few smoke tests.
 
+## Adding a dependency (do it fully — I must never see "Module not found")
+
+Whenever you add (or remove) a package:
+
+1. Run `pnpm add <pkg>` (`pnpm add -D` for types/tooling) **in this project folder**, never a temp folder, so it lands in `package.json`, `pnpm-lock.yaml` and this project's `node_modules`.
+2. Check it's really installed: `node_modules/<pkg>/package.json` exists.
+3. Restart the dev server yourself: stop whatever listens on `:3000` (only if it's this project's `next dev`), delete `.next`, start `pnpm dev` again.
+4. Open the page in the browser and confirm it loads with no build error before saying you're done.
+
 ## Content rules
 
 - Only real facts I gave you or that are in `src/data/`. If something is missing, leave a clearly marked `TODO(rayen):` and tell me.

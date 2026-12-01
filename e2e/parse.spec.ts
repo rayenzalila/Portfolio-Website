@@ -29,7 +29,14 @@ test.describe("desktop", () => {
     );
 
     await page.getByRole("treeitem", { name: /^Oracle,/ }).hover();
-    await expect(panel(page)).toContainText("no listed artifact yet");
+    await expect(panel(page)).toContainText("used in: coursework · École Polytechnique de Sousse");
+  });
+
+  test("FR: coursework line for tools outside listed projects", async ({ page }) => {
+    await setMotion(page, "off");
+    await page.goto("/fr#parse");
+    await page.getByRole("treeitem", { name: /^Selenium,/ }).hover();
+    await expect(panel(page)).toContainText("utilisé en : cours · École Polytechnique de Sousse");
   });
 
   test("arrow keys move between nodes, Enter opens the panel, Esc returns", async ({ page }) => {

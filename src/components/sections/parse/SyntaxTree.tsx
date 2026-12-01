@@ -321,7 +321,13 @@ export function SyntaxTree({
           <p className="mb-1.5 font-mono text-[11px] text-muted">
             {t("node", { path: `${activeDomain.label} › ${activeNode.label}` })}
           </p>
-          <p className="mb-3.5 font-display text-[22px] leading-tight font-medium">
+          <p
+            className={cn(
+              "mb-3.5 font-display leading-tight font-medium",
+              // The coursework line is longer than "used in 2 artifacts": keep it to two lines.
+              activeNode.usedIn.length > 0 ? "text-[22px]" : "text-[17px]",
+            )}
+          >
             {t("usedIn", { count: activeNode.usedIn.length })}
           </p>
         </div>

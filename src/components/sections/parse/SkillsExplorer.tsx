@@ -26,7 +26,7 @@ function Chevron({ group }: { group: keyof typeof CHEVRON }) {
 /**
  * Below 1024px: the same tree as an indented file explorer. Native <details>, so it opens and
  * closes without JavaScript and is announced as expandable by screen readers. Domains start
- * open (the content is the point); a tool opens to show its "used in" projects.
+ * open (the content is the point); a tool opens to show where it was used.
  */
 export async function SkillsExplorer({
   ast,
@@ -59,19 +59,21 @@ export async function SkillsExplorer({
                 <ul className="mb-1 ml-1.5 border-l border-line pl-3">
                   {tools.map((tool) => (
                     <li key={tool.id}>
-                      {tool.usedIn.length > 0 ? (
-                        <details className="group/t">
-                          <summary className={`${summaryBase} py-1.5 text-fg-2`}>
-                            <Chevron group="t" />
-                            <span className="group-open/t:text-signal-fg">{tool.label}</span>
+                      <details className="group/t">
+                        <summary className={`${summaryBase} py-1.5 text-fg-2`}>
+                          <Chevron group="t" />
+                          <span className="group-open/t:text-signal-fg">{tool.label}</span>
+                          {tool.usedIn.length > 0 && (
                             <span className="ml-auto text-[11px] text-cm">
                               {tool.usedIn.length}
                             </span>
-                          </summary>
-                          <div className="mb-2 ml-5">
-                            <p className="mb-1.5 text-[11px] text-cm">
-                              {t("usedIn", { count: tool.usedIn.length })}
-                            </p>
+                          )}
+                        </summary>
+                        <div className="mb-2 ml-5">
+                          <p className="mb-1.5 text-[11px] text-cm">
+                            {t("usedIn", { count: tool.usedIn.length })}
+                          </p>
+                          {tool.usedIn.length > 0 && (
                             <ul className="space-y-1.5">
                               {tool.usedIn.map((slug) => (
                                 <li key={slug}>
@@ -87,17 +89,9 @@ export async function SkillsExplorer({
                                 </li>
                               ))}
                             </ul>
-                          </div>
-                        </details>
-                      ) : (
-                        <p className="flex items-center gap-2 py-1.5 text-fg-2">
-                          <span aria-hidden="true" className="inline-block w-3 text-cm">
-                            ·
-                          </span>
-                          {tool.label}
-                          <span className="sr-only">: {t("usedIn", { count: 0 })}</span>
-                        </p>
-                      )}
+                          )}
+                        </div>
+                      </details>
                     </li>
                   ))}
                 </ul>

@@ -94,8 +94,8 @@
     "treeLabel": "Arbre des compétences. Les flèches passent d’un nœud à l’autre, Entrée ouvre les projets.",
     "listLabel": "Les compétences, en liste",
     "node": "nœud : {path}",
-    "usedIn": "{count, plural, =0 {dans aucun artefact listé pour l’instant} one {utilisé dans # artefact} other {utilisé dans # artefacts}}",
-    "nodeLabel": "{label}, {domain}, {count, plural, =0 {aucun projet} one {# projet} other {# projets}}",
+    "usedIn": "{count, plural, =0 {utilisé en : cours · École Polytechnique de Sousse} one {utilisé dans # artefact} other {utilisé dans # artefacts}}",
+    "nodeLabel": "{label}, {domain}, {count, plural, =0 {utilisé en cours à l’École Polytechnique de Sousse} one {# projet} other {# projets}}",
     "domainLabel": "{label}, {count} outils",
     "panelLabel": "Où la compétence choisie a servi",
     "back": "Échap — retour à l’arbre"
