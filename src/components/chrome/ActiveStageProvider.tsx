@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "@/i18n/navigation";
+import { visibleById } from "@/lib/dom";
 import { STAGES, type StageId } from "@/lib/stages";
 
 const ActiveStageContext = createContext<StageId>("source");
@@ -9,12 +11,17 @@ const ActiveStageContext = createContext<StageId>("source");
  * Tracks which compiler stage (section) is on screen with one IntersectionObserver.
  * The observer's root margin shrinks the viewport to a thin band in its vertical middle:
  * whichever section crosses that band is the active stage. No scroll listener needed.
+ * Project pages (/work/…) are build artifacts, so they sit in 03 · compile. The observer is
+ * rebuilt on every page change: coming back home means new section elements.
  */
 export function ActiveStageProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const onWork = pathname.startsWith("/work/");
   const [active, setActive] = useState<StageId>("source");
 
   useEffect(() => {
-    const sections = STAGES.map((s) => document.getElementById(s.id)).filter(
+    if (onWork) return;
+    const sections = STAGES.map((s) => visibleById(s.id)).filter(
       (el): el is HTMLElement => el !== null,
     );
     if (sections.length === 0) return;
@@ -41,9 +48,14 @@ export function ActiveStageProvider({ children }: { children: ReactNode }) {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [onWork]);
 
-  return <ActiveStageContext.Provider value={active}>{children}</ActiveStageContext.Provider>;
+  return (
+    <ActiveStageContext.Provider value={onWork ? "compile" : active}>
+      {" "}
+      {children}
+    </ActiveStageContext.Provider>
+  );
 }
 
 export function useActiveStage() {

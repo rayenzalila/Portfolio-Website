@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { projects } from "@/data/projects";
+import { projectPattern, projects } from "@/data/projects";
 import { stackTag } from "@/lib/stack";
 import { STAGES } from "@/lib/stages";
 import { SectionShell } from "../SectionShell";
@@ -22,7 +22,7 @@ export async function Compile() {
   const t = await getTranslations();
   const locale = (await getLocale()) === "fr" ? "fr" : "en";
 
-  const artifacts: ArtifactView[] = projects.map((p, i) => ({
+  const artifacts: ArtifactView[] = projects.map((p) => ({
     slug: p.slug,
     name: p.name,
     monogram: p.monogram,
@@ -36,7 +36,7 @@ export async function Compile() {
     typeLabel: p.targets.map((x) => t(`compile.filters.${x}`)).join(" · "),
     stack: p.stack.map((id) => stackTag(id, locale)),
     featured: p.featured,
-    pattern: i % 4,
+    pattern: projectPattern(p.slug),
     images: p.images.map((img) => ({ ...img, alt: img.alt[locale] })),
     loop: p.loop,
   }));

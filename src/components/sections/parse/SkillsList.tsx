@@ -28,7 +28,7 @@ export async function SkillsList({ ast, refs }: { ast: Ast; refs: Record<string,
                       <ul>
                         {tool.usedIn.map((slug) => (
                           <li key={slug}>
-                            <Link href={projectHref(slug)} tabIndex={-1}>
+                            <Link href={projectHref(slug)} prefetch tabIndex={-1}>
                               {refs[slug].name}
                             </Link>
                           </li>

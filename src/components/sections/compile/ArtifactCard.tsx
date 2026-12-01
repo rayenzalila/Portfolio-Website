@@ -4,19 +4,10 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
 import { Link } from "@/i18n/navigation";
-import type { StackToken } from "@/lib/stack";
+import { TOKEN_CLASS } from "@/lib/stack";
 import { projectHref } from "../parse/types";
 import { ArtifactVisual } from "./ArtifactVisual";
 import type { ArtifactView } from "./types";
-
-/** Literal class names so Tailwind sees them. */
-export const TOKEN_CLASS: Record<StackToken, string> = {
-  fn: "text-fn",
-  kw: "text-kw",
-  str: "text-str",
-  num: "text-num",
-  cm: "text-cm",
-};
 
 const CARD_TAGS = 4;
 const SEP = "  ·  ";
@@ -122,6 +113,7 @@ export function ArtifactCard({ artifact }: { artifact: ArtifactView }) {
 
         <Link
           href={projectHref(artifact.slug)}
+          prefetch
           className="mt-auto self-start font-mono text-label text-signal-fg after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
           {t("readLog")}

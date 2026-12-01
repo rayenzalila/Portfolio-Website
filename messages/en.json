@@ -123,5 +123,46 @@
       "in-build": "in build",
       "completed": "completed"
     }
+  },
+  "work": {
+    "metaTitle": "{name} — Rayen Zalila, software engineer",
+    "back": "cd ../work",
+    "backLabel": "Back to the build artifacts",
+    "artifact": "artifact: {slug}",
+    "factsLabel": "Project facts",
+    "facts": {
+      "year": "year",
+      "role": "role",
+      "type": "type",
+      "status": "status"
+    },
+    "gallery": "// screenshots",
+    "galleryLabel": "Screenshots",
+    "pending": "// screenshots pending — generated preview",
+    "open": "Open screenshot {n} of {total}",
+    "lightbox": {
+      "label": "Screenshots of {name}",
+      "close": "Close",
+      "prev": "Previous screenshot",
+      "next": "Next screenshot",
+      "hint": "← → to browse · Esc to close"
+    },
+    "features": "// what it does",
+    "stack": "// stack",
+    "links": "// links",
+    "link": {
+      "live": "open live site",
+      "repo": "view source",
+      "store": "store listing"
+    },
+    "noLinks": {
+      "in-build": "// in build — not public yet",
+      "private": "// source: private · no public build"
+    },
+    "next": "next artifact",
+    "backToWork": "back to work",
+    "wipe": "recompiling",
+    "wipeTarget": "→ {target}",
+    "linking": "// linking artifact…"
   }
 }

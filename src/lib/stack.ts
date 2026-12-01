@@ -23,6 +23,15 @@ const TOOL_TOKEN: Record<string, StackToken> = {
   typescript: "num",
 };
 
+/** Literal class names so Tailwind sees them. Plain module: usable from server components. */
+export const TOKEN_CLASS: Record<StackToken, string> = {
+  fn: "text-fn",
+  kw: "text-kw",
+  str: "text-str",
+  num: "text-num",
+  cm: "text-cm",
+};
+
 export type StackTag = { id: string; label: string; token: StackToken };
 
 const tagsById = new Map<string, { domain: string; label: string; labelFr?: string }>(

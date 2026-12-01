@@ -222,6 +222,7 @@ function OtherRow({ artifact }: { artifact: ArtifactView }) {
     <Link
       data-artifact-row
       href={projectHref(artifact.slug)}
+      prefetch
       className="group/row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-4 focus-visible:outline-offset-0 md:grid-cols-[2fr_1fr_2fr_64px_24px]"
     >
       <span className="text-fg transition-colors group-hover/row:text-signal-fg">

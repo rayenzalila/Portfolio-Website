@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { visibleById } from "@/lib/dom";
 import { useActiveStage } from "./ActiveStageProvider";
 
 const LINE_HEIGHT = 24; // px — one "line" of the page = 3 × the 8px baseline
@@ -28,13 +29,12 @@ export function CursorPosition({ className }: { className?: string }) {
     const measure = () => {
       frame = 0;
       const line = Math.floor(window.scrollY / LINE_HEIGHT) + 1;
-      const section = document.getElementById(activeRef.current);
-      let col = 1;
-      if (section) {
-        const rect = section.getBoundingClientRect();
-        const progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
-        col = 1 + Math.round(progress * (COLUMNS - 1));
-      }
+      const section = visibleById(activeRef.current);
+      // No such section on this page (a project page): progress through the whole page.
+      const rect = (section ?? document.documentElement).getBoundingClientRect();
+      const span = section ? rect.height : rect.height - window.innerHeight;
+      const progress = Math.min(Math.max(-rect.top / Math.max(span, 1), 0), 1);
+      const col = 1 + Math.round(progress * (COLUMNS - 1));
       setPos((prev) => (prev.line === line && prev.col === col ? prev : { line, col }));
     };
     const onScroll = () => {

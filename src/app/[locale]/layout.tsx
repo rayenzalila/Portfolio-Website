@@ -11,6 +11,7 @@ import { SkipLink } from "@/components/chrome/SkipLink";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { TopBar } from "@/components/chrome/TopBar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { RouteWipe } from "@/components/motion/RouteWipe";
 import { profile } from "@/data/profile";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               {children}
               <Footer />
               <StatusBar timeZone={profile.location.timezone} />
+              <RouteWipe />
             </ActiveStageProvider>
           </MotionProvider>
         </NextIntlClientProvider>

@@ -14,6 +14,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { usePathname } from "@/i18n/navigation";
 import {
   MOTION_KEY,
   isMotionPref,
@@ -89,6 +90,22 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       lenisRef.current = null;
     };
   }, [enabled]);
+
+  /* A new page starts at its very top. Next scrolls the new segment into view, which leaves it
+     under the sticky top bar (~60px down), and Lenis keeps its own scroll target, so both are
+     reset. A #hash URL (e.g. "back to work" → /#compile) keeps Next's jump to the section.
+     Runs as a passive effect, i.e. after Next's own scroll handling. */
+  const pathname = usePathname();
+  const firstPathRef = useRef(true);
+  useEffect(() => {
+    if (firstPathRef.current) {
+      firstPathRef.current = false;
+      return;
+    }
+    if (window.location.hash.length > 1) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const setEnabled = useCallback((next: boolean) => {
     const pref: MotionPref = next ? "on" : "off";

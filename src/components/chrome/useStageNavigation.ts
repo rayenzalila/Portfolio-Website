@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { useScrollTo } from "@/components/motion/MotionProvider";
+import { visibleById } from "@/lib/dom";
 
 /**
  * Click handler for in-page `#stage` links. The links are real anchors (they work without JS);
@@ -12,7 +13,8 @@ export function useStageNavigation() {
   const scrollTo = useScrollTo();
 
   return (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    const target = document.getElementById(id);
+    // Only a stage on the visible page: from a project page the link navigates home instead.
+    const target = visibleById(id);
     if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
     scrollTo(target);

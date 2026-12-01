@@ -47,6 +47,8 @@ export const ProjectSchema = z.object({
   links: z.object({
     live: z.string().url().optional(),
     repo: z.string().url().optional(),
+    /** App Store / Google Play listing. */
+    store: z.string().url().optional(),
   }),
   /** Empty array → generated placeholder visual. images[0] = card cover, images[1] = hover. */
   images: z.array(ImageSchema),
@@ -208,4 +210,24 @@ export const projects = ProjectsSchema.parse([
 /** Skill id → projects that use it. Feeds the "used in" panel of the skills tree. */
 export function projectsUsing(toolId: string): Project[] {
   return projects.filter((p) => p.stack.includes(toolId));
+}
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** The artifact after this one, wrapping around: the "next artifact →" link. */
+export function nextProject(slug: string): Project {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
+}
+
+/** Placeholder pattern variant (0–3), stable per project: the card and the page match. */
+export function projectPattern(slug: string): number {
+  return (
+    Math.max(
+      projects.findIndex((p) => p.slug === slug),
+      0,
+    ) % 4
+  );
 }

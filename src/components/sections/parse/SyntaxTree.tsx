@@ -337,6 +337,7 @@ export function SyntaxTree({
               <li key={slug}>
                 <Link
                   href={projectHref(slug)}
+                  prefetch
                   className="block rounded-lg border border-line p-3 text-sm text-fg transition-colors hover:border-signal hover:text-signal-fg"
                 >
                   {refs[slug].name} <span aria-hidden="true">→</span>

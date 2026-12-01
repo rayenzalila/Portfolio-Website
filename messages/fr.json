@@ -123,5 +123,46 @@
       "in-build": "en construction",
       "completed": "terminé"
     }
+  },
+  "work": {
+    "metaTitle": "{name} — Rayen Zalila, ingénieur logiciel",
+    "back": "cd ../work",
+    "backLabel": "Retour aux artefacts",
+    "artifact": "artefact : {slug}",
+    "factsLabel": "Fiche du projet",
+    "facts": {
+      "year": "année",
+      "role": "rôle",
+      "type": "type",
+      "status": "statut"
+    },
+    "gallery": "// captures",
+    "galleryLabel": "Captures d’écran",
+    "pending": "// captures à venir — aperçu généré",
+    "open": "Ouvrir la capture {n} sur {total}",
+    "lightbox": {
+      "label": "Captures d’écran de {name}",
+      "close": "Fermer",
+      "prev": "Capture précédente",
+      "next": "Capture suivante",
+      "hint": "← → pour naviguer · Échap pour fermer"
+    },
+    "features": "// ce que ça fait",
+    "stack": "// stack",
+    "links": "// liens",
+    "link": {
+      "live": "voir le site",
+      "repo": "voir le code",
+      "store": "fiche store"
+    },
+    "noLinks": {
+      "in-build": "// en construction — pas encore public",
+      "private": "// code privé · pas de version publique"
+    },
+    "next": "artefact suivant",
+    "backToWork": "retour aux projets",
+    "wipe": "recompilation",
+    "wipeTarget": "→ {target}",
+    "linking": "// édition de liens de l’artefact…"
   }
 }
