@@ -49,5 +49,29 @@
     "copyright": "© 2026 Rayen Zalila",
     "built": "built with Next.js — compiled in Sousse",
     "back": "back to source ↑"
+  },
+  "hero": {
+    "label": "software engineer · {city}, {country}",
+    "country": "tunisia",
+    "editor": "Source file rayen.zl",
+    "skip": "any key — skip",
+    "subtitle": "Software engineer — I build products end-to-end, from database to pixel.",
+    "ctaWork": "See the build artifacts →",
+    "ctaCv": "Download CV",
+    "cvMenu": "// choose a language",
+    "cvEn": "English",
+    "cvFr": "French",
+    "cvPending": "pdf pending",
+    "log": {
+      "lex": "lexing",
+      "parse": "parsing",
+      "link": "linking",
+      "ok": "ok",
+      "done": "compiled in 0.42s — scroll to run ↓"
+    }
+  },
+  "divider": {
+    "loaded": "{stage} loaded",
+    "next": "next: {stage}"
   }
 }

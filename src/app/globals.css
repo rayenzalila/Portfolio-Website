@@ -30,6 +30,8 @@
   --grid-line: rgb(255 255 255 / 0.024);
   --baseline-line: rgb(255 255 255 / 0.012);
   --grain-opacity: 0.07;
+  --editor-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+  --editor-log: #101013;
 }
 
 :root[data-theme="paper"] {
@@ -55,6 +57,8 @@
   --grid-line: rgb(20 20 24 / 0.035);
   --baseline-line: rgb(20 20 24 / 0.018);
   --grain-opacity: 0.05;
+  --editor-shadow: 0 24px 60px rgb(20 20 24 / 0.12);
+  --editor-log: #faf9f6;
 }
 
 @media (prefers-color-scheme: light) {
@@ -77,6 +81,8 @@
     --grid-line: rgb(20 20 24 / 0.035);
     --baseline-line: rgb(20 20 24 / 0.018);
     --grain-opacity: 0.05;
+    --editor-shadow: 0 24px 60px rgb(20 20 24 / 0.12);
+    --editor-log: #faf9f6;
   }
 }
 
@@ -192,5 +198,76 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     background-size: 180px 180px;
     mix-blend-mode: overlay;
+  }
+}
+
+/* ───────────────────────── 00 · Source (hero) ───────────────────────── */
+
+/* Before the hero's JS takes over (motion on only), keep what it will animate hidden, so the
+   finished state never flashes before the load sequence. Fail-safe: if JS never arrives, a
+   CSS animation reveals everything after 2.5s. With JS disabled, data-motion is never set,
+   so none of this applies and the page renders complete. */
+@keyframes rz-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+:root[data-motion="on"]
+  [data-hero="ssr"]
+  :is([data-hero-editor], [data-hero-code], [data-hero-word], [data-hero-reveal]) {
+  opacity: 0;
+  animation: rz-failsafe 0.3s 2.5s forwards;
+}
+
+/* The ≥12vw name outgrows the 1320px column above ~1500px: there, the hero alone widens to
+   90rem (negative margins; below 1320px --hero-w equals the column, so they resolve to 0). */
+@media (width >= 64rem) {
+  .rz-hero-breakout {
+    --hero-w: max(100%, min(100vw - 5rem, 90rem));
+    margin-inline: calc((100% - var(--hero-w)) / 2);
+  }
+}
+
+@keyframes rz-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.rz-caret {
+  animation: rz-blink 1.06s steps(1) infinite;
+}
+
+/* CV menu: native popover, anchored under its button where CSS anchor positioning exists. */
+.rz-cv-popover {
+  margin: auto;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.16s ease-out,
+    translate 0.16s ease-out,
+    display 0.16s allow-discrete,
+    overlay 0.16s allow-discrete;
+}
+.rz-cv-popover:not(:popover-open) {
+  opacity: 0;
+  translate: 0 -4px;
+}
+@starting-style {
+  .rz-cv-popover:popover-open {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@supports (anchor-name: --a) {
+  .rz-cv-anchor {
+    anchor-name: --cv-anchor;
+  }
+  .rz-cv-popover {
+    position-anchor: --cv-anchor;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    margin: 8px 0 0;
+    position-try-fallbacks: flip-block, flip-inline;
   }
 }

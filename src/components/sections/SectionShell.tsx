@@ -13,10 +13,15 @@ export async function SectionShell({
   stage,
   children,
   className,
+  labelSuffix,
+  labelClassName,
 }: {
   stage: Stage;
   children?: ReactNode;
   className?: string;
+  /** Extra comment text after the stage name, e.g. `// 00 — source · software engineer · …`. */
+  labelSuffix?: string;
+  labelClassName?: string;
 }) {
   const t = await getTranslations();
   const labelId = `${stage.id}-label`;
@@ -38,8 +43,17 @@ export async function SectionShell({
         ))}
       </div>
 
-      <p id={labelId} className="mb-3.5 font-mono text-label leading-6 text-cm">
+      <p
+        id={labelId}
+        className={cn("mb-3.5 font-mono text-label leading-6 text-cm", labelClassName)}
+      >
         {`// ${stage.index} — ${t(`stages.${stage.id}`)}`}
+        {labelSuffix && (
+          <>
+            <span aria-hidden="true">{"  ·  "}</span>
+            <span>{labelSuffix}</span>
+          </>
+        )}
       </p>
 
       {children ?? (

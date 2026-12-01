@@ -1,0 +1,308 @@
+"use client";
+
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useTranslations } from "next-intl";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { StageLink } from "@/components/chrome/StageLink";
+import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { CodeView } from "./CodeView";
+import type { HeroSource } from "./source";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const LOG_STEPS = ["lex", "parse", "link"] as const;
+const LOG_ROWS = LOG_STEPS.length + 1; // + "✓ compiled in…"
+/** Typing is capped so the whole load sequence (typing + build log) stays under 1.8s. */
+const TYPE_MS_MAX = 1050;
+const LOG_DELAYS_MS = [140, 320, 500, 700];
+const SKIP_EVENTS = ["keydown", "pointerdown", "wheel", "touchstart"] as const;
+/** Editor scale at the start of the scroll sequence (centred, slightly enlarged). */
+const EDITOR_START_SCALE = 1.08;
+
+type Run = { typed: number; log: number };
+
+/** Layout position of `el` inside `ancestor`, ignoring CSS transforms (offset* skip them). */
+function layoutBox(el: HTMLElement, ancestor: HTMLElement) {
+  let x = 0;
+  let y = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== ancestor) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
+export function HeroStage({
+  source,
+  firstName,
+  lastName,
+  cvMenu,
+}: {
+  source: HeroSource;
+  firstName: string;
+  lastName: string;
+  cvMenu: ReactNode;
+}) {
+  const t = useTranslations("hero");
+  const enabled = useMotionEnabled();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [run, setRun] = useState<Run | null>(null);
+
+  // Motion off (and the server render) always shows the finished state.
+  const live = enabled ? run : null;
+  const typed = live?.typed ?? source.length;
+  const logShown = live?.log ?? LOG_ROWS;
+
+  /* ── 1. Load sequence: type rayen.zl, then stream the build log. Any key/click skips it. ── */
+  useEffect(() => {
+    if (!enabled) return;
+    const total = source.length;
+    const typeMs = Math.min(TYPE_MS_MAX, total * 5);
+    const logAt = LOG_DELAYS_MS.map((d) => typeMs + d);
+    let raf = 0;
+    let t0 = 0;
+
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      SKIP_EVENTS.forEach((e) => window.removeEventListener(e, finish));
+    };
+    function finish() {
+      stop();
+      setRun(null);
+    }
+    const tick = (now: number) => {
+      t0 ||= now;
+      const elapsed = now - t0;
+      const log = logAt.filter((at) => elapsed >= at).length;
+      if (log === LOG_ROWS) return finish();
+      setRun({ typed: Math.round(total * Math.min(1, elapsed / typeMs)), log });
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    SKIP_EVENTS.forEach((e) => window.addEventListener(e, finish, { passive: true }));
+    return stop;
+  }, [enabled, source.length]);
+
+  /* Until the first typing frame is committed, CSS keeps the code hidden (see globals.css,
+     [data-hero="ssr"]) so the full code never flashes before being "typed". */
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (root && (run || !enabled)) root.dataset.hero = "live";
+  }, [run, enabled]);
+
+  /* ── 2. Scroll choreography (desktop) / simple entrance (mobile). ── */
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const section = root?.closest("section");
+    if (!enabled || !root || !section) return;
+
+    const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector(sel) as T;
+    const editor = q("[data-hero-editor]");
+    const reveals = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]", root);
+    const words = (["first", "last", "dot"] as const).map((k) => ({
+      word: q(`[data-hero-word="${k}"]`),
+      token: q(`[data-name="${k}"]`),
+    }));
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      /* Where each name token sits at progress 0: its layout position inside the editor,
+         passed through the editor's start transform (centred + scaled, origin = centre).
+         Computed from layout boxes, so it's correct whatever the current scroll/transform. */
+      const geometry = () => {
+        const e = layoutBox(editor, section);
+        const ecx = e.x + e.w / 2;
+        const ecy = e.y + e.h / 2;
+        const dx = section.clientWidth / 2 - ecx;
+        const flights = words.map(({ word, token }) => {
+          const tk = layoutBox(token, section);
+          const wd = layoutBox(word, section);
+          const ratio =
+            parseFloat(getComputedStyle(token).fontSize) /
+            parseFloat(getComputedStyle(word).fontSize);
+          const cx = ecx + EDITOR_START_SCALE * (tk.x + tk.w / 2 - ecx) + dx;
+          const cy = ecy + EDITOR_START_SCALE * (tk.y + tk.h / 2 - ecy);
+          return {
+            x: cx - (wd.x + wd.w / 2),
+            y: cy - (wd.y + wd.h / 2),
+            scale: EDITOR_START_SCALE * ratio,
+          };
+        });
+        return { dx, flights };
+      };
+
+      const header = document.querySelector<HTMLElement>("[data-topbar]");
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: section,
+          start: () => `top ${header?.offsetHeight ?? 0}px`,
+          end: "+=85%",
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      // The editor recedes from centre stage to its column.
+      tl.fromTo(
+        editor,
+        { x: () => geometry().dx, scale: EDITOR_START_SCALE, opacity: 1 },
+        { x: 0, scale: 0.94, opacity: 0.45, ease: "power2.inOut", duration: 1 },
+        0,
+      );
+      // The name tokens detach: a ghost stays in the code…
+      tl.fromTo(
+        words.map((w) => w.token),
+        { opacity: 1 },
+        { opacity: 0.15, duration: 0.15 },
+        0.02,
+      );
+      // …while the real words fly and scale into the <h1>.
+      words.forEach(({ word }, i) => {
+        tl.fromTo(
+          word,
+          {
+            x: () => geometry().flights[i].x,
+            y: () => geometry().flights[i].y,
+            scale: () => geometry().flights[i].scale,
+          },
+          { x: 0, y: 0, scale: 1, ease: "power3.inOut", duration: 0.8 },
+          i * 0.04,
+        );
+        tl.fromTo(word, { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.02 + i * 0.04);
+      });
+      tl.fromTo(
+        reveals,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, ease: "power2.out", duration: 0.3, stagger: 0.08 },
+        0.6,
+      );
+
+      // Keyboard users tabbing to a CTA before the sequence ends: jump to the end of it.
+      const onFocusIn = (event: FocusEvent) => {
+        const st = tl.scrollTrigger;
+        if (st && st.progress < 1 && reveals.some((r) => r.contains(event.target as Node))) {
+          st.scroll(st.end);
+        }
+      };
+      root.addEventListener("focusin", onFocusIn);
+      return () => root.removeEventListener("focusin", onFocusIn);
+    });
+
+    mm.add("(max-width: 1023.98px)", () => {
+      // Mobile: no pin, no flight, just a short fade/slide in.
+      gsap.fromTo(
+        [...words.map((w) => w.word), ...reveals],
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: 0.1 },
+      );
+    });
+
+    // Clash Display changes the name's size when it loads: re-measure.
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
+    return () => mm.revert();
+  }, [enabled]);
+
+  const typing = live !== null;
+
+  return (
+    <div
+      ref={rootRef}
+      data-hero="ssr"
+      className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,33rem)]"
+    >
+      <div className="min-w-0">
+        <h1 className="relative z-10 font-display text-[clamp(56px,21vw,128px)] leading-[0.86] font-semibold tracking-[-0.045em] whitespace-nowrap uppercase lg:text-[min(12vw,232px,25svh)]">
+          <span data-hero-word="first" className="inline-block">
+            {firstName}
+          </span>
+          <br />
+          <span data-hero-word="last" className="inline-block">
+            {lastName}
+          </span>
+          <span data-hero-word="dot" aria-hidden="true" className="inline-block text-signal">
+            _
+          </span>
+        </h1>
+
+        <p
+          data-hero-reveal
+          className="mt-8 max-w-[34rem] text-lg leading-normal text-fg-2 sm:text-xl"
+        >
+          {t("subtitle")}
+        </p>
+
+        <div data-hero-reveal className="mt-9 flex flex-wrap gap-3">
+          <StageLink
+            stage="compile"
+            className="inline-flex items-center rounded-[10px] bg-fg px-[22px] py-[15px] text-[15px] font-semibold text-bg transition-opacity hover:opacity-90"
+          >
+            {t("ctaWork")}
+          </StageLink>
+          {cvMenu}
+        </div>
+      </div>
+
+      <figure
+        data-hero-editor
+        aria-label={t("editor")}
+        className="[container-type:inline-size] relative min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface shadow-[var(--editor-shadow)] lg:focus-within:opacity-100! lg:hover:opacity-100!"
+      >
+        <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-3.5 py-2.5">
+          <span aria-hidden="true" className="size-2.5 rounded-full bg-line" />
+          <span aria-hidden="true" className="size-2.5 rounded-full bg-line" />
+          <span aria-hidden="true" className="size-2.5 rounded-full bg-line" />
+          <span className="ml-3 rounded-t-md border border-line border-b-signal bg-surface px-2.5 py-1 font-mono text-xs">
+            rayen.zl
+          </span>
+          {typing && (
+            <span aria-hidden="true" className="ml-auto font-mono text-micro text-muted">
+              {t("skip")}
+            </span>
+          )}
+        </div>
+
+        <pre
+          data-hero-code
+          className="overflow-x-auto px-3 py-4 font-mono text-[clamp(8px,calc((100cqi-2.75rem)/36.5),14px)] leading-[1.85] sm:px-[18px] sm:py-5"
+        >
+          <CodeView source={source} typed={typed} typing={typing} />
+        </pre>
+
+        <div
+          data-hero-code
+          aria-live="off"
+          className="border-t border-line bg-[var(--editor-log)] px-3 py-3.5 font-mono text-[clamp(10px,2.4cqi,12px)] leading-[1.9] text-muted sm:px-[18px]"
+        >
+          {LOG_STEPS.map((step, i) => (
+            <div
+              key={step}
+              className={`flex items-baseline gap-2 transition-opacity duration-150 ${i < logShown ? "opacity-100" : "opacity-0"}`}
+            >
+              <span>{t(`log.${step}`)}</span>
+              <span
+                aria-hidden="true"
+                className="flex-1 translate-y-[-0.3em] border-b border-dotted border-line"
+              />
+              <span className="text-str">{t("log.ok")}</span>
+            </div>
+          ))}
+          <div
+            className={`text-fg transition-opacity duration-150 ${logShown === LOG_ROWS ? "opacity-100" : "opacity-0"}`}
+          >
+            <span aria-hidden="true" className="text-str">
+              ✓
+            </span>{" "}
+            {t("log.done")}
+          </div>
+        </div>
+      </figure>
+    </div>
+  );
+}

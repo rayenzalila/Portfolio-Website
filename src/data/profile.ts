@@ -18,8 +18,18 @@ export const ProfileSchema = z.object({
     timezone: z.string(),
   }),
   headline: z.string().min(1),
-  /** Hero subtitle under the name (mockup copy). */
+  /** Hero subtitle under the name. The translated copy lives in messages/ (hero.subtitle). */
   tagline: z.string().min(1),
+  /** `builds:` line of rayen.zl — what I ship. Code values, not translated. */
+  builds: z
+    .array(z.string().regex(/^[a-z]+$/))
+    .min(1)
+    .max(4),
+  /** `stack:` line of rayen.zl — must be valid zl identifiers (the lexer reads them). */
+  stack: z
+    .array(z.string().regex(/^[A-Za-z][A-Za-z0-9]*$/))
+    .min(1)
+    .max(6),
   status: z.string().min(1),
   /** Short intro paragraphs for 01 — Lex. The lexer tokenizes these at build time. */
   bio: z.array(z.string().min(1)).min(1).max(3),
@@ -63,8 +73,9 @@ export const profile = ProfileSchema.parse({
     timezone: "Africa/Tunis",
   },
   headline: "Software engineer · web & mobile",
-  tagline:
-    "Software engineer. I build products end-to-end — from the database schema to the last pixel of the interface.",
+  tagline: "Software engineer — I build products end-to-end, from database to pixel.",
+  builds: ["web", "mobile", "data"],
+  stack: ["React", "Next", "TypeScript", "Node", "PostgreSQL"],
   status: "open to opportunities",
   bio: [
     "I'm Rayen, 21, a third-year Software Engineering student at École Polytechnique de Sousse, graduating in 2027.",
