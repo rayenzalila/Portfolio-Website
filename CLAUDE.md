@@ -65,7 +65,7 @@ The portfolio is a program, and scrolling it compiles me.
 - Body: **General Sans** (Fontshare, self-hosted).
 - Code/labels/UI chrome: **Geist Mono** (`geist` package).
 - Load with `next/font/local`, `display: swap`, subset to Latin + Latin-ext (French accents).
-- Scale: fluid `clamp()` sizes; hero name ≥ 12vw on desktop.
+- Scale: fluid `clamp()` sizes; hero name ~10vw on desktop, sized like the mockup and capped by its column width so it never crowds the editor (the editor stays full strength, never dimmed).
 
 **Look & feel:** precise, engineered, calm. Thin 1px lines, a faint 8px baseline grid visible in the background, monospace labels like `// 03 — compile`, line numbers in the gutter of sections. Generous whitespace. No glassmorphism, no purple-blue gradients, no generic stock 3D blobs, no emojis in UI.
 
