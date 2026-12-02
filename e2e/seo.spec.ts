@@ -32,11 +32,16 @@ test("sitemap, robots, manifest", async ({ request }) => {
   expect((await request.get("/manifest.webmanifest")).ok()).toBe(true);
 });
 
-test("cv: printable, IT-only, chrome hidden in print", async ({ page }) => {
+test("cv: printable, leadership last, no business role, chrome hidden in print", async ({
+  page,
+}) => {
   await page.goto("/en/cv");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rayen Zalila");
   await expect(page.locator("main")).toContainText("Frontend Development Intern");
-  await expect(page.locator("main")).not.toContainText("AIESEC");
+  await expect(page.locator("main")).not.toContainText("Business Development");
+  const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
+  expect(headings.at(-1)).toBe("Leadership");
+  await expect(page.locator("main")).toContainText("Organizing Committee President");
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("header[data-topbar]")).toBeHidden();
 });

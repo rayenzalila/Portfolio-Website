@@ -39,7 +39,7 @@ export const ExperienceSchema = z.object({
   diff: z.array(z.object({ op: z.enum(["+", "~"]), text: Localized })),
   /** Optional git tag (milestone) shown on the commit. */
   tag: z.string().optional(),
-  /** Listed on the /cv page, which is IT-only. false for business and leadership roles. */
+  /** Listed on the /cv page (IT roles + a short leadership section). false = left out. */
   inCv: z.boolean().default(true),
 });
 
@@ -125,7 +125,6 @@ export const experience = z
     },
     {
       id: "aiesec-igv-tl",
-      inCv: false,
       kind: "leadership",
       branch: "aiesec",
       role: {
@@ -153,7 +152,6 @@ export const experience = z
     },
     {
       id: "aiesec-ocp",
-      inCv: false,
       kind: "leadership",
       branch: "aiesec",
       role: { en: "Organizing Committee President", fr: "Président du comité d’organisation" },
@@ -179,7 +177,6 @@ export const experience = z
     },
     {
       id: "aiesec-ocvp-marketing",
-      inCv: false,
       kind: "leadership",
       branch: "aiesec",
       role: { en: "OCVP Marketing", fr: "OCVP Marketing" },

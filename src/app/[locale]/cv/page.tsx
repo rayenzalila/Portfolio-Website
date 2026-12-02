@@ -48,7 +48,8 @@ const bareUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace
 /**
  * /[locale]/cv — a plain, printable CV built from src/data: a backup to the PDFs.
  * ATS-friendly on purpose: one column, real headings, plain text, links written out in full,
- * no icons or tables. IT-only: business and leadership roles are left out (experience.inCv).
+ * no icons or tables. IT roles first; leadership closes the page as one line per role.
+ * Roles with experience.inCv = false (business development) are left out.
  * The print stylesheet (globals.css) hides the site chrome and forces black on white.
  */
 export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
@@ -60,7 +61,8 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
   // French puts a (non-breaking) space before a colon.
   const colon = locale === "fr" ? " :" : ":";
   const site = bareUrl(siteUrl.toString());
-  const roles = experience.filter((e) => e.kind !== "education" && e.inCv);
+  const roles = experience.filter((e) => e.kind === "work" && e.inCv);
+  const leadership = experience.filter((e) => e.kind === "leadership" && e.inCv);
   const education = experience.filter((e) => e.kind === "education");
   const orgOf = (e: Experience) => branches.find((b) => b.id === e.branch)?.org ?? "";
   const period = (e: Experience) =>
@@ -223,6 +225,23 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
               .map((l) => `${capitalize(tLang(l.code))} (${t(`levels.${l.level}`)})`)
               .join(" · ")}
           </p>
+        </CvSection>
+
+        <CvSection title={t("headings.leadership")}>
+          <ul className="space-y-1">
+            {leadership.map((e) => (
+              <li
+                key={e.id}
+                className="flex break-inside-avoid flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <span>
+                  <span className="font-medium text-fg">{e.role[locale]}</span>
+                  {` — ${orgOf(e)}${e.scope ? `, ${e.scope[locale]}` : ""}`}
+                </span>
+                <span className="font-mono text-[13px] text-muted">{period(e)}</span>
+              </li>
+            ))}
+          </ul>
         </CvSection>
       </article>
     </main>

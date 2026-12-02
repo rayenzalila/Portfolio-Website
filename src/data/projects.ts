@@ -154,7 +154,7 @@ export const projects = ProjectsSchema.parse([
     },
     context: {
       en: "Client project, also a school project",
-      fr: "Projet client, également projet d’école",
+      fr: "Projet client, réalisé aussi dans le cadre de l’école",
     },
     features: {
       en: ["Product catalogue", "Cart", "Checkout", "User accounts", "Admin panel"],
