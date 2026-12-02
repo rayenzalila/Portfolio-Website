@@ -117,6 +117,31 @@
     "emptyFeatured": "// no featured artifact for target: {target}. see below ↓",
     "emptyOther": "// no other artifact for target: {target}"
   },
+  "link": {
+    "title": "git log --experience",
+    "subtitle": "Roles run in parallel branches. Click a commit for the full diff.",
+    "subtitleTouch": "Roles run in parallel branches. Tap a commit for the full diff.",
+    "now": "now",
+    "expected": "expected",
+    "partTime": "part-time",
+    "fullTime": "full-time",
+    "kind": {
+      "work": "work",
+      "leadership": "leadership",
+      "education": "education"
+    },
+    "onBranch": "branch {branch}",
+    "more": "{count, plural, one {··· # more line} other {··· # more lines}}",
+    "diff": {
+      "added": "added",
+      "changed": "changed"
+    },
+    "meta": {
+      "branch": "branch",
+      "date": "date",
+      "type": "type"
+    }
+  },
   "projects": {
     "status": {
       "shipped": "shipped",
@@ -152,8 +177,7 @@
     "links": "// links",
     "link": {
       "live": "open live site",
-      "repo": "view source",
-      "store": "store listing"
+      "repo": "view source"
     },
     "noLinks": {
       "in-build": "// in build — not public yet",

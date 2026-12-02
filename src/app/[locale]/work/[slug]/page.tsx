@@ -47,7 +47,7 @@ export async function generateMetadata({
   };
 }
 
-const LINK_KINDS = ["live", "repo", "store"] as const;
+const LINK_KINDS = ["live", "repo"] as const;
 
 /**
  * /[locale]/work/[slug] — one build artifact, short and visual (CLAUDE.md):

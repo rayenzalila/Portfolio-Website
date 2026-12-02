@@ -117,6 +117,31 @@
     "emptyFeatured": "// aucun artefact phare pour la cible : {target}. voir plus bas ↓",
     "emptyOther": "// aucun autre artefact pour la cible : {target}"
   },
+  "link": {
+    "title": "git log --experience",
+    "subtitle": "Les rôles tournent sur des branches parallèles. Cliquez sur un commit pour voir le diff complet.",
+    "subtitleTouch": "Les rôles tournent sur des branches parallèles. Touchez un commit pour voir le diff complet.",
+    "now": "aujourd'hui",
+    "expected": "prévu",
+    "partTime": "temps partiel",
+    "fullTime": "temps plein",
+    "kind": {
+      "work": "poste",
+      "leadership": "leadership",
+      "education": "formation"
+    },
+    "onBranch": "branche {branch}",
+    "more": "{count, plural, one {··· # ligne de plus} other {··· # lignes de plus}}",
+    "diff": {
+      "added": "ajouté",
+      "changed": "modifié"
+    },
+    "meta": {
+      "branch": "branche",
+      "date": "date",
+      "type": "type"
+    }
+  },
   "projects": {
     "status": {
       "shipped": "en ligne",
@@ -152,8 +177,7 @@
     "links": "// liens",
     "link": {
       "live": "voir le site",
-      "repo": "voir le code",
-      "store": "fiche store"
+      "repo": "voir le code"
     },
     "noLinks": {
       "in-build": "// en construction — pas encore public",

@@ -47,8 +47,7 @@ export const ProjectSchema = z.object({
   links: z.object({
     live: z.string().url().optional(),
     repo: z.string().url().optional(),
-    /** App Store / Google Play listing. */
-    store: z.string().url().optional(),
+    // No store links (App Store / Google Play) for any project, by choice.
   }),
   /** Empty array → generated placeholder visual. images[0] = card cover, images[1] = hover. */
   images: z.array(ImageSchema),
