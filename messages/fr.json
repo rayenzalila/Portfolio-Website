@@ -46,9 +46,10 @@
   },
   "footer": {
     "exit": "exit 0",
-    "copyright": "© 2026 Rayen Zalila",
+    "copyright": "© {year} Rayen Zalila",
     "built": "fait avec Next.js — compilé à Sousse",
-    "back": "retour à la source ↑"
+    "back": "retour à la source ↑",
+    "links": "Ailleurs"
   },
   "hero": {
     "label": "ingénieur logiciel · {city}, {country}",
@@ -141,6 +142,83 @@
       "date": "date",
       "type": "type"
     }
+  },
+  "run": {
+    "title": "Lançons quelque chose<br></br>ensemble<dot>.</dot>",
+    "formLabel": "Formulaire de contact",
+    "prompt": "visiteur@rayen.dev:~$",
+    "command": "./rayen --hire",
+    "fields": {
+      "name": "nom",
+      "email": "email",
+      "company": "entreprise",
+      "companyOptional": "(facultatif)",
+      "type": "type",
+      "message": "message"
+    },
+    "types": {
+      "job": "emploi",
+      "internship": "stage",
+      "freelance": "projet freelance",
+      "collaboration": "collaboration",
+      "other": "autre"
+    },
+    "honeypot": "Laissez ce champ vide",
+    "errors": {
+      "name": {
+        "short": "nom : 2 caractères minimum",
+        "long": "nom : 80 caractères maximum"
+      },
+      "email": {
+        "invalid": "email : adresse invalide"
+      },
+      "company": {
+        "long": "entreprise : 100 caractères maximum"
+      },
+      "type": {
+        "required": "type : choisissez-en un"
+      },
+      "message": {
+        "short": "message : 10 caractères minimum",
+        "long": "message : 2000 caractères maximum"
+      },
+      "summary": "{count, plural, one {# champ à corriger} other {# champs à corriger}} : {fields}"
+    },
+    "execute": "exécuter",
+    "send": "Envoyer le message",
+    "viewClassic": "formulaire classique",
+    "viewTerminal": "mode terminal",
+    "out": {
+      "sending": "envoi…",
+      "delivered": "✓ envoyé. Je réponds sous 48 h.",
+      "dryRun": "// dev : pas de clés Resend, message affiché dans la console serveur",
+      "rate": "✗ trop de messages. Réessayez dans {minutes, plural, one {# minute} other {# minutes}}.",
+      "send": "✗ échec de l'envoi. Écrivez-moi directement :",
+      "invalid": "✗ saisie invalide : corrigez les champs ci-dessus.",
+      "again": "relancer"
+    },
+    "links": {
+      "label": "Autres moyens de me joindre",
+      "copy": "copier",
+      "copyLabel": "Copier l'adresse email {email}",
+      "copied": "copié dans le presse-papiers",
+      "copyFailed": "copie impossible, sélectionnez l'adresse",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "cv": "cv.pdf",
+      "cvPending": "pdf à venir",
+      "cvEn": "Télécharger le CV en anglais",
+      "cvFr": "Télécharger le CV en français",
+      "external": "(nouvel onglet)"
+    }
+  },
+  "email": {
+    "subject": "Message bien reçu — Rayen Zalila",
+    "title": "message reçu",
+    "greeting": "Bonjour {name},",
+    "body": "Merci pour votre message ({type}). Il m'est bien parvenu et je vous réponds sous 48 heures.",
+    "quote": "// votre message",
+    "signoff": "— Rayen Zalila, ingénieur logiciel, Sousse"
   },
   "projects": {
     "status": {

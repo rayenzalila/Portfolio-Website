@@ -3,17 +3,13 @@ import { Hero } from "@/components/sections/hero/Hero";
 import { Lex } from "@/components/sections/lex/Lex";
 import { Link } from "@/components/sections/link/Link";
 import { Parse } from "@/components/sections/parse/Parse";
-import { SectionShell } from "@/components/sections/SectionShell";
+import { Run } from "@/components/sections/run/Run";
 import { StageDivider } from "@/components/sections/StageDivider";
-import { STAGES } from "@/lib/stages";
 
 /**
  * The one-page compile journey: 00 source → 05 run.
- * Stages without content yet render an empty shell; real sections replace them one by one.
  */
 export default function HomePage() {
-  const [, , , , , ...pending] = STAGES;
-
   return (
     <main
       id="main"
@@ -27,9 +23,7 @@ export default function HomePage() {
       <Parse />
       <Compile />
       <Link />
-      {pending.map((stage) => (
-        <SectionShell key={stage.id} stage={stage} className="min-h-[70svh] border-t border-line" />
-      ))}
+      <Run />
     </main>
   );
 }

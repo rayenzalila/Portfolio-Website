@@ -46,9 +46,10 @@
   },
   "footer": {
     "exit": "exit 0",
-    "copyright": "© 2026 Rayen Zalila",
+    "copyright": "© {year} Rayen Zalila",
     "built": "built with Next.js — compiled in Sousse",
-    "back": "back to source ↑"
+    "back": "back to source ↑",
+    "links": "Elsewhere"
   },
   "hero": {
     "label": "software engineer · {city}, {country}",
@@ -141,6 +142,83 @@
       "date": "date",
       "type": "type"
     }
+  },
+  "run": {
+    "title": "Let's run something<br></br>together<dot>.</dot>",
+    "formLabel": "Contact form",
+    "prompt": "visitor@rayen.dev:~$",
+    "command": "./rayen --hire",
+    "fields": {
+      "name": "name",
+      "email": "email",
+      "company": "company",
+      "companyOptional": "(optional)",
+      "type": "type",
+      "message": "message"
+    },
+    "types": {
+      "job": "job",
+      "internship": "internship",
+      "freelance": "freelance project",
+      "collaboration": "collaboration",
+      "other": "other"
+    },
+    "honeypot": "Leave this field empty",
+    "errors": {
+      "name": {
+        "short": "name: at least 2 characters",
+        "long": "name: 80 characters max"
+      },
+      "email": {
+        "invalid": "email: not a valid address"
+      },
+      "company": {
+        "long": "company: 100 characters max"
+      },
+      "type": {
+        "required": "type: pick one"
+      },
+      "message": {
+        "short": "message: at least 10 characters",
+        "long": "message: 2000 characters max"
+      },
+      "summary": "{count, plural, one {# field needs fixing} other {# fields need fixing}}: {fields}"
+    },
+    "execute": "execute",
+    "send": "Send message",
+    "viewClassic": "use classic form",
+    "viewTerminal": "use terminal",
+    "out": {
+      "sending": "sending…",
+      "delivered": "✓ delivered. I'll reply within 48h.",
+      "dryRun": "// dev: no Resend keys set, message logged in the server console",
+      "rate": "✗ rate limited: too many messages. try again in {minutes, plural, one {# minute} other {# minutes}}.",
+      "send": "✗ delivery failed. email me directly:",
+      "invalid": "✗ invalid input: fix the fields above.",
+      "again": "run again"
+    },
+    "links": {
+      "label": "Other ways to reach me",
+      "copy": "copy",
+      "copyLabel": "Copy email address {email}",
+      "copied": "copied to clipboard",
+      "copyFailed": "couldn't copy, select the address instead",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "cv": "cv.pdf",
+      "cvPending": "pdf pending",
+      "cvEn": "Download CV in English",
+      "cvFr": "Download CV in French",
+      "external": "(opens in a new tab)"
+    }
+  },
+  "email": {
+    "subject": "Got your message — Rayen Zalila",
+    "title": "message received",
+    "greeting": "Hi {name},",
+    "body": "Thanks for reaching out. Your message ({type}) reached me and I'll reply within 48 hours.",
+    "quote": "// what you sent",
+    "signoff": "— Rayen Zalila, software engineer, Sousse"
   },
   "projects": {
     "status": {

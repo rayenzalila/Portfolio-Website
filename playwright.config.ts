@@ -21,6 +21,8 @@ export default defineConfig({
     command: `pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}/en`,
     reuseExistingServer: true,
+    // The contact form logs instead of emailing, even if Resend keys are set locally.
+    env: { CONTACT_DRY_RUN: "1" },
     timeout: 120_000,
   },
 });
