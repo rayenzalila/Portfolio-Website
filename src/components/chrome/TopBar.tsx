@@ -13,7 +13,7 @@ export function TopBar() {
   return (
     <header
       data-topbar
-      className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-[6px]"
+      className="sticky top-0 z-40 border-b print:hidden border-line bg-bg/90 backdrop-blur-[6px]"
     >
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-4 py-3 md:px-10 lg:py-3.5">
         <StageLink

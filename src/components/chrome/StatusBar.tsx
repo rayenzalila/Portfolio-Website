@@ -33,7 +33,7 @@ export function StatusBar({ timeZone }: { timeZone: string }) {
   return (
     <aside
       aria-label={t("a11y.statusBar")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] font-mono text-micro text-muted"
+      className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] font-mono text-micro text-muted"
     >
       <div className="flex h-9 items-center gap-2 px-3 whitespace-nowrap sm:gap-4 sm:px-5">
         <span className="rounded-[3px] bg-signal px-2 py-0.5 text-on-signal uppercase">

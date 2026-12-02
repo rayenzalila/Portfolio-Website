@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Rayen Zalila — Ingénieur logiciel",
-    "description": "Rayen Zalila, ingénieur logiciel à Sousse, en Tunisie. Des produits web, mobile et data, conçus de bout en bout."
+    "description": "Rayen Zalila, ingénieur logiciel à Sousse, en Tunisie. Des produits web, mobiles et data, conçus de bout en bout."
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
     "stagesNav": "Étapes de compilation",
-    "statusBar": "Barre d'état de l'éditeur",
+    "statusBar": "Barre d’état de l’éditeur",
     "home": "Rayen Zalila, retour à la source",
     "lineNumbers": "Numéros de ligne"
   },
@@ -31,7 +31,7 @@
     "open": "ouvert aux opportunités",
     "language": "Langue",
     "theme": {
-      "label": "Changer de thème, actuel : {theme}",
+      "label": "Changer de thème (actuel : {theme})",
       "ink": "encre",
       "paper": "papier"
     },
@@ -55,7 +55,7 @@
     "label": "ingénieur logiciel · {city}, {country}",
     "country": "tunisie",
     "editor": "Fichier source rayen.zl",
-    "skip": "une touche — passer",
+    "skip": "une touche pour passer",
     "subtitle": "Ingénieur logiciel — je construis des produits de bout en bout, de la base de données au pixel.",
     "ctaWork": "Voir les artefacts de build →",
     "ctaCv": "Télécharger le CV",
@@ -69,7 +69,8 @@
       "link": "édition des liens",
       "ok": "ok",
       "done": "compilé en 0,42 s — défilez pour exécuter ↓"
-    }
+    },
+    "cvHtml": "version web, imprimable"
   },
   "divider": {
     "loaded": "{stage} chargée",
@@ -80,7 +81,7 @@
     "viewTokens": "voir en tokens",
     "viewText": "voir en texte",
     "assembling": "// assemblage…",
-    "done": "// j'apprends chaque jour",
+    "done": "// j’apprends chaque jour",
     "languages": {
       "ar": "arabe",
       "fr": "français",
@@ -95,8 +96,8 @@
     "treeLabel": "Arbre des compétences. Les flèches passent d’un nœud à l’autre, Entrée ouvre les projets.",
     "listLabel": "Les compétences, en liste",
     "node": "nœud : {path}",
-    "usedIn": "{count, plural, =0 {utilisé en : cours · École Polytechnique de Sousse} one {utilisé dans # artefact} other {utilisé dans # artefacts}}",
-    "nodeLabel": "{label}, {domain}, {count, plural, =0 {utilisé en cours à l’École Polytechnique de Sousse} one {# projet} other {# projets}}",
+    "usedIn": "{count, plural, =0 {vu en cours · École Polytechnique de Sousse} one {utilisé dans # artefact} other {utilisé dans # artefacts}}",
+    "nodeLabel": "{label}, {domain}, {count, plural, =0 {vu en cours à l’École Polytechnique de Sousse} one {# projet} other {# projets}}",
     "domainLabel": "{label}, {count} outils",
     "panelLabel": "Où la compétence choisie a servi",
     "back": "Échap — retour à l’arbre"
@@ -120,9 +121,9 @@
   },
   "link": {
     "title": "git log --experience",
-    "subtitle": "Les rôles tournent sur des branches parallèles. Cliquez sur un commit pour voir le diff complet.",
-    "subtitleTouch": "Les rôles tournent sur des branches parallèles. Touchez un commit pour voir le diff complet.",
-    "now": "aujourd'hui",
+    "subtitle": "Les rôles menés en parallèle ont chacun leur branche. Cliquez sur un commit pour afficher le diff complet.",
+    "subtitleTouch": "Les rôles menés en parallèle ont chacun leur branche. Touchez un commit pour afficher le diff complet.",
+    "now": "aujourd’hui",
     "expected": "prévu",
     "partTime": "temps partiel",
     "fullTime": "temps plein",
@@ -150,7 +151,7 @@
     "command": "./rayen --hire",
     "fields": {
       "name": "nom",
-      "email": "email",
+      "email": "e-mail",
       "company": "entreprise",
       "companyOptional": "(facultatif)",
       "type": "type",
@@ -170,7 +171,7 @@
         "long": "nom : 80 caractères maximum"
       },
       "email": {
-        "invalid": "email : adresse invalide"
+        "invalid": "e-mail : adresse invalide"
       },
       "company": {
         "long": "entreprise : 100 caractères maximum"
@@ -193,16 +194,16 @@
       "delivered": "✓ envoyé. Je réponds sous 48 h.",
       "dryRun": "// dev : pas de clés Resend, message affiché dans la console serveur",
       "rate": "✗ trop de messages. Réessayez dans {minutes, plural, one {# minute} other {# minutes}}.",
-      "send": "✗ échec de l'envoi. Écrivez-moi directement :",
+      "send": "✗ échec de l’envoi. Écrivez-moi directement :",
       "invalid": "✗ saisie invalide : corrigez les champs ci-dessus.",
       "again": "relancer"
     },
     "links": {
       "label": "Autres moyens de me joindre",
       "copy": "copier",
-      "copyLabel": "Copier l'adresse email {email}",
+      "copyLabel": "Copier l’adresse e-mail {email}",
       "copied": "copié dans le presse-papiers",
-      "copyFailed": "copie impossible, sélectionnez l'adresse",
+      "copyFailed": "copie impossible, sélectionnez l’adresse",
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "cv": "cv.pdf",
@@ -216,13 +217,13 @@
     "subject": "Message bien reçu — Rayen Zalila",
     "title": "message reçu",
     "greeting": "Bonjour {name},",
-    "body": "Merci pour votre message ({type}). Il m'est bien parvenu et je vous réponds sous 48 heures.",
+    "body": "Merci pour votre message ({type}). Il m’est bien parvenu et je vous réponds sous 48 heures.",
     "quote": "// votre message",
     "signoff": "— Rayen Zalila, ingénieur logiciel, Sousse"
   },
   "projects": {
     "status": {
-      "shipped": "en ligne",
+      "shipped": "livré",
       "in-build": "en construction",
       "completed": "terminé"
     }
@@ -250,7 +251,7 @@
       "next": "Capture suivante",
       "hint": "← → pour naviguer · Échap pour fermer"
     },
-    "features": "// ce que ça fait",
+    "features": "// fonctionnalités",
     "stack": "// stack",
     "links": "// liens",
     "link": {
@@ -273,10 +274,10 @@
     "version": "zl 1.0",
     "prompt": "rz>",
     "input": "Tapez une commande ou cherchez dans le site",
-    "placeholder": "chercher, ou tapez help",
+    "placeholder": "cherchez, ou tapez help",
     "welcome": "// tapez help pour les commandes, ou cherchez directement",
     "loading": "// chargement de l’index…",
-    "loadFailed": "// index de recherche indisponible : les commandes marchent quand même",
+    "loadFailed": "// index de recherche indisponible : les commandes fonctionnent quand même",
     "empty": "// aucun résultat pour « {query} ». essayez help",
     "hints": {
       "navigate": "naviguer",
@@ -360,12 +361,48 @@
       }
     },
     "headings": {
-      "features": "ce que ça fait",
+      "features": "fonctionnalités",
       "stack": "stack",
       "links": "liens"
     },
     "experienceAt": "{role} · {org}",
     "skillContext": "compétence · {domain}",
     "usedIn": "utilisé dans {projects}"
+  },
+  "og": {
+    "homeAlt": "Rayen Zalila — ingénieur logiciel. Le fichier source rayen.zl dans un éditeur.",
+    "workAlt": "{name} — artefact de build signé Rayen Zalila",
+    "build": "build ok",
+    "building": "en construction"
+  },
+  "cv": {
+    "metaTitle": "CV — Rayen Zalila, ingénieur logiciel",
+    "metaDescription": "CV de Rayen Zalila, étudiant en génie logiciel à Sousse, en Tunisie : compétences, projets, expérience et formation.",
+    "label": "// cv.txt — version texte, prête à imprimer",
+    "back": "cd ..",
+    "backLabel": "Retour au portfolio",
+    "print": "Imprimer / enregistrer en PDF",
+    "pdf": "PDF",
+    "headline": "Ingénieur logiciel — Web et mobile",
+    "country": "Tunisie",
+    "summary": "Étudiant en troisième année de Génie Logiciel à l’École Polytechnique de Sousse, diplôme prévu en 2027. Je conçois des produits web et mobiles de bout en bout : base de données, API, interface. J’ai développé l’application mobile Freeness pour Android et iOS pendant mon stage, et je construis mon propre produit, Unilane, du schéma à l’interface.",
+    "headings": {
+      "summary": "Profil",
+      "skills": "Compétences",
+      "projects": "Projets",
+      "experience": "Expérience",
+      "education": "Formation",
+      "languages": "Langues"
+    },
+    "present": "aujourd’hui",
+    "expected": "prévu",
+    "partTime": "temps partiel",
+    "stack": "Stack",
+    "levels": {
+      "native": "langue maternelle",
+      "fluent": "courant",
+      "intermediate": "intermédiaire",
+      "basic": "notions"
+    }
   }
 }

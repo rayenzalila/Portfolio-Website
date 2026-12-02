@@ -46,7 +46,7 @@ test.describe("mobile", () => {
     await setMotion(page, "off");
     await page.goto("/fr#link");
     await expect(page.locator("#link [data-rail]").first()).toBeVisible();
-    await expect(commits(page).nth(3)).toContainText("Président du comité d'organisation");
+    await expect(commits(page).nth(3)).toContainText("Président du comité d’organisation");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow).toBe(0);
   });

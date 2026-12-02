@@ -36,7 +36,7 @@ test.describe("desktop", () => {
     await setMotion(page, "off");
     await page.goto("/fr#parse");
     await page.getByRole("treeitem", { name: /^Selenium,/ }).hover();
-    await expect(panel(page)).toContainText("utilisé en : cours · École Polytechnique de Sousse");
+    await expect(panel(page)).toContainText("vu en cours · École Polytechnique de Sousse");
   });
 
   test("arrow keys move between nodes, Enter opens the panel, Esc returns", async ({ page }) => {

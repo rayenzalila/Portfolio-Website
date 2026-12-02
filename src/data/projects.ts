@@ -178,7 +178,7 @@ export const projects = ProjectsSchema.parse([
     monogram: "BI",
     oneLiner: {
       en: "Sales data warehouse and Power BI dashboard for a retail dataset.",
-      fr: "Entrepôt de données de ventes et tableau de bord Power BI sur un jeu de données retail.",
+      fr: "Entrepôt de données de ventes et tableau de bord Power BI sur un jeu de données de commerce de détail.",
     },
     context: { en: "School project", fr: "Projet d’école" },
     features: {

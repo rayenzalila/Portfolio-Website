@@ -308,3 +308,44 @@
 [data-motion="off"] .rz-palette-overlay {
   animation: none;
 }
+
+/* ───────────────────────── Print ─────────────────────────
+   Any page prints black on white, whatever the theme: the tokens switch to a pure paper
+   palette (syntax colours stay readable in grey-scale). The chrome hides itself (print:hidden).
+   Used mainly by /[locale]/cv. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+  }
+  :root,
+  :root[data-theme="ink"],
+  :root[data-theme="paper"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --line: #c8c8c8;
+    --text: #000000;
+    --text-2: #1a1a1a;
+    --muted: #444444;
+    --cm: #444444;
+    --signal-fg: #000000;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .rz-cv {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .rz-cv a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .rz-cv h2,
+  .rz-cv h3 {
+    break-after: avoid;
+  }
+}

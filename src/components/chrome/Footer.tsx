@@ -19,7 +19,7 @@ export async function Footer() {
   const year = await currentYear();
 
   return (
-    <footer className="mx-auto flex max-w-[1320px] flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-line px-4 pt-7 pb-18 font-mono text-xs text-muted md:px-10">
+    <footer className="mx-auto print:hidden flex max-w-[1320px] flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-line px-4 pt-7 pb-18 font-mono text-xs text-muted md:px-10">
       <span>
         <span className="text-str">{t("exit")}</span>
         <span aria-hidden="true">&nbsp;·&nbsp;</span>

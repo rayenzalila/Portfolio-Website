@@ -39,6 +39,8 @@ export const ExperienceSchema = z.object({
   diff: z.array(z.object({ op: z.enum(["+", "~"]), text: Localized })),
   /** Optional git tag (milestone) shown on the commit. */
   tag: z.string().optional(),
+  /** Listed on the /cv page, which is IT-only. false for business and leadership roles. */
+  inCv: z.boolean().default(true),
 });
 
 export type Branch = z.infer<typeof BranchSchema>;
@@ -65,6 +67,7 @@ export const experience = z
   .parse([
     {
       id: "freeness-bdm",
+      inCv: false,
       kind: "work",
       branch: "freeness",
       role: { en: "Business Development Manager", fr: "Business Development Manager" },
@@ -76,7 +79,7 @@ export const experience = z
           op: "+",
           text: {
             en: "part-time, alongside final year",
-            fr: "à temps partiel, en parallèle de la dernière année",
+            fr: "à temps partiel, en parallèle de ma dernière année d’études",
           },
         },
         {
@@ -100,21 +103,21 @@ export const experience = z
           op: "+",
           text: {
             en: "built the Android/iOS app: onboarding, community, CV builder",
-            fr: "développé l'app Android/iOS : onboarding, communauté, CV builder",
+            fr: "développé l’application Android/iOS : onboarding, communauté, générateur de CV",
           },
         },
         {
           op: "+",
           text: {
             en: "redesigned web community and onboarding",
-            fr: "refonte de la communauté et de l'onboarding web",
+            fr: "refonte de la communauté et de l’onboarding web",
           },
         },
         {
           op: "~",
           text: {
             en: "fixed Netlify deploy previews in a monorepo",
-            fr: "réparé les deploy previews Netlify dans un monorepo",
+            fr: "corrigé les deploy previews Netlify dans un monorepo",
           },
         },
       ],
@@ -122,6 +125,7 @@ export const experience = z
     },
     {
       id: "aiesec-igv-tl",
+      inCv: false,
       kind: "leadership",
       branch: "aiesec",
       role: {
@@ -149,9 +153,10 @@ export const experience = z
     },
     {
       id: "aiesec-ocp",
+      inCv: false,
       kind: "leadership",
       branch: "aiesec",
-      role: { en: "Organizing Committee President", fr: "Président du comité d'organisation" },
+      role: { en: "Organizing Committee President", fr: "Président du comité d’organisation" },
       scope: { en: "local conference", fr: "conférence locale" },
       start: "2025-12",
       end: "2026-02",
@@ -160,7 +165,7 @@ export const experience = z
           op: "+",
           text: {
             en: "led an organizing committee of 15 across departments",
-            fr: "dirigé un comité d'organisation de 15 personnes, tous pôles confondus",
+            fr: "dirigé un comité d’organisation de 15 personnes, tous pôles confondus",
           },
         },
         {
@@ -174,6 +179,7 @@ export const experience = z
     },
     {
       id: "aiesec-ocvp-marketing",
+      inCv: false,
       kind: "leadership",
       branch: "aiesec",
       role: { en: "OCVP Marketing", fr: "OCVP Marketing" },
@@ -193,7 +199,7 @@ export const experience = z
       diff: [
         {
           op: "~",
-          text: { en: "3rd year, graduating in 2027", fr: "en 3e année, diplôme en 2027" },
+          text: { en: "3rd year, graduating in 2027", fr: "en 3e année, diplôme prévu en 2027" },
         },
       ],
     },

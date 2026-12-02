@@ -20,7 +20,7 @@ export function SkipLink() {
         event.preventDefault();
         main.focus();
       }}
-      className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-lg bg-signal px-4 py-3 font-mono text-label text-on-signal focus-visible:translate-y-0"
+      className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-lg bg-signal px-4 py-3 font-mono text-label text-on-signal focus-visible:translate-y-0 print:hidden"
     >
       {t("skipToContent")}
     </a>

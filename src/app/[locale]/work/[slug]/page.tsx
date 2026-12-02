@@ -9,6 +9,9 @@ import { Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { stackTag, TOKEN_CLASS } from "@/lib/stack";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { projectGraph } from "@/lib/seo/structuredData";
 
 /** Every slug, prerendered for each locale (the [locale] layout supplies en and fr). */
 export function generateStaticParams() {
@@ -27,24 +30,19 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/work/[slug]">): Promise<Metadata> {
   const { project, locale } = await resolve(params);
   const t = await getTranslations({ locale, namespace: "work" });
-  const title = t("metaTitle", { name: project.name });
-  const description = project.oneLiner[locale];
-  const cover = project.images[0];
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/${locale}/work/${project.slug}`,
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}/work/${project.slug}`])),
+  const tOg = await getTranslations({ locale, namespace: "og" });
+  return pageMetadata({
+    locale,
+    path: `/work/${project.slug}`,
+    title: t("metaTitle", { name: project.name }),
+    description: project.oneLiner[locale],
+    type: "article",
+    absoluteTitle: true,
+    image: {
+      path: `/${locale}/work/${project.slug}/opengraph-image/card`,
+      alt: tOg("workAlt", { name: project.name }),
     },
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      locale: locale === "fr" ? "fr_FR" : "en_US",
-      ...(cover && { images: [{ url: cover.src, width: cover.width, height: cover.height }] }),
-    },
-  };
+  });
 }
 
 const LINK_KINDS = ["live", "repo"] as const;
@@ -118,6 +116,7 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
 
   return (
     <article className="pt-10 pb-20 md:pt-14">
+      <JsonLd data={projectGraph(project, locale)} />
       {/* ── Title + pitch ── */}
       <header>
         <div className="mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-label md:mb-14">

@@ -69,7 +69,8 @@
       "link": "linking",
       "ok": "ok",
       "done": "compiled in 0.42s — scroll to run ↓"
-    }
+    },
+    "cvHtml": "web version, printable"
   },
   "divider": {
     "loaded": "{stage} loaded",
@@ -367,5 +368,41 @@
     "experienceAt": "{role} · {org}",
     "skillContext": "skill · {domain}",
     "usedIn": "used in {projects}"
+  },
+  "og": {
+    "homeAlt": "Rayen Zalila — software engineer. The rayen.zl source file in an editor.",
+    "workAlt": "{name} — build artifact by Rayen Zalila",
+    "build": "build ok",
+    "building": "in build"
+  },
+  "cv": {
+    "metaTitle": "CV — Rayen Zalila, software engineer",
+    "metaDescription": "CV of Rayen Zalila, software engineering student in Sousse, Tunisia: skills, projects, experience and education.",
+    "label": "// cv.txt — plain build, print-ready",
+    "back": "cd ..",
+    "backLabel": "Back to the portfolio",
+    "print": "Print / save as PDF",
+    "pdf": "PDF",
+    "headline": "Software Engineer — Web & Mobile",
+    "country": "Tunisia",
+    "summary": "Third-year Software Engineering student at École Polytechnique de Sousse, graduating in 2027. I build web and mobile products end to end — database, API, interface. Built the Freeness mobile app for Android and iOS during my internship, and I'm building my own product, Unilane, from schema to UI.",
+    "headings": {
+      "summary": "Profile",
+      "skills": "Skills",
+      "projects": "Projects",
+      "experience": "Experience",
+      "education": "Education",
+      "languages": "Languages"
+    },
+    "present": "Present",
+    "expected": "expected",
+    "partTime": "part-time",
+    "stack": "Stack",
+    "levels": {
+      "native": "native",
+      "fluent": "fluent",
+      "intermediate": "intermediate",
+      "basic": "basic"
+    }
   }
 }

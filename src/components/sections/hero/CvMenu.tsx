@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { profile } from "@/data/profile";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
 const LANGS = ["en", "fr"] as const;
@@ -79,6 +80,21 @@ export function CvMenu({ locale }: { locale: string }) {
               </li>
             );
           })}
+          <li className="mt-1 border-t border-line pt-1">
+            <Link
+              href="/cv"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2"
+            >
+              <span className="w-2" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate">cv.html</span>
+                <span className="text-micro text-muted">{t("cvHtml")}</span>
+              </span>
+              <span aria-hidden="true" className="text-muted">
+                →
+              </span>
+            </Link>
+          </li>
         </ul>
       </div>
     </>

@@ -17,16 +17,29 @@ import { profile } from "@/data/profile";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { prefsInitScript } from "@/lib/prefs";
+import { siteUrl, toLocale } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("meta");
+/**
+ * Site-wide defaults. Each page sets its own title, canonical URL and hreflang alternates
+ * (lib/seo pageMetadata); icons, manifest and OG images come from the metadata files in app/.
+ */
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const name = `${profile.firstName} ${profile.lastName}`;
   return {
+    metadataBase: siteUrl,
     title: t("title"),
     description: t("description"),
+    applicationName: name,
+    authors: [{ name, url: profile.contact.linkedin }],
+    creator: name,
+    formatDetection: { email: false, telephone: false, address: false },
+    robots: { index: true, follow: true },
   };
 }
 
