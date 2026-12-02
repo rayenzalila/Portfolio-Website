@@ -314,7 +314,7 @@ export function SyntaxTree({
                       n.kind === "tool"
                         ? isActive
                           ? "fill-signal stroke-signal"
-                          : "fill-bg stroke-transparent group-hover:stroke-line"
+                          : "fill-bg stroke-transparent group-hocus:stroke-line"
                         : "fill-bg stroke-current",
                     )}
                   />
@@ -354,7 +354,7 @@ export function SyntaxTree({
                 <Link
                   href={projectHref(slug)}
                   prefetch
-                  className="block rounded-lg border border-line p-3 text-sm text-fg transition-colors hover:border-signal hover:text-signal-fg"
+                  className="block rounded-lg border border-line p-3 text-sm text-fg transition-colors hocus:border-signal hocus:text-signal-fg"
                 >
                   {refs[slug].name} <span aria-hidden="true">→</span>
                   <span className="mt-0.5 block font-mono text-xs text-muted">

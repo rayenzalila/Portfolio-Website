@@ -50,7 +50,7 @@ export function ArtifactCard({ artifact }: { artifact: ArtifactView }) {
     <article
       data-card
       {...loopHandlers}
-      className="group/card relative flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-surface outline-offset-[3px] outline-signal-fg transition-colors duration-300 hover:border-signal has-[a:focus-visible]:border-signal has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-solid"
+      className="group/card relative flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-surface outline-offset-[3px] outline-signal-fg transition-colors duration-300 has-[a:focus-visible]:border-signal has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-solid hocus:border-signal"
     >
       <header className="relative flex justify-between gap-3 border-b border-line px-4 py-3 font-mono text-micro whitespace-nowrap text-muted">
         <span className="min-w-0 truncate">artifact: {artifact.slug}</span>
@@ -67,9 +67,9 @@ export function ArtifactCard({ artifact }: { artifact: ArtifactView }) {
         {/* Hover: a fake build progress runs across the header (mockup, first card). */}
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 -bottom-px h-[3px] bg-line opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 group-has-[a:focus-visible]/card:opacity-100"
+          className="absolute inset-x-0 -bottom-px h-[3px] bg-line opacity-0 transition-opacity duration-200 group-has-[a:focus-visible]/card:opacity-100 group-hocus/card:opacity-100"
         >
-          <span className="block h-full origin-left scale-x-0 bg-signal transition-transform duration-[1.4s] ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover/card:scale-x-100 group-has-[a:focus-visible]/card:scale-x-100" />
+          <span className="block h-full origin-left scale-x-0 bg-signal transition-transform duration-[1.4s] ease-[cubic-bezier(0.3,0.7,0.2,1)] group-has-[a:focus-visible]/card:scale-x-100 group-hocus/card:scale-x-100" />
         </span>
       </header>
 
@@ -120,7 +120,7 @@ export function ArtifactCard({ artifact }: { artifact: ArtifactView }) {
           <span className="sr-only"> — {artifact.name}</span>
           <span
             aria-hidden="true"
-            className="ml-1 inline-block transition-transform duration-200 group-hover/card:translate-x-1"
+            className="ml-1 inline-block transition-transform duration-200 group-hocus/card:translate-x-1"
           >
             →
           </span>

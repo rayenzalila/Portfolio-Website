@@ -43,12 +43,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       className="mx-auto max-w-[1320px] px-4 focus-visible:outline-none md:px-10"
     >
       <Hero />
+      {/* Each stage boundary is a divider line (the mockup's border-top between sections,
+          with the stage that just compiled and the one coming next written on it). */}
       <StageDivider from="source" to="lex" />
-      {/* 01 — lex follows the divider (mockup): no top border on it. */}
       <Lex />
+      <StageDivider from="lex" to="parse" />
       <Parse />
+      <StageDivider from="parse" to="compile" />
       <Compile />
+      <StageDivider from="compile" to="link" />
       <Link />
+      <StageDivider from="link" to="run" />
       <Run />
       <JsonLd data={personGraph(locale)} />
     </main>

@@ -120,10 +120,10 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
                     aria-pressed={active}
                     onClick={() => choose(f)}
                     className={cn(
-                      "relative rounded-full border px-3.5 py-[9px] leading-4 transition-colors",
+                      "relative rounded-full border px-3.5 py-[9px] leading-4 transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97]",
                       active
                         ? "border-transparent text-bg"
-                        : "border-line text-fg-2 hover:border-muted hover:text-fg",
+                        : "border-line text-fg-2 hocus:border-muted hocus:text-fg",
                     )}
                   >
                     {active && (
@@ -202,11 +202,11 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
 
 /** Stack names take their syntax colour when the row is hovered (literal classes for Tailwind). */
 const ROW_TOKEN_CLASS = {
-  fn: "group-hover/row:text-fn",
-  kw: "group-hover/row:text-kw",
-  str: "group-hover/row:text-str",
-  num: "group-hover/row:text-num",
-  cm: "group-hover/row:text-cm",
+  fn: "group-hocus/row:text-fn",
+  kw: "group-hocus/row:text-kw",
+  str: "group-hocus/row:text-str",
+  num: "group-hocus/row:text-num",
+  cm: "group-hocus/row:text-cm",
 } as const;
 
 /**
@@ -225,7 +225,7 @@ function OtherRow({ artifact }: { artifact: ArtifactView }) {
       prefetch
       className="group/row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-4 focus-visible:outline-offset-0 md:grid-cols-[2fr_1fr_2fr_64px_24px]"
     >
-      <span className="text-fg transition-colors group-hover/row:text-signal-fg">
+      <span className="text-fg transition-colors group-hocus/row:text-signal-fg">
         {artifact.slug}
       </span>
 
@@ -251,7 +251,7 @@ function OtherRow({ artifact }: { artifact: ArtifactView }) {
 
       <span
         aria-hidden="true"
-        className="col-start-2 row-span-2 row-start-1 self-center text-right text-muted transition duration-200 group-hover/row:text-signal-fg md:col-start-auto md:row-span-1 md:row-start-auto [@media(hover:hover)]:-translate-x-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:translate-x-0 [@media(hover:hover)]:group-hover/row:opacity-100 [@media(hover:hover)]:group-focus-visible/row:translate-x-0 [@media(hover:hover)]:group-focus-visible/row:opacity-100"
+        className="col-start-2 row-span-2 row-start-1 self-center text-right text-muted transition duration-200 group-hocus/row:text-signal-fg md:col-start-auto md:row-span-1 md:row-start-auto [@media(hover:hover)]:-translate-x-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-visible/row:translate-x-0 [@media(hover:hover)]:group-focus-visible/row:opacity-100 [@media(hover:hover)]:group-hocus/row:translate-x-0 [@media(hover:hover)]:group-hocus/row:opacity-100"
       >
         →
       </span>

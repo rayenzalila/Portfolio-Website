@@ -54,7 +54,7 @@ export async function Link() {
   });
 
   return (
-    <SectionShell stage={STAGES[4]} className="border-t border-line">
+    <SectionShell stage={STAGES[4]}>
       <h2 className="mb-3 font-display text-[clamp(36px,9vw,56px)] leading-[1.05] font-semibold tracking-[-0.01em]">
         {t("title")}
       </h2>

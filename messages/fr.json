@@ -405,5 +405,25 @@
       "intermediate": "intermédiaire",
       "basic": "notions"
     }
+  },
+  "fault": {
+    "metaTitle": "404 · Erreur de segmentation",
+    "label": "404 — introuvable",
+    "heading": "Erreur de segmentation",
+    "core": "(core dumped)",
+    "explain": "Cette adresse ne mène à aucune page. La pile ci-dessous, si : chaque frame ouvre une vraie page.",
+    "trace": "trace d'appels, du plus récent au plus ancien",
+    "requested": "chemin demandé",
+    "cta": "recompiler depuis l'accueil",
+    "frames": {
+      "source": "accueil",
+      "lex": "à propos",
+      "parse": "stack",
+      "compile": "projets",
+      "link": "parcours",
+      "run": "contact",
+      "cv": "CV imprimable",
+      "artifact": "projet · {name}"
+    }
   }
 }

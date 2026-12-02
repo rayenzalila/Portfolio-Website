@@ -21,7 +21,7 @@ export function CvMenu({ locale }: { locale: string }) {
       <button
         type="button"
         popoverTarget={MENU_ID}
-        className="rz-cv-anchor inline-flex items-center gap-2.5 rounded-[10px] border border-line px-5 py-3.5 font-mono text-[15px] transition-colors hover:border-muted"
+        className="rz-cv-anchor inline-flex items-center gap-2.5 rounded-[10px] border border-line px-5 py-3.5 font-mono text-[15px] transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97] hocus:border-muted"
       >
         <span aria-hidden="true">↓</span>
         {t("ctaCv")}
@@ -68,7 +68,7 @@ export function CvMenu({ locale }: { locale: string }) {
                     download
                     hrefLang={lang}
                     type="application/pdf"
-                    className={cn(row, "transition-colors hover:bg-surface-2")}
+                    className={cn(row, "transition-colors hocus:bg-surface-2")}
                   >
                     {body}
                   </a>
@@ -83,7 +83,7 @@ export function CvMenu({ locale }: { locale: string }) {
           <li className="mt-1 border-t border-line pt-1">
             <Link
               href="/cv"
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-2"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 transition-colors hocus:bg-surface-2"
             >
               <span className="w-2" />
               <span className="flex min-w-0 flex-1 flex-col">

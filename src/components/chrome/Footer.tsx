@@ -11,7 +11,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-const LINK = "underline-offset-4 hover:text-fg hover:underline";
+const LINK = "rz-link hocus:text-fg";
 
 /** `exit 0` footer, as in the mockup: status · ©, credit, links, back to source. */
 export async function Footer() {
@@ -19,7 +19,7 @@ export async function Footer() {
   const year = await currentYear();
 
   return (
-    <footer className="mx-auto print:hidden flex max-w-[1320px] flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-line px-4 pt-7 pb-18 font-mono text-xs text-muted md:px-10">
+    <footer className="mx-auto flex max-w-[1320px] flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-line px-4 pt-7 pb-18 font-mono text-xs text-muted md:px-10 print:hidden">
       <span>
         <span className="text-str">{t("exit")}</span>
         <span aria-hidden="true">&nbsp;·&nbsp;</span>
@@ -42,7 +42,7 @@ export async function Footer() {
           email
         </a>
       </nav>
-      <StageLink stage="source" className="underline underline-offset-4 hover:text-fg">
+      <StageLink stage="source" className="rz-link-u hocus:text-fg">
         {t("back")}
       </StageLink>
     </footer>

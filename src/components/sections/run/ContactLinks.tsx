@@ -7,7 +7,7 @@ import { useMotionEnabled } from "@/components/motion/MotionProvider";
 import { cn } from "@/lib/cn";
 
 const ROW =
-  "flex items-center justify-between gap-3 rounded-[10px] border border-line p-4 transition-colors hover:border-muted";
+  "flex items-center justify-between gap-3 rounded-[10px] border border-line p-4 transition-colors hocus:border-muted";
 
 /**
  * Contact column next to the terminal: copy-email button (with a toast), LinkedIn, GitHub,
@@ -75,7 +75,7 @@ export function ContactLinks({
       {external(linkedin, t("linkedin"))}
       {external(github, t("github"))}
 
-      <div className={cn(ROW, "hover:border-line")}>
+      <div className={cn(ROW, "hocus:border-line")}>
         <span>
           {t("cv")} <span className="text-muted">—</span>{" "}
           {(["en", "fr"] as const).map((lang, i) => (
@@ -88,7 +88,7 @@ export function ContactLinks({
                   hrefLang={lang}
                   type="application/pdf"
                   aria-label={t(lang === "en" ? "cvEn" : "cvFr")}
-                  className="underline-offset-4 hover:text-signal-fg hover:underline"
+                  className="rz-link hocus:text-signal-fg"
                 >
                   {lang.toUpperCase()}
                 </a>

@@ -327,7 +327,7 @@ export function LexStage({
       <button
         type="button"
         onClick={toggle}
-        className="mt-6 rounded-lg border border-line px-3 py-2 font-mono text-xs text-muted transition-colors hover:border-muted hover:text-fg"
+        className="mt-6 rounded-lg border border-line px-3 py-2 font-mono text-xs text-muted transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97] hocus:border-muted hocus:text-fg"
       >
         <span aria-hidden="true">↻ </span>
         {shown === "tokens" ? t("viewText") : t("viewTokens")}

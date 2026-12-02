@@ -36,7 +36,7 @@ export function PipelineRail({ className }: { className?: string }) {
                   "inline-flex items-center gap-1.5 rounded-full border px-1.5 py-1.5 whitespace-nowrap transition-colors duration-200 sm:px-2.5",
                   isActive
                     ? "border-signal text-signal-fg"
-                    : "border-transparent text-muted hover:text-fg",
+                    : "border-transparent text-muted hocus:text-fg",
                 )}
               >
                 {isActive && <span aria-hidden="true">●</span>}

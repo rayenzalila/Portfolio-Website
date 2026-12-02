@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { StageLink } from "@/components/chrome/StageLink";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { useLenisRef, useMotionEnabled } from "@/components/motion/MotionProvider";
 import { layoutBox } from "@/lib/layoutBox";
 import { CodeView } from "./CodeView";
@@ -317,12 +318,14 @@ export function HeroStage({
         </p>
 
         <div data-hero-reveal className="mt-9 flex flex-wrap gap-3">
-          <StageLink
-            stage="compile"
-            className="inline-flex items-center rounded-[10px] bg-fg px-[22px] py-[15px] text-[15px] font-semibold text-bg transition-opacity hover:opacity-90"
-          >
-            {t("ctaWork")}
-          </StageLink>
+          <Magnetic>
+            <StageLink
+              stage="compile"
+              className="inline-flex items-center rounded-[10px] bg-fg px-[22px] py-[15px] text-[15px] font-semibold text-bg transition-[opacity,scale] duration-150 active:scale-[0.97] hocus:opacity-90"
+            >
+              {t("ctaWork")}
+            </StageLink>
+          </Magnetic>
           {cvMenu}
         </div>
       </div>
@@ -330,7 +333,7 @@ export function HeroStage({
       <figure
         data-hero-editor
         aria-label={t("editor")}
-        className="[container-type:inline-size] relative min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface shadow-[var(--editor-shadow)] lg:focus-within:opacity-100! lg:hover:opacity-100!"
+        className="[container-type:inline-size] relative min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface shadow-[var(--editor-shadow)] lg:focus-within:opacity-100! lg:hocus:opacity-100!"
       >
         <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-3.5 py-2.5">
           <span aria-hidden="true" className="size-2.5 rounded-full bg-line" />

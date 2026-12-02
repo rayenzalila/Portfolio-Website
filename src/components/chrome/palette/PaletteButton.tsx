@@ -48,7 +48,7 @@ export function PaletteButton({
       <button
         {...common}
         className={cn(
-          "items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 font-mono text-xs text-muted transition-colors hover:border-muted hover:text-fg",
+          "items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 font-mono text-xs text-muted transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97] hocus:border-muted hocus:text-fg",
           className,
         )}
       >
@@ -62,7 +62,7 @@ export function PaletteButton({
     <button
       {...common}
       className={cn(
-        "inline-flex h-full items-center px-1.5 transition-colors hover:text-fg",
+        "inline-flex h-full items-center px-1.5 transition-colors hocus:text-fg",
         className,
       )}
     >

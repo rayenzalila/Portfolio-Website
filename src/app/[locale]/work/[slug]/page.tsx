@@ -3,6 +3,7 @@ import { hasLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { Gallery } from "@/components/sections/work/Gallery";
 import { getProject, nextProject, projectPattern, projects } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
@@ -70,16 +71,40 @@ export default function WorkPage({ params }: PageProps<"/[locale]/work/[slug]">)
   );
 }
 
-/** Loading state, in the compiler's words. */
+const SKEL = "rounded-[3px] bg-surface-2";
+
+/**
+ * Loading state: the page's outline as skeleton lines (title, pitch, facts, gallery), with a
+ * caret "typing" the pitch. Same layout as the real page, so nothing jumps when it arrives.
+ */
 function ArtifactLinking() {
   const t = useTranslations("work");
   return (
-    <p role="status" className="min-h-[80svh] pt-14 font-mono text-label text-cm">
-      {t("linking")}
-      <span aria-hidden="true" className="rz-caret">
-        _
-      </span>
-    </p>
+    <div className="min-h-[80svh] pt-10 pb-20 md:pt-14">
+      <p role="status" className="mb-10 font-mono text-label text-cm md:mb-14">
+        {t("linking")}
+      </p>
+      <div aria-hidden="true">
+        <div className={cn(SKEL, "h-[clamp(48px,9vw,128px)] w-[min(70%,640px)]")} />
+        <div className="rz-skel relative mt-8 max-w-[48ch] md:mt-10">
+          <div className="flex flex-col gap-[18px]">
+            <div className={cn(SKEL, "rz-skel-line h-2.5 w-[92%]")} />
+            <div className={cn(SKEL, "rz-skel-line h-2.5 w-[76%]")} />
+            <div className={cn(SKEL, "rz-skel-line h-2.5 w-[48%]")} />
+          </div>
+          <span className="rz-skel-caret absolute -top-1.5 left-0 h-[22px] w-0.5 bg-signal" />
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-5 md:mt-16 md:grid-cols-4">
+          {[40, 70, 55, 45].map((w) => (
+            <div key={w} className="flex flex-col gap-2.5">
+              <div className={cn(SKEL, "h-2 w-10")} />
+              <div className={cn(SKEL, "h-2.5")} style={{ width: `${w}%` }} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 aspect-[16/9] w-full rounded-[14px] border border-line bg-surface md:mt-20" />
+      </div>
+    </div>
   );
 }
 
@@ -123,11 +148,11 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
           <Link
             href={{ pathname: "/", hash: "compile" }}
             aria-label={t("work.backLabel")}
-            className="group text-muted transition-colors hover:text-fg"
+            className="group text-muted transition-colors hocus:text-fg"
           >
             <span
               aria-hidden="true"
-              className="mr-1.5 inline-block transition-transform duration-200 group-hover:-translate-x-1"
+              className="mr-1.5 inline-block transition-transform duration-200 group-hocus:-translate-x-1"
             >
               ←
             </span>
@@ -234,29 +259,30 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
             </h2>
             {links.length > 0 ? (
               <ul className="flex flex-wrap gap-2.5">
-                {links.map(({ kind, href }, i) => (
-                  <li key={kind}>
+                {links.map(({ kind, href }, i) => {
+                  const link = (
                     <a
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "group inline-flex items-center gap-2 rounded-lg px-4 py-3 font-mono text-xs font-medium transition-colors",
+                        "group inline-flex items-center gap-2 rounded-lg px-4 py-3 font-mono text-xs font-medium transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97]",
                         i === 0
-                          ? "bg-signal text-on-signal hover:opacity-90"
-                          : "border border-line text-fg hover:border-muted",
+                          ? "bg-signal text-on-signal hocus:opacity-90"
+                          : "border border-line text-fg hocus:border-muted",
                       )}
                     >
                       {t(`work.link.${kind}`)}
                       <span
                         aria-hidden="true"
-                        className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="inline-block transition-transform duration-200 group-hocus:translate-x-0.5 group-hocus:-translate-y-0.5"
                       >
                         ↗
                       </span>
                     </a>
-                  </li>
-                ))}
+                  );
+                  return <li key={kind}>{i === 0 ? <Magnetic>{link}</Magnetic> : link}</li>;
+                })}
               </ul>
             ) : (
               <p className="font-mono text-label text-muted">
@@ -281,12 +307,12 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
             {t("work.next")}{" "}
             <span
               aria-hidden="true"
-              className="inline-block text-signal-fg transition-transform duration-200 group-hover:translate-x-1"
+              className="inline-block text-signal-fg transition-transform duration-200 group-hocus:translate-x-1"
             >
               →
             </span>
           </span>
-          <span className="mt-2 block font-display text-[clamp(36px,6vw,64px)] leading-[1] font-semibold tracking-[-0.02em] transition-colors group-hover:text-signal-fg">
+          <span className="mt-2 block font-display text-[clamp(36px,6vw,64px)] leading-[1] font-semibold tracking-[-0.02em] transition-colors group-hocus:text-signal-fg">
             {next.name}
           </span>
           <span className="mt-3 block text-[15px] leading-[1.55] text-fg-2">
@@ -295,11 +321,11 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
         </Link>
         <Link
           href={{ pathname: "/", hash: "compile" }}
-          className="group self-end font-mono text-label text-muted transition-colors hover:text-fg"
+          className="group self-end font-mono text-label text-muted transition-colors hocus:text-fg"
         >
           <span
             aria-hidden="true"
-            className="mr-1.5 inline-block transition-transform duration-200 group-hover:-translate-x-1"
+            className="mr-1.5 inline-block transition-transform duration-200 group-hocus:-translate-x-1"
           >
             ←
           </span>

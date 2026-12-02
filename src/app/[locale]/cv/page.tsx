@@ -84,11 +84,11 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
           <Link
             href="/"
             aria-label={t("backLabel")}
-            className="group text-muted transition-colors hover:text-fg"
+            className="group text-muted transition-colors hocus:text-fg"
           >
             <span
               aria-hidden="true"
-              className="mr-1.5 inline-block transition-transform duration-200 group-hover:-translate-x-1"
+              className="mr-1.5 inline-block transition-transform duration-200 group-hocus:-translate-x-1"
             >
               ←
             </span>
@@ -102,7 +102,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
               href={profile.cv[locale]}
               download
               type="application/pdf"
-              className="rounded-lg border border-line px-4 py-2.5 font-mono text-xs text-fg transition-colors hover:border-muted"
+              className="rounded-lg border border-line px-4 py-2.5 font-mono text-xs text-fg transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97] hocus:border-muted"
             >
               {t("pdf")}
             </a>
@@ -122,22 +122,22 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
               {profile.location.city}, {t("country")}
             </li>
             <li>
-              <a href={`mailto:${profile.contact.email}`} className="hover:text-fg">
+              <a href={`mailto:${profile.contact.email}`} className="rz-link hocus:text-fg">
                 {profile.contact.email}
               </a>
             </li>
             <li>
-              <a href={profile.contact.linkedin} className="hover:text-fg">
+              <a href={profile.contact.linkedin} className="rz-link hocus:text-fg">
                 {bareUrl(profile.contact.linkedin)}
               </a>
             </li>
             <li>
-              <a href={profile.contact.github} className="hover:text-fg">
+              <a href={profile.contact.github} className="rz-link hocus:text-fg">
                 {bareUrl(profile.contact.github)}
               </a>
             </li>
             <li>
-              <a href={siteUrl.toString()} className="hover:text-fg">
+              <a href={siteUrl.toString()} className="rz-link hocus:text-fg">
                 {site}
               </a>
             </li>
@@ -196,7 +196,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
               </p>
               {p.links.live && (
                 <p className="mt-1 font-mono text-[13px] text-muted">
-                  <a href={p.links.live} className="hover:text-fg">
+                  <a href={p.links.live} className="rz-link hocus:text-fg">
                     {bareUrl(p.links.live)}
                   </a>
                 </p>

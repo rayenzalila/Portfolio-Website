@@ -42,7 +42,7 @@ export async function Compile() {
   }));
 
   return (
-    <SectionShell stage={STAGES[3]} className="border-t border-line">
+    <SectionShell stage={STAGES[3]}>
       <ArtifactBoard artifacts={artifacts} title={t("compile.title")} />
     </SectionShell>
   );

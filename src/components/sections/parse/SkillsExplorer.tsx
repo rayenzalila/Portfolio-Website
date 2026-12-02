@@ -80,7 +80,7 @@ export async function SkillsExplorer({
                                   <Link
                                     href={projectHref(slug)}
                                     prefetch
-                                    className="block rounded-lg border border-line px-3 py-2 font-sans text-sm text-fg transition-colors hover:border-signal"
+                                    className="block rounded-lg border border-line px-3 py-2 font-sans text-sm text-fg transition-colors hocus:border-signal"
                                   >
                                     {refs[slug].name} <span aria-hidden="true">→</span>
                                     <span className="mt-0.5 block font-mono text-[11px] text-muted">

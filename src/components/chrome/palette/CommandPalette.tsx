@@ -420,7 +420,7 @@ export default function CommandPalette({
             </span>
             <span className="flex items-center gap-3">
               <span className="text-cm">{t("version")}</span>
-              <Dialog.Close className="rounded px-1 transition-colors hover:text-fg">
+              <Dialog.Close className="rounded px-1 transition-colors hocus:text-fg">
                 esc
                 <span className="sr-only"> — {t("hints.close")}</span>
               </Dialog.Close>

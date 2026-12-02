@@ -1,25 +1,33 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
-import { projects } from "./data/projects";
+import { isKnownRoute, LOCALIZED } from "./lib/routes";
 import { routing } from "./i18n/routing";
 
 /**
  * Next 16 renamed `middleware.ts` to `proxy.ts`. Two jobs:
  * 1. Locale routing: `/` → `/en` or `/fr` (from the Accept-Language header or the NEXT_LOCALE cookie).
- * 2. Unknown project slugs get a real 404 status. The project page reads its slug inside
- *    <Suspense> (Partial Prefetching), so a notFound() there arrives after a 200 has been sent,
- *    and Cache Components doesn't allow `dynamicParams = false`. Rewriting to a path no route
- *    matches makes Next answer with its 404 page and status.
+ * 2. 404s. A localized URL that matches no page (including an unknown project slug) gets
+ *    /{locale}/segfault, the "segmentation fault" page, with a real 404 status, inside the
+ *    site layout and in the visitor's language. Rewriting here is needed because the project page
+ *    reads its slug inside <Suspense> (Partial Prefetching): a notFound() there arrives after a
+ *    200 has been sent. lib/routes lists every page route: add new routes there.
  */
 const intl = createMiddleware(routing);
 
-const SLUGS = new Set(projects.map((p) => p.slug));
-const WORK_PATH = new RegExp(`^/(${routing.locales.join("|")})/work/([^/]+)/?$`);
-
-export default function proxy(request: NextRequest) {
-  const match = WORK_PATH.exec(request.nextUrl.pathname);
-  if (match && !SLUGS.has(decodeURIComponent(match[2]))) {
-    return NextResponse.rewrite(new URL(`/${match[1]}/work/${match[2]}/_404`, request.url));
+export default async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const locale = LOCALIZED.exec(pathname)?.[1];
+  if (locale && !isKnownRoute(pathname)) {
+    const target = new URL(`/${locale}/segfault`, request.url);
+    // Client-side navigations (RSC payload requests) just get the page; status is irrelevant.
+    if (request.headers.has("rsc")) return NextResponse.rewrite(target);
+    // A full page load gets the prerendered 404 page with a real 404 status. Next ignores the
+    // status of a rewrite, so the page is fetched (a static, cached file) and re-sent.
+    const page = await fetch(target, { headers: { accept: "text/html" } });
+    return new NextResponse(page.body, {
+      status: 404,
+      headers: { "content-type": page.headers.get("content-type") ?? "text/html; charset=utf-8" },
+    });
   }
   return intl(request);
 }

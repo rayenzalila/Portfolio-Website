@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { PaletteButton } from "./palette/PaletteButton";
 import { PipelineRail } from "./PipelineRail";
 import { StageLink } from "./StageLink";
@@ -13,7 +14,7 @@ export function TopBar() {
   return (
     <header
       data-topbar
-      className="sticky top-0 z-40 border-b print:hidden border-line bg-bg/90 backdrop-blur-[6px]"
+      className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-[6px] print:hidden"
     >
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-2.5 px-4 py-3 md:px-10 lg:py-3.5">
         <StageLink
@@ -29,12 +30,14 @@ export function TopBar() {
 
         <div className="flex items-center gap-2.5">
           <PaletteButton variant="top" className="hidden sm:inline-flex" />
-          <StageLink
-            stage="run"
-            className="rounded-lg bg-signal px-3.5 py-2.5 font-mono text-xs font-medium text-on-signal transition-opacity hover:opacity-90"
-          >
-            {t("nav.hire")}
-          </StageLink>
+          <Magnetic>
+            <StageLink
+              stage="run"
+              className="rounded-lg bg-signal px-3.5 py-2.5 font-mono text-xs font-medium text-on-signal transition-[opacity,scale] duration-150 active:scale-[0.97] hocus:opacity-90"
+            >
+              {t("nav.hire")}
+            </StageLink>
+          </Magnetic>
         </div>
       </div>
     </header>

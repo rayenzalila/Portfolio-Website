@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useForm, type FieldErrors } from "react-hook-form";
 import { sendContact } from "@/app/actions/contact";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
 import { cn } from "@/lib/cn";
 import {
@@ -152,7 +153,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
         label: "text-sm text-fg-2 first-letter:uppercase",
         input:
           "w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-fg transition-colors hover:border-muted",
-        chip: "rounded-full border border-line px-3.5 py-1.5 text-sm text-fg-2 hover:border-muted has-[:checked]:border-signal has-[:checked]:bg-signal has-[:checked]:text-on-signal",
+        chip: "rounded-full border border-line px-3.5 py-1.5 text-sm text-fg-2 hocus:border-muted has-[:focus-visible]:border-muted has-[:checked]:border-signal has-[:checked]:bg-signal has-[:checked]:text-on-signal",
         fields: "flex flex-col gap-5",
       }
     : {
@@ -161,7 +162,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
         label: "w-full shrink-0 text-fn sm:w-auto sm:min-w-[110px]",
         input:
           "min-w-0 flex-1 border-0 border-b border-line bg-transparent py-1 leading-6 text-fg transition-colors hover:border-muted focus:border-signal",
-        chip: "cursor-pointer rounded px-2 text-muted transition-colors hover:text-fg has-[:checked]:bg-signal has-[:checked]:text-on-signal",
+        chip: "cursor-pointer rounded px-2 text-muted transition-colors hocus:text-fg has-[:focus-visible]:text-fg has-[:checked]:bg-signal has-[:checked]:text-on-signal",
         fields: "flex flex-col gap-y-1",
       };
 
@@ -324,24 +325,26 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
             finish();
             setClassic((c) => !c);
           }}
-          className="font-mono text-xs text-muted underline underline-offset-4 hover:text-fg"
+          className="rz-link-u font-mono text-xs text-muted hocus:text-fg"
         >
           {classic ? t("viewTerminal") : t("viewClassic")}
         </button>
-        <button
-          type="submit"
-          disabled={sending || delivered}
-          className="rounded-lg bg-signal px-[18px] py-3 font-mono leading-5 font-medium text-on-signal transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {classic ? (
-            t("send")
-          ) : (
-            <>
-              <span aria-hidden="true">↵ </span>
-              {t("execute")}
-            </>
-          )}
-        </button>
+        <Magnetic>
+          <button
+            type="submit"
+            disabled={sending || delivered}
+            className="rounded-lg bg-signal px-[18px] py-3 font-mono leading-5 font-medium text-on-signal transition-[opacity,scale] duration-150 enabled:active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 hocus:opacity-90"
+          >
+            {classic ? (
+              t("send")
+            ) : (
+              <>
+                <span aria-hidden="true">↵ </span>
+                {t("execute")}
+              </>
+            )}
+          </button>
+        </Magnetic>
       </div>
 
       <div role="status" aria-live="polite" className="font-mono text-[13px] leading-7">
@@ -401,11 +404,7 @@ function Output({
         <p className="text-muted">{t("sending")}</p>
         <p className="text-str">{t("delivered")}</p>
         {result.dryRun && <p className="text-cm">{t("dryRun")}</p>}
-        <button
-          type="button"
-          onClick={onAgain}
-          className="mt-1 text-muted underline underline-offset-4 hover:text-fg"
-        >
+        <button type="button" onClick={onAgain} className="rz-link-u mt-1 text-muted hocus:text-fg">
           $ {t("again")}
         </button>
       </>

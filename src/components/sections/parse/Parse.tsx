@@ -30,7 +30,7 @@ export async function Parse() {
   );
 
   return (
-    <SectionShell stage={STAGES[2]} className="border-t border-line">
+    <SectionShell stage={STAGES[2]}>
       <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
         <h2 className="font-display text-[clamp(44px,12vw,56px)] leading-[1.05] font-semibold tracking-[-0.01em]">
           {t("parse.title")}

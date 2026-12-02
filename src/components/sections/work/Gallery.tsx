@@ -90,7 +90,7 @@ export function Gallery({
             fill
             priority
             sizes="(min-width: 1320px) 1240px, calc(100vw - 32px)"
-            className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+            className="object-contain transition-transform duration-500 ease-out group-hocus:scale-[1.01]"
           />
         </a>
         {rest.length > 0 && (
@@ -108,7 +108,7 @@ export function Gallery({
                     alt={img.alt}
                     fill
                     sizes="(min-width: 1024px) 400px, 50vw"
-                    className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    className="object-contain transition-transform duration-500 ease-out group-hocus:scale-[1.02]"
                   />
                 </a>
               </li>
@@ -193,7 +193,7 @@ function Lightbox({
                 type="button"
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
-                className="rounded-lg border border-line px-3 py-2 transition-colors hover:border-muted hover:text-fg"
+                className="rounded-lg border border-line px-3 py-2 transition-[color,border-color,background-color,opacity,scale] duration-150 active:scale-[0.97] hocus:border-muted hocus:text-fg"
               >
                 {t("close")} <kbd className="text-cm">esc</kbd>
               </button>
@@ -260,7 +260,7 @@ function NavButton({
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "pointer-events-auto absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface font-mono text-sm text-muted transition-colors hover:border-signal hover:text-signal-fg",
+        "pointer-events-auto absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface font-mono text-sm text-muted transition-colors hocus:border-signal hocus:text-signal-fg",
         side === "left" ? "left-2 md:left-6" : "right-2 md:right-6",
       )}
     >

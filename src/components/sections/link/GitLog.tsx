@@ -153,7 +153,7 @@ export function GitLog({ commits, colors }: { commits: CommitView[]; colors: Lan
             key={c.id}
             data-commit
             className={cn(
-              "relative grid transition-colors duration-200 hover:bg-surface/60 has-[details[open]]:bg-surface md:grid-cols-[90px_minmax(0,1fr)] md:gap-x-5",
+              "relative grid transition-colors duration-200 has-[details[open]]:bg-surface md:grid-cols-[90px_minmax(0,1fr)] md:gap-x-5 lit:bg-surface/60",
               !last && "border-b border-surface-2",
             )}
           >

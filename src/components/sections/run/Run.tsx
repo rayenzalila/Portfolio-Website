@@ -14,7 +14,7 @@ export async function Run() {
   const locale = (await getLocale()) === "fr" ? "fr" : "en";
 
   return (
-    <SectionShell stage={STAGES[5]} className="border-t border-line pb-30">
+    <SectionShell stage={STAGES[5]} className="pb-30">
       <h2 className="mb-12 font-display text-[clamp(48px,7vw,104px)] leading-[0.95] font-semibold tracking-[-0.02em]">
         {t.rich("title", {
           br: () => <br />,

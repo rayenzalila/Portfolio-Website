@@ -405,5 +405,25 @@
       "intermediate": "intermediate",
       "basic": "basic"
     }
+  },
+  "fault": {
+    "metaTitle": "404 · Segmentation fault",
+    "label": "404 — not found",
+    "heading": "Segmentation fault",
+    "core": "(core dumped)",
+    "explain": "This address doesn't map to any page. The stack below does: every frame is a real page.",
+    "trace": "stack trace, most recent call first",
+    "requested": "requested path",
+    "cta": "recompile from home",
+    "frames": {
+      "source": "home",
+      "lex": "about",
+      "parse": "stack",
+      "compile": "work",
+      "link": "experience",
+      "run": "contact",
+      "cv": "printable CV",
+      "artifact": "project · {name}"
+    }
   }
 }
