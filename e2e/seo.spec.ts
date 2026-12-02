@@ -45,3 +45,20 @@ test("cv: printable, leadership last, no business role, chrome hidden in print",
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("header[data-topbar]")).toBeHidden();
 });
+
+test("OCVP Marketing reads Aug 2025 → Oct 2025 in the git log and on the CV, EN + FR", async ({
+  page,
+}) => {
+  const cases = [
+    { locale: "en", log: "Aug 2025 → Oct 2025", cv: "Aug 2025 – Oct 2025" },
+    { locale: "fr", log: "août 2025 → oct. 2025", cv: "août 2025 – oct. 2025" },
+  ];
+  for (const { locale, log, cv } of cases) {
+    await page.goto(`/${locale}`);
+    await expect(page.locator("#link li", { hasText: "OCVP Marketing" }).first()).toContainText(
+      log,
+    );
+    await page.goto(`/${locale}/cv`);
+    await expect(page.locator("main li", { hasText: "OCVP Marketing" })).toContainText(cv);
+  }
+});

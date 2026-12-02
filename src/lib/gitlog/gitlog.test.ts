@@ -40,11 +40,13 @@ describe("layoutGraph", () => {
 describe("formatRange", () => {
   it("formats like the mockup", () => {
     expect(formatRange("2026-10", null, "en", "now")).toBe("Oct 2026 → now");
-    expect(formatRange("2026-06", "2026-09", "en", "now")).toBe("Jun → Sep 2026");
+    expect(formatRange("2026-06", "2026-09", "en", "now")).toBe("Jun 2026 → Sep 2026");
+    expect(formatRange("2025-08", "2025-10", "en", "now")).toBe("Aug 2025 → Oct 2025");
     expect(formatRange("2025-12", "2026-02", "en", "now")).toBe("Dec 2025 → Feb 2026");
     expect(formatRange("2024", "2027-06", "en", "now")).toBe("2024 → 2027");
   });
   it("uses French month names", () => {
-    expect(formatRange("2026-06", "2026-09", "fr", "auj.")).toBe("juin → sept. 2026");
+    expect(formatRange("2026-06", "2026-09", "fr", "auj.")).toBe("juin 2026 → sept. 2026");
+    expect(formatRange("2025-08", "2025-10", "fr", "auj.")).toBe("août 2025 → oct. 2025");
   });
 });

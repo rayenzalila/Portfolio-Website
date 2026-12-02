@@ -74,8 +74,9 @@ function parts(d: PartialDate) {
 }
 
 /**
- * Date range in git-log style: "Oct 2026 → now", "Jun → Sep 2026", "Dec 2025 → Feb 2026",
- * "2024 → 2027". Year-only when either end has no month.
+ * Date range in git-log style: "Oct 2026 → now", "Aug 2025 → Oct 2025", "2024 → 2027".
+ * Both ends always carry their year, even within one year, so ranges read the same as on the
+ * CV. Year-only when either end has no month.
  */
 export function formatRange(
   start: PartialDate,
@@ -93,6 +94,5 @@ export function formatRange(
   }
   const e = parts(end);
   if (!s.month || !e.month) return `${s.year} → ${e.year}`;
-  if (s.year === e.year) return `${monthName(s)} → ${monthName(e)} ${e.year}`;
   return `${monthName(s)} ${s.year} → ${monthName(e)} ${e.year}`;
 }
