@@ -86,7 +86,6 @@ export const experience = z
             fr: "passé du développement du produit à sa croissance, dans la même entreprise",
           },
         },
-        // TODO(rayen): one concrete result as BDM (partners signed, clients, pipeline…)?
       ],
     },
     {
@@ -135,16 +134,15 @@ export const experience = z
         {
           op: "+",
           text: {
-            en: "led a team of 5 for a full term",
-            fr: "dirigé une équipe de 5 sur un mandat complet",
+            en: "led a team of 5 through a full term",
+            fr: "dirigé une équipe de 5 sur tout un mandat",
           },
         },
         {
-          op: "+",
-          // TODO(rayen): confirm this is the role where you automated recruitment, and with what tools.
+          op: "~",
           text: {
-            en: "automated parts of the recruitment process",
-            fr: "automatisé une partie du processus de recrutement",
+            en: "managed incoming exchange participants from arrival to departure",
+            fr: "suivi des participants en échange, de leur arrivée à leur départ",
           },
         },
       ],
@@ -173,8 +171,6 @@ export const experience = z
           },
         },
       ],
-      // TODO(rayen): confirm the conference took place as planned (milestone tag).
-      tag: "conference-delivered",
     },
     {
       id: "aiesec-ocvp-marketing",
@@ -184,10 +180,7 @@ export const experience = z
       scope: { en: "local conference", fr: "conférence locale" },
       start: "2025-08",
       end: "2025-10",
-      diff: [
-        { op: "+", text: { en: "led a team of 3", fr: "dirigé une équipe de 3" } },
-        // TODO(rayen): one more line (what the team delivered, in numbers)?
-      ],
+      diff: [{ op: "+", text: { en: "led a team of 3", fr: "dirigé une équipe de 3" } }],
     },
     {
       id: "eps-licence",
