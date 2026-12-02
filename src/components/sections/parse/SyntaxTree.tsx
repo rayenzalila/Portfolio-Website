@@ -3,12 +3,13 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
 import { Link } from "@/i18n/navigation";
 import { FONT, TYPE_LABEL, pathToRoot, textW, type Ast, type AstNode } from "@/lib/ast";
 import { navigate, type NavKey } from "@/lib/ast/navigate";
 import { cn } from "@/lib/cn";
+import { onSkillRequest } from "@/lib/skillSelection";
 import { projectHref, type ProjectRef } from "./types";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -167,6 +168,21 @@ export function SyntaxTree({
       focusNode(active);
     }
   };
+
+  /* Command palette: a skill picked from search selects its node here, and opens its row in
+     the small-screen explorer (same section, mounted below 1024px). */
+  useEffect(
+    () =>
+      onSkillRequest((id) => {
+        if (!byId.has(id)) return;
+        setActive(id);
+        setFocusId(id);
+        document
+          .querySelectorAll<HTMLDetailsElement>(`details[data-tool="${CSS.escape(id)}"]`)
+          .forEach((d) => (d.open = true));
+      }),
+    [byId],
+  );
 
   const pathEdges = ast.edges.filter((e) => path.has(e.from) && path.has(e.to));
 

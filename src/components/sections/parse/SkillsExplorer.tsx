@@ -59,7 +59,7 @@ export async function SkillsExplorer({
                 <ul className="mb-1 ml-1.5 border-l border-line pl-3">
                   {tools.map((tool) => (
                     <li key={tool.id}>
-                      <details className="group/t">
+                      <details data-tool={tool.id} className="group/t">
                         <summary className={`${summaryBase} py-1.5 text-fg-2`}>
                           <Chevron group="t" />
                           <span className="group-open/t:text-signal-fg">{tool.label}</span>

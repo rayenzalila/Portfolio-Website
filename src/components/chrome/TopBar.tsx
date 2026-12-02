@@ -1,9 +1,10 @@
 import { useTranslations } from "next-intl";
+import { PaletteButton } from "./palette/PaletteButton";
 import { PipelineRail } from "./PipelineRail";
 import { StageLink } from "./StageLink";
 
 /**
- * Sticky top bar (mockup order): <rz/> mark · stage rail · ⌘K · ./hire --rayen.
+ * Sticky top bar (mockup order): <rz/> mark · stage rail · ⌘K (command palette) · ./hire --rayen.
  * Below 1024px the rail drops to its own full-width row.
  */
 export function TopBar() {
@@ -27,16 +28,7 @@ export function TopBar() {
         <PipelineRail className="order-last w-full lg:order-none lg:w-auto" />
 
         <div className="flex items-center gap-2.5">
-          {/* Wired to the cmdk command palette in a later task. */}
-          <button
-            type="button"
-            disabled
-            aria-label={t("nav.paletteLabel")}
-            className="hidden cursor-not-allowed items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 font-mono text-xs text-muted sm:inline-flex"
-          >
-            <kbd className="font-mono">⌘K</kbd>
-            <span>{t("nav.palette")}</span>
-          </button>
+          <PaletteButton variant="top" className="hidden sm:inline-flex" />
           <StageLink
             stage="run"
             className="rounded-lg bg-signal px-3.5 py-2.5 font-mono text-xs font-medium text-on-signal transition-opacity hover:opacity-90"

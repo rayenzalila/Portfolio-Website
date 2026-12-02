@@ -9,13 +9,14 @@ import { STAGES } from "@/lib/stages";
 import { useTheme } from "@/lib/useTheme";
 import { useActiveStage } from "./ActiveStageProvider";
 import { CursorPosition } from "./CursorPosition";
+import { PaletteButton } from "./palette/PaletteButton";
 import { SousseClock } from "./SousseClock";
 
 const item = "inline-flex h-full items-center px-1.5 transition-colors hover:text-fg";
 
 /**
  * IDE-style status bar, fixed at the bottom (mockup order):
- * stage · Ln/Col · UTF-8 · Sousse time · ── · open to opportunities · EN/FR · theme · motion.
+ * stage · Ln/Col · UTF-8 · Sousse time · ── · open to opportunities · >_ palette · EN/FR · theme · motion.
  * Items drop off from the middle as the screen narrows; the toggles always stay.
  */
 export function StatusBar({ timeZone }: { timeZone: string }) {
@@ -48,6 +49,8 @@ export function StatusBar({ timeZone }: { timeZone: string }) {
           <span aria-hidden="true">●</span>
           <span className="sr-only md:not-sr-only md:ml-1.5">{t("status.open")}</span>
         </span>
+
+        <PaletteButton variant="status" />
 
         <div role="group" aria-label={t("status.language")} className="flex h-full items-center">
           {routing.locales.map((l, i) => (

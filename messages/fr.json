@@ -20,7 +20,7 @@
   },
   "nav": {
     "palette": "chercher / lancer",
-    "paletteLabel": "Ouvrir la palette de commandes (bientôt)",
+    "paletteLabel": "Ouvrir la palette de commandes",
     "hire": "./hire --rayen"
   },
   "status": {
@@ -266,5 +266,106 @@
     "wipe": "recompilation",
     "wipeTarget": "→ {target}",
     "linking": "// édition de liens de l’artefact…"
+  },
+  "palette": {
+    "label": "Palette de commandes",
+    "title": "rayen.repl",
+    "version": "zl 1.0",
+    "prompt": "rz>",
+    "input": "Tapez une commande ou cherchez dans le site",
+    "placeholder": "chercher, ou tapez help",
+    "welcome": "// tapez help pour les commandes, ou cherchez directement",
+    "loading": "// chargement de l’index…",
+    "loadFailed": "// index de recherche indisponible : les commandes marchent quand même",
+    "empty": "// aucun résultat pour « {query} ». essayez help",
+    "hints": {
+      "navigate": "naviguer",
+      "run": "lancer",
+      "complete": "compléter",
+      "history": "historique",
+      "close": "fermer"
+    },
+    "groups": {
+      "commands": "commandes",
+      "pages": "pages",
+      "projects": "projets",
+      "skills": "compétences"
+    },
+    "kind": {
+      "commands": "cmd",
+      "pages": "page",
+      "projects": "artefact",
+      "skills": "skill"
+    },
+    "commands": {
+      "goto": "aller à une section",
+      "open": "ouvrir la page d’un projet",
+      "cv": "télécharger mon CV",
+      "lang": "changer de langue",
+      "theme": "changer de thème",
+      "motion": "activer ou couper les animations",
+      "contact": "aller au formulaire de contact",
+      "copy": "copier mon adresse e-mail",
+      "help": "lister les commandes",
+      "clear": "effacer l’écran",
+      "whoami": "qui êtes-vous ?",
+      "ls": "lister les fichiers",
+      "sudo": "vous savez ce que ça fait"
+    },
+    "out": {
+      "goto": "→ {section}",
+      "open": "→ ouverture de {name}",
+      "cvPending": "✗ {file} : pdf en préparation. écrivez-moi en attendant",
+      "cv": "↓ téléchargement de {file}",
+      "lang": "✓ lang = {locale}",
+      "theme": "✓ thème = {theme}",
+      "motion": "✓ animations = {state}",
+      "copied": "✓ {email} copié dans le presse-papiers",
+      "copyFailed": "✗ presse-papiers bloqué. l’adresse : {email}",
+      "notFound": "zl : commande introuvable : {command}. essayez help",
+      "usage": "usage : {usage}",
+      "helpTitle": "// commandes · ↑ rappelle l’historique · tab complète",
+      "whoami": "visiteur",
+      "whoamiNote": "// et l’ingénieur derrière ce site, c’est rayen : ingénieur logiciel, sousse",
+      "lsHint": "// {command} pour en lire un",
+      "sudoPassword": "[sudo] mot de passe de visiteur : ••••••••",
+      "sudoGranted": "✓ accès accordé. rayen est prêt à rejoindre votre équipe.",
+      "sudoNext": "→ ouverture de ./rayen --hire",
+      "sudoDenied": "visiteur n’est pas dans le fichier sudoers. l’incident sera signalé. (essayez : sudo hire rayen)"
+    },
+    "sections": {
+      "source": {
+        "title": "Source · rayen.zl",
+        "keywords": "accueil début nom présentation"
+      },
+      "lex": {
+        "title": "Lex · à propos",
+        "keywords": "à propos bio présentation qui profil langues"
+      },
+      "parse": {
+        "title": "Parse · arbre des compétences",
+        "keywords": "compétences stack technologies outils arbre"
+      },
+      "compile": {
+        "title": "Compile · projets",
+        "keywords": "projets réalisations portfolio artefacts"
+      },
+      "link": {
+        "title": "Link · parcours",
+        "keywords": "expérience parcours carrière rôles leadership formation git log"
+      },
+      "run": {
+        "title": "Run · contact",
+        "keywords": "contact recruter e-mail message formulaire écrire"
+      }
+    },
+    "headings": {
+      "features": "ce que ça fait",
+      "stack": "stack",
+      "links": "liens"
+    },
+    "experienceAt": "{role} · {org}",
+    "skillContext": "compétence · {domain}",
+    "usedIn": "utilisé dans {projects}"
   }
 }

@@ -44,3 +44,20 @@ export function writeStored(key: string, value: string) {
     // Private mode or blocked storage: the choice just won't persist.
   }
 }
+
+/** Per-tab storage (the palette's command history): gone when the tab closes. */
+export function readSession(key: string): string | null {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeSession(key: string, value: string) {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch {
+    // Blocked storage: history just won't survive a reload.
+  }
+}

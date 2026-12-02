@@ -267,3 +267,44 @@
     position-try-fallbacks: flip-block, flip-inline;
   }
 }
+
+/* Command palette: Radix sets data-state; its Presence waits for the exit animation to end
+   before unmounting. transform + opacity only, none at all with motion off. */
+@keyframes rz-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rz-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rz-palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+}
+@keyframes rz-palette-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+}
+.rz-palette-overlay[data-state="open"] {
+  animation: rz-fade-in 160ms ease-out;
+}
+.rz-palette-overlay[data-state="closed"] {
+  animation: rz-fade-out 120ms ease-in;
+}
+.rz-palette[data-state="open"] {
+  animation: rz-palette-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rz-palette[data-state="closed"] {
+  animation: rz-palette-out 120ms ease-in;
+}
+[data-motion="off"] .rz-palette,
+[data-motion="off"] .rz-palette-overlay {
+  animation: none;
+}

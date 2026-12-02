@@ -20,7 +20,7 @@
   },
   "nav": {
     "palette": "search / run",
-    "paletteLabel": "Open command palette (coming soon)",
+    "paletteLabel": "Open command palette",
     "hire": "./hire --rayen"
   },
   "status": {
@@ -266,5 +266,106 @@
     "wipe": "recompiling",
     "wipeTarget": "→ {target}",
     "linking": "// linking artifact…"
+  },
+  "palette": {
+    "label": "Command palette",
+    "title": "rayen.repl",
+    "version": "zl 1.0",
+    "prompt": "rz>",
+    "input": "Type a command or search the site",
+    "placeholder": "search, or type help",
+    "welcome": "// type help for commands, or just search the site",
+    "loading": "// loading index…",
+    "loadFailed": "// search index unavailable: commands still work",
+    "empty": "// no match for “{query}”. try help",
+    "hints": {
+      "navigate": "navigate",
+      "run": "run",
+      "complete": "complete",
+      "history": "history",
+      "close": "close"
+    },
+    "groups": {
+      "commands": "commands",
+      "pages": "pages",
+      "projects": "projects",
+      "skills": "skills"
+    },
+    "kind": {
+      "commands": "cmd",
+      "pages": "page",
+      "projects": "artifact",
+      "skills": "skill"
+    },
+    "commands": {
+      "goto": "jump to a section",
+      "open": "open a project page",
+      "cv": "download my CV",
+      "lang": "switch language",
+      "theme": "switch theme",
+      "motion": "turn animations on or off",
+      "contact": "go to the contact form",
+      "copy": "copy my email address",
+      "help": "list commands",
+      "clear": "clear the screen",
+      "whoami": "who are you?",
+      "ls": "list files",
+      "sudo": "you know what this does"
+    },
+    "out": {
+      "goto": "→ {section}",
+      "open": "→ opening {name}",
+      "cvPending": "✗ {file}: pdf pending. ask me by email in the meantime",
+      "cv": "↓ downloading {file}",
+      "lang": "✓ lang = {locale}",
+      "theme": "✓ theme = {theme}",
+      "motion": "✓ motion = {state}",
+      "copied": "✓ {email} copied to clipboard",
+      "copyFailed": "✗ clipboard blocked. the address is {email}",
+      "notFound": "zl: command not found: {command}. try help",
+      "usage": "usage: {usage}",
+      "helpTitle": "// commands · ↑ recalls history · tab completes",
+      "whoami": "visitor",
+      "whoamiNote": "// and the engineer behind this site is rayen: software engineer, sousse",
+      "lsHint": "// {command} to read one",
+      "sudoPassword": "[sudo] password for visitor: ••••••••",
+      "sudoGranted": "✓ access granted. rayen is ready to join your team.",
+      "sudoNext": "→ opening ./rayen --hire",
+      "sudoDenied": "visitor is not in the sudoers file. this incident will be reported. (try: sudo hire rayen)"
+    },
+    "sections": {
+      "source": {
+        "title": "Source · rayen.zl",
+        "keywords": "home hero top name intro"
+      },
+      "lex": {
+        "title": "Lex · about me",
+        "keywords": "about bio intro who profile languages"
+      },
+      "parse": {
+        "title": "Parse · skills tree",
+        "keywords": "skills stack technologies tools tree"
+      },
+      "compile": {
+        "title": "Compile · build artifacts",
+        "keywords": "work projects portfolio artifacts builds"
+      },
+      "link": {
+        "title": "Link · experience",
+        "keywords": "experience timeline career roles leadership education git log"
+      },
+      "run": {
+        "title": "Run · contact",
+        "keywords": "contact hire email message form reach"
+      }
+    },
+    "headings": {
+      "features": "what it does",
+      "stack": "stack",
+      "links": "links"
+    },
+    "experienceAt": "{role} · {org}",
+    "skillContext": "skill · {domain}",
+    "usedIn": "used in {projects}"
   }
 }

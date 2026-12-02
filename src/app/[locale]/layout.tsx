@@ -7,6 +7,7 @@ import "../globals.css";
 import { ActiveStageProvider } from "@/components/chrome/ActiveStageProvider";
 import { Background } from "@/components/chrome/Background";
 import { Footer } from "@/components/chrome/Footer";
+import { PaletteProvider } from "@/components/chrome/palette/PaletteProvider";
 import { SkipLink } from "@/components/chrome/SkipLink";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { TopBar } from "@/components/chrome/TopBar";
@@ -51,13 +52,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           <MotionProvider>
             <ActiveStageProvider>
-              <SkipLink />
-              <Background />
-              <TopBar />
-              {children}
-              <Footer />
-              <StatusBar timeZone={profile.location.timezone} />
-              <RouteWipe />
+              <PaletteProvider>
+                <SkipLink />
+                <Background />
+                <TopBar />
+                {children}
+                <Footer />
+                <StatusBar timeZone={profile.location.timezone} />
+                <RouteWipe />
+              </PaletteProvider>
             </ActiveStageProvider>
           </MotionProvider>
         </NextIntlClientProvider>
