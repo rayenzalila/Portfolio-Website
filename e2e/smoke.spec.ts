@@ -117,3 +117,16 @@ test.describe("no horizontal overflow", () => {
     });
   }
 });
+
+test("phones: GSAP waits for the first scroll, then the sections animate", async ({ page }) => {
+  await setMotion(page, "on");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "/en");
+  await page.waitForTimeout(800);
+  const gsapRan = () =>
+    page.evaluate(() => !!document.querySelector<HTMLElement>("#lex [data-word]")?.style.opacity);
+  expect(await gsapRan(), "GSAP set up before any interaction").toBe(false);
+  await page.mouse.move(200, 400);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(gsapRan, { timeout: 10_000 }).toBe(true);
+});

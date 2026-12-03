@@ -1,15 +1,11 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, type SyntheticEvent } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
-import { useArmed } from "@/components/motion/useArmed";
+import { gsap, ScrollTrigger, useGsapWhenArmed } from "@/components/motion/gsap";
 import { cn } from "@/lib/cn";
 import type { CommitView, LaneColor } from "./types";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /** Lane geometry (px): 12px slots, 14px apart, like the mockup's graph column. */
 const LANE = 12;
@@ -50,7 +46,7 @@ export function GitLog({ commits, colors }: { commits: CommitView[]; colors: Lan
   const t = useTranslations("link");
   const enabled = useMotionEnabled();
   const rootRef = useRef<HTMLOListElement>(null);
-  const armed = useArmed(rootRef);
+  const armed = useGsapWhenArmed(rootRef, enabled);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const playedRef = useRef(false);
   const graphW = colors.length * LANE + (colors.length - 1) * GAP;
@@ -137,7 +133,7 @@ export function GitLog({ commits, colors }: { commits: CommitView[]; colors: Lan
 
   const onToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
     const el = e.currentTarget;
-    if (!enabled || !el.open) return;
+    if (!enabled || !armed || !el.open) return;
     gsap.fromTo(
       el.querySelectorAll("[data-expand]"),
       { opacity: 0, y: -4 },

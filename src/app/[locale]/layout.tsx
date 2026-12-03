@@ -82,9 +82,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </NextIntlClientProvider>
         <ReadyMark />
         {/* Vercel Web Analytics + Speed Insights: cookieless, a few KB, loaded after the page.
-            They only report on Vercel deployments (enable both in the Vercel dashboard). */}
-        <Analytics />
-        <SpeedInsights />
+            Mounted only on Vercel builds: elsewhere their script URL 404s. Enable both in the
+            Vercel dashboard. */}
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

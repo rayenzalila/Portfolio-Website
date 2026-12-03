@@ -1,19 +1,15 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { sendContact } from "@/app/actions/contact";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
-import { useArmed } from "@/components/motion/useArmed";
+import { gsap, ScrollTrigger, useGsapWhenArmed } from "@/components/motion/gsap";
 import { cn } from "@/lib/cn";
 import type { ContactData, ContactField, ContactInput, ContactResult } from "@/lib/contact/schema";
 import { CONTACT_TYPES } from "@/lib/contact/types";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /* zod and the resolver load when the visitor first touches the form (focus) or submits, not
    with the page: they are ~60 KB gz that most visitors never need. The same schema still runs
@@ -50,7 +46,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
   const [summary, setSummary] = useState("");
   const [, startTransition] = useTransition();
   const rootRef = useRef<HTMLFormElement>(null);
-  const armed = useArmed(rootRef);
+  const armed = useGsapWhenArmed(rootRef, enabled);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const playedRef = useRef(false);
 

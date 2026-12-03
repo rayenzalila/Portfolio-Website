@@ -1,15 +1,11 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
-import { useArmed } from "@/components/motion/useArmed";
+import { gsap, ScrollTrigger, useGsapWhenArmed } from "@/components/motion/gsap";
 import { layoutBox } from "@/lib/layoutBox";
 import type { ChipType, ProseWord } from "@/lib/lexer/prose";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const TYPE_CLASS: Record<ChipType, string> = {
   IDENT: "text-fn",
@@ -72,7 +68,7 @@ export function LexStage({
   const t = useTranslations("lex");
   const enabled = useMotionEnabled();
   const rootRef = useRef<HTMLDivElement>(null);
-  const armed = useArmed(rootRef);
+  const armed = useGsapWhenArmed(rootRef, enabled);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const lockedRef = useRef(false);
   const [locked, setLocked] = useState(false);

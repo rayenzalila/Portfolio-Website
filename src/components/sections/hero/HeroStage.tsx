@@ -1,17 +1,21 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { StageLink } from "@/components/chrome/StageLink";
+import {
+  DESKTOP_QUERY,
+  gsap,
+  isGsapLoaded,
+  loadGsap,
+  ScrollTrigger,
+  useGsapLoaded,
+} from "@/components/motion/gsap";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useLenisRef, useMotionEnabled } from "@/components/motion/MotionProvider";
 import { layoutBox } from "@/lib/layoutBox";
 import { CodeView } from "./CodeView";
 import type { HeroSource } from "./source";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const LOG_STEPS = ["lex", "parse", "link"] as const;
 const LOG_ROWS = LOG_STEPS.length + 1; // + "✓ compiled in…"
@@ -38,6 +42,7 @@ export function HeroStage({
   const t = useTranslations("hero");
   const enabled = useMotionEnabled();
   const lenisRef = useLenisRef();
+  const gsapReady = useGsapLoaded();
   const rootRef = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState<Run | null>(null);
   /* Both sequences play once per page load. These refs survive motion toggles and
@@ -64,36 +69,53 @@ export function HeroStage({
   /* ── 1. Load sequence: type rayen.zl, then stream the build log. Any key/click skips it. ── */
   useEffect(() => {
     if (!enabled || typedOnceRef.current) return;
-    const total = source.length;
-    const typeMs = Math.min(TYPE_MS_MAX, total * 5);
-    const logAt = LOG_DELAYS_MS.map((d) => typeMs + d);
-    let raf = 0;
-    let t0 = 0;
-
-    const stop = () => {
-      cancelAnimationFrame(raf);
-      SKIP_EVENTS.forEach((e) => window.removeEventListener(e, finish));
-      // Once a frame has actually played, it counts as played (React's dev double-mount
-      // cleans up before the first frame, so it still gets its real run).
-      if (t0) typedOnceRef.current = true;
-    };
-    function finish() {
-      stop();
-      typedOnceRef.current = true;
-      setRun(null);
+    /* Desktop: the typing starts with the pinned sequence, i.e. once GSAP is in (it's
+       fetched before hydration, see motion/gsap). Until then the code stays hidden. */
+    if (window.matchMedia(DESKTOP_QUERY).matches && !isGsapLoaded()) {
+      let live = true;
+      const pending = { stop: () => {} };
+      void loadGsap().then(() => {
+        if (live) pending.stop = typeSource();
+      });
+      return () => {
+        live = false;
+        pending.stop();
+      };
     }
-    const tick = (now: number) => {
-      t0 ||= now;
-      const elapsed = now - t0;
-      const log = logAt.filter((at) => elapsed >= at).length;
-      if (log === LOG_ROWS) return finish();
-      setRun({ typed: Math.round(total * Math.min(1, elapsed / typeMs)), log });
-      raf = requestAnimationFrame(tick);
-    };
+    return typeSource();
 
-    raf = requestAnimationFrame(tick);
-    SKIP_EVENTS.forEach((e) => window.addEventListener(e, finish, { passive: true }));
-    return stop;
+    function typeSource() {
+      const total = source.length;
+      const typeMs = Math.min(TYPE_MS_MAX, total * 5);
+      const logAt = LOG_DELAYS_MS.map((d) => typeMs + d);
+      let raf = 0;
+      let t0 = 0;
+
+      const stop = () => {
+        cancelAnimationFrame(raf);
+        SKIP_EVENTS.forEach((e) => window.removeEventListener(e, finish));
+        // Once a frame has actually played, it counts as played (React's dev double-mount
+        // cleans up before the first frame, so it still gets its real run).
+        if (t0) typedOnceRef.current = true;
+      };
+      function finish() {
+        stop();
+        typedOnceRef.current = true;
+        setRun(null);
+      }
+      const tick = (now: number) => {
+        t0 ||= now;
+        const elapsed = now - t0;
+        const log = logAt.filter((at) => elapsed >= at).length;
+        if (log === LOG_ROWS) return finish();
+        setRun({ typed: Math.round(total * Math.min(1, elapsed / typeMs)), log });
+        raf = requestAnimationFrame(tick);
+      };
+
+      raf = requestAnimationFrame(tick);
+      SKIP_EVENTS.forEach((e) => window.addEventListener(e, finish, { passive: true }));
+      return stop;
+    }
   }, [enabled, source.length]);
 
   /* Until the first typing frame is committed, CSS keeps the code hidden (see globals.css,
@@ -108,6 +130,16 @@ export function HeroStage({
     const root = rootRef.current;
     const section = root?.closest("section");
     if (!enabled || !root || !section) return;
+    if (!gsapReady) {
+      /* Phones and tablets: GSAP isn't loaded with the page, and the hero has no scroll
+         sequence there anyway (see the max-width branch below). Resizing up to desktop
+         loads it; the hero then shows its finished layout, as it does today. */
+      const media = window.matchMedia(DESKTOP_QUERY);
+      if (!media.matches) lockedRef.current = true;
+      const onChange = () => media.matches && void loadGsap();
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    }
 
     const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector(sel) as T;
     const editor = q("[data-hero-editor]");
@@ -280,7 +312,7 @@ export function HeroStage({
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => mm.revert();
-  }, [enabled, lenisRef]);
+  }, [enabled, lenisRef, gsapReady]);
 
   const typing = live !== null;
 

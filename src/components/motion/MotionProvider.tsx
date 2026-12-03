@@ -1,7 +1,5 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { LazyMotion } from "motion/react";
 import {
@@ -16,6 +14,7 @@ import {
   type RefObject,
 } from "react";
 import { usePathname } from "@/i18n/navigation";
+import { gsap, isGsapLoaded, onGsapLoaded, ScrollTrigger, useMobileGsap } from "./gsap";
 import {
   MOTION_KEY,
   isMotionPref,
@@ -24,8 +23,6 @@ import {
   writeStored,
   type MotionPref,
 } from "@/lib/prefs";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /* Motion features (~25 KB gz) load after hydration instead of with the page; see motionFeatures. */
 const loadMotionFeatures = () => import("./motionFeatures").then((mod) => mod.default);
@@ -75,21 +72,39 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", onChange);
   }, []);
 
+  /* Phones and tablets don't load GSAP with the page (see ./gsap). */
+  useMobileGsap(enabled);
+
   useEffect(() => {
     if (!enabled) {
-      ScrollTrigger.refresh();
+      if (isGsapLoaded()) ScrollTrigger.refresh();
       return;
     }
 
+    /* Lenis runs on its own animation frames until GSAP is in, then on GSAP's ticker, so
+       Lenis and ScrollTrigger share one frame loop and never drift apart. */
     const instance = new Lenis({ autoRaf: false, anchors: false });
+    let raf = 0;
+    const loop = (now: number) => {
+      instance.raf(now);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
     const onTick = (time: number) => instance.raf(time * 1000); // gsap time is in seconds
-    instance.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(onTick);
-    gsap.ticker.lagSmoothing(0); // don't let gsap "catch up" after a tab switch: Lenis handles it
+    let attached = false;
+    const unsubscribe = onGsapLoaded(() => {
+      cancelAnimationFrame(raf);
+      instance.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(onTick);
+      gsap.ticker.lagSmoothing(0); // don't let gsap "catch up" after a tab switch: Lenis handles it
+      attached = true;
+    });
     lenisRef.current = instance;
 
     return () => {
-      gsap.ticker.remove(onTick);
+      unsubscribe();
+      cancelAnimationFrame(raf);
+      if (attached) gsap.ticker.remove(onTick);
       instance.destroy();
       lenisRef.current = null;
     };

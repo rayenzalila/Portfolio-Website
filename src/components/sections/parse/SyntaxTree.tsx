@@ -1,19 +1,15 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
-import { useArmed } from "@/components/motion/useArmed";
+import { gsap, ScrollTrigger, useGsapWhenArmed } from "@/components/motion/gsap";
 import { Link } from "@/i18n/navigation";
 import { FONT, TYPE_LABEL, pathToRoot, textW, type Ast, type AstNode } from "@/lib/ast/shared";
 import { navigate, type NavKey } from "@/lib/ast/navigate";
 import { cn } from "@/lib/cn";
 import { onSkillRequest } from "@/lib/skillSelection";
 import { projectHref, type ProjectRef } from "./types";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const NAV_KEYS = new Set<string>([
   "ArrowUp",
@@ -70,7 +66,7 @@ export function SyntaxTree({
   const t = useTranslations("parse");
   const enabled = useMotionEnabled();
   const svgRef = useRef<SVGSVGElement>(null);
-  const armed = useArmed(svgRef);
+  const armed = useGsapWhenArmed(svgRef, enabled);
   const panelRef = useRef<HTMLElement>(null);
   const nodeRefs = useRef(new Map<string, SVGGElement>());
   const playedRef = useRef(false);

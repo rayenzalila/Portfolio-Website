@@ -1,20 +1,16 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as m from "motion/react-m";
 import { AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
-import { useArmed } from "@/components/motion/useArmed";
+import { gsap, ScrollTrigger, useGsapWhenArmed } from "@/components/motion/gsap";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { projectHref } from "../parse/types";
 import { ArtifactCard } from "./ArtifactCard";
 import type { ArtifactView, Filter } from "./types";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const FILTERS: Filter[] = ["all", "web", "mobile", "data"];
 const TABLE_TAGS = 2;
@@ -38,7 +34,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
   const enabled = useMotionEnabled();
   const [filter, setFilter] = useState<Filter>("all");
   const rootRef = useRef<HTMLDivElement>(null);
-  const armed = useArmed(rootRef);
+  const armed = useGsapWhenArmed(rootRef, enabled);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const playedRef = useRef(false);
 
