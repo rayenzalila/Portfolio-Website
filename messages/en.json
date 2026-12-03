@@ -209,6 +209,8 @@
       "cvPending": "pdf pending",
       "cvEn": "Download CV in English",
       "cvFr": "Download CV in French",
+      "cvPage": "cv.html",
+      "cvPageLabel": "open the CV page",
       "external": "(opens in a new tab)"
     }
   },
@@ -376,34 +378,17 @@
   },
   "cv": {
     "metaTitle": "CV — Rayen Zalila, software engineer",
-    "metaDescription": "CV of Rayen Zalila, software engineering student in Sousse, Tunisia: skills, projects, experience and education.",
-    "label": "// cv.txt — plain build, print-ready",
+    "metaDescription": "CV of Rayen Zalila, software engineering student in Sousse, Tunisia: education, experience, projects, leadership and technical skills. In English and French, with PDF downloads.",
+    "label": "// cv.txt — same as the PDF",
     "back": "cd ..",
     "backLabel": "Back to the portfolio",
-    "print": "Print / save as PDF",
-    "pdf": "PDF",
-    "headline": "Software Engineer — Web & Mobile",
-    "country": "Tunisia",
-    "summary": "Third-year Software Engineering student at École Polytechnique de Sousse, graduating in 2027. I build web and mobile products end to end — database, API, interface. Built the Freeness mobile app for Android and iOS during my internship, and I'm building my own product, Unilane, from schema to UI.",
-    "headings": {
-      "summary": "Profile",
-      "skills": "Skills",
-      "projects": "Projects",
-      "experience": "Experience",
-      "education": "Education",
-      "languages": "Languages",
-      "leadership": "Leadership"
+    "langLabel": "CV language",
+    "langName": {
+      "en": "English CV",
+      "fr": "French CV"
     },
-    "present": "Present",
-    "expected": "expected",
-    "partTime": "part-time",
-    "stack": "Stack",
-    "levels": {
-      "native": "native",
-      "fluent": "fluent",
-      "intermediate": "intermediate",
-      "basic": "basic"
-    }
+    "pdf": "Download PDF",
+    "print": "Print"
   },
   "fault": {
     "metaTitle": "404 · Segmentation fault",

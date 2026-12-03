@@ -111,8 +111,7 @@ export const profile = ProfileSchema.parse({
   cv: {
     en: "/cv/rayen-zalila-cv-en.pdf",
     fr: "/cv/rayen-zalila-cv-fr.pdf",
-    // TODO(rayen): add rayen-zalila-cv-en.pdf and rayen-zalila-cv-fr.pdf to public/cv/, then set to true.
-    available: false,
+    available: true,
   },
   // TODO(rayen): optional. Add a photo later if you want one in the About section.
   photo: null,

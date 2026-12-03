@@ -22,3 +22,14 @@ test("project page and 404 are readable without JavaScript", async ({ page }) =>
   expect(res?.status()).toBe(404);
   await expect(page.locator("main")).toBeVisible();
 });
+
+test("cv is readable without JavaScript, in the site's language", async ({ page }) => {
+  await page.goto("/fr/cv");
+  const sheet = page.locator("article.rz-sheet:visible");
+  await expect(sheet).toHaveCount(1);
+  await expect(sheet).toHaveAttribute("lang", "fr");
+  await expect(sheet.getByRole("heading", { level: 2 }).first()).toHaveText("Formation");
+  // The EN | FR switch is a plain link, so it works without JS too (server-rendered).
+  await page.getByRole("link", { name: /^EN/ }).click();
+  await expect(page).toHaveURL(/lang=en/);
+});

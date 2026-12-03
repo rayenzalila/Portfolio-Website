@@ -38,15 +38,15 @@ cp .env.example .env.local   # optional for local work, see below
 pnpm dev                     # http://localhost:3000
 ```
 
-| Command          | What it does                                                  |
-| ---------------- | ------------------------------------------------------------- |
-| `pnpm dev`       | Dev server with hot reload                                    |
-| `pnpm build`     | Production build                                              |
-| `pnpm start`     | Serve the production build                                    |
-| `pnpm lint`      | ESLint                                                        |
-| `pnpm typecheck` | Route types + `tsc --noEmit`                                  |
-| `pnpm test`      | Unit tests (Vitest): lexer, BM25, AST, routes, contact schema |
-| `pnpm test:e2e`  | Playwright on the production build (run `pnpm build` first)   |
+| Command          | What it does                                                      |
+| ---------------- | ----------------------------------------------------------------- |
+| `pnpm dev`       | Dev server with hot reload                                        |
+| `pnpm build`     | Production build                                                  |
+| `pnpm start`     | Serve the production build                                        |
+| `pnpm lint`      | ESLint                                                            |
+| `pnpm typecheck` | Route types + `tsc --noEmit`                                      |
+| `pnpm test`      | Unit tests (Vitest): lexer, BM25, AST, routes, contact, CV ↔ .tex |
+| `pnpm test:e2e`  | Playwright on the production build (run `pnpm build` first)       |
 
 The e2e suite starts its own `next start` on port 3200 and uses your installed Chrome. It covers
 both locales, theme persistence, the palette, project pages, contact validation, axe (WCAG 2.2
@@ -88,6 +88,14 @@ Everything comes from typed data, validated with zod at build time.
 Longer write-ups in MDX (`content/work/<slug>.<locale>.mdx`) are planned as an option in
 CLAUDE.md but not set up: project pages are data-only for now.
 
+## Update the CV
+
+The CV exists three times, kept in sync: the LaTeX sources (`cv-source/*.tex`), the PDFs built
+from them (`public/cv/rayen-zalila-cv-{en,fr}.pdf`), and `src/data/cv.ts`, which the `/cv` page
+renders as an A4 sheet in the same style. To change it, edit the `.tex`, rebuild the PDF
+(see `cv-source/README.md`), and make the same edit in `cv.ts`; `pnpm test` fails if the text
+of the two differs. `/en/cv?lang=fr` shows the French CV inside the English site.
+
 ## Deploy (Vercel)
 
 1. Push to GitHub, then on vercel.com: **Add New → Project → import the repo**. The defaults
@@ -104,11 +112,13 @@ CLAUDE.md but not set up: project pages are data-only for now.
 ```
 src/app/[locale]/(site)/page.tsx     one-page compile journey
 src/app/[locale]/work/[slug]/        project pages + share image
+src/app/[locale]/cv/                 the CV sheet (?lang=en|fr), from src/data/cv.ts
 src/app/[locale]/segfault/           the "segmentation fault" 404 (served by src/proxy.ts)
 src/app/actions/contact.ts           contact Server Action
 src/components/{chrome,sections,motion,ui}/
 src/lib/{lexer,bm25,ast,routes,seo,contact,…}/
-src/data/                            profile, skills, experience, projects
+src/data/                            profile, skills, experience, projects, cv
+cv-source/                           LaTeX sources of the PDFs in public/cv/
 messages/{en,fr}.json                every UI string
 e2e/                                 Playwright tests
 ```
@@ -116,4 +126,5 @@ e2e/                                 Playwright tests
 ## Credits
 
 Fonts: Clash Display and General Sans (Fontshare, ITF Free Font License), Geist Mono (Vercel,
-SIL OFL 1.1; subset for the web in `src/fonts`).
+SIL OFL 1.1; subset for the web in `src/fonts`), Latin Modern for the CV sheet (GUST e-foundry,
+GUST Font License; subset in `src/fonts/cv`). CV layout: Jake's Resume by Jake Gutierrez (MIT).

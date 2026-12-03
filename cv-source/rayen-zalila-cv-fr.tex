@@ -1,0 +1,198 @@
+%-------------------------
+% Resume in LaTeX — based on Jake Gutierrez's "Jake's Resume" template (MIT License)
+%-------------------------
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
+\input{glyphtounicode}
+
+\hypersetup{
+  pdftitle={Rayen Zalila - Ingénieur logiciel - CV},
+  pdfauthor={Rayen Zalila},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={Ingénieur logiciel, Développeur Full-Stack, React, Next.js, TypeScript, React Native, Node.js, PostgreSQL}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Rayen Zalila} \\ \vspace{1pt}
+    \small \href{mailto:rayenzalila@gmail.com}{\underline{rayenzalila@gmail.com}} $|$
+    \href{https://rayenzalila.vercel.app}{\underline{rayenzalila.vercel.app}} $|$
+    \href{https://www.linkedin.com/in/rayen-zalila/}{\underline{linkedin.com/in/rayen-zalila}} $|$
+    \href{https://github.com/rayenzalila}{\underline{github.com/rayenzalila}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Formation}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {École Polytechnique de Sousse}{Sousse, Tunisie}
+      {Licence en Génie Logiciel}{Sept. 2024 -- Juin 2027 (prévu)}
+      \resumeItemListStart
+        \resumeItem{Matières clés : Architecture SOA et services web, Applications réparties, Développement mobile, Virtualisation et cloud, Big Data, Machine Learning, Sécurité informatique, ERP et intégration des SI, Réseaux, Test logiciel}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Expérience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Stagiaire Développeur Frontend}{Juin 2026 -- Sept. 2026}
+      {\href{https://freeness.tn}{Freeness.tn} -- plateforme tunisienne de recrutement}{Tunisie}
+      \resumeItemListStart
+        \resumeItem{Développé l'application mobile Android/iOS (React Native, Expo, TypeScript) : onboarding, fil communautaire, profils}
+        \resumeItem{Refondu le fil communautaire web (React, Vite, Tailwind, Framer Motion) avec des profils Supabase}
+        \resumeItem{Développé un onboarding web en 6 étapes basé sur des RPC Supabase et refondu l'interface du CV Builder}
+        \resumeItem{Corrigé les écarts d'interface sur Android et les échecs des déploiements de prévisualisation Netlify (monorepo)}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projets}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Unilane} $|$ \emph{Next.js, TypeScript, Tailwind CSS, Express, PostgreSQL, Google OAuth}}{2026 -- Aujourd'hui}
+          \resumeItemListStart
+            \resumeItem{Plateforme d'accompagnement aux études à l'étranger : feuille de route personnalisée, des documents au visa}
+            \resumeItem{Catalogue d'universités et de bourses avec recommandations selon le profil et documents requis par université}
+            \resumeItem{Backend Express + PostgreSQL (Neon) avec Row-Level Security et connexion Google ; interface FR/AR/EN}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://rayenzalila.vercel.app}{Portfolio développeur}} $|$ \emph{Next.js, TypeScript, Tailwind CSS, GSAP, Resend, Playwright}}{Déc. 2026}
+          \resumeItemListStart
+            \resumeItem{Portfolio bilingue (EN/FR) sur le thème d'un compilateur, avec analyseur lexical et moteur de recherche BM25 maison}
+            \resumeItem{Formulaire de contact : Server Action, validation zod, limitation de débit et e-mails via Resend}
+            \resumeItem{Score Lighthouse de 100 en accessibilité, bonnes pratiques et SEO ; tests Vitest + Playwright ; déployé sur Vercel}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Vitanova} $|$ \emph{PHP, MySQL, JavaScript, HTML/CSS}}{2025}
+          \resumeItemListStart
+            \resumeItem{Site e-commerce en français pour une marque de compléments naturels, réalisé seul pour un client}
+            \resumeItem{Catalogue, panier, commande, comptes utilisateurs et back-office de gestion sur MySQL, sans framework}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Entrepôt de données et tableau de bord BI} $|$ \emph{Python, pandas, MariaDB, SQL, Power BI}}{2025 -- 2026}
+          \resumeItemListStart
+            \resumeItem{Pipeline ETL en Python vers un entrepôt en étoile (1 table de faits, 4 dimensions), 5 000+ transactions}
+            \resumeItem{Tableau de bord Power BI interactif : ventes, profit, performance régionale et saisonnalité}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%-----------LEADERSHIP-----------
+\section{Vie associative}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {AIESEC in Hadrumet}{Sousse, Tunisie}
+      {Organisation internationale de jeunes gérée par des étudiants}{Août 2025 -- Déc. 2026}
+      \resumeItemListStart
+        \resumeItem{Team Leader, incoming Global Volunteer (janv. -- déc. 2026) : encadrement d'une équipe de 5 sur un mandat}
+        \resumeItem{Président du comité d'organisation, conférence locale (déc. 2025 -- févr. 2026) : comité de 15 personnes}
+        \resumeItem{VP Marketing du comité d'organisation, conférence locale (août -- oct. 2025) : équipe marketing de 3}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Compétences techniques}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Langages}{ : TypeScript, JavaScript, Python, PHP, SQL, HTML/CSS} \\
+     \textbf{Frameworks}{ : React, Next.js, React Native, Expo, Node.js/Express, Tailwind, Framer Motion, GSAP} \\
+     \textbf{Bases de données}{ : PostgreSQL, Supabase, MySQL, MariaDB, Oracle} \\
+     \textbf{Outils}{ : Git, GitHub, Vercel, Netlify, Playwright, Vitest, Selenium, pandas, Power BI, UML} \\
+     \textbf{Langues}{ : arabe (langue maternelle), anglais (courant), français (intermédiaire)}
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}

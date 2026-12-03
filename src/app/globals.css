@@ -436,39 +436,216 @@
    Any page prints black on white, whatever the theme: the tokens switch to a pure paper
    palette (syntax colours stay readable in grey-scale). The chrome hides itself (print:hidden).
    Used mainly by /[locale]/cv. */
+/* ── /cv: the CV sheet, Jake's Resume look (components/cv/CvSheet.tsx) ──────────────────────
+   Every length is in --pt, measured from the LaTeX PDF (A4, 11pt, Latin Modern). --pt is
+   exactly 1pt (1.333px) when the column fits a true A4 width, so desktop and print lay out
+   like the PDF line for line; narrower columns scale it down to a readable floor (1.15px,
+   i.e. 11.5px body text) and let lines wrap. Vertical rhythm: each margin is the PDF's
+   baseline-to-baseline distance minus where Latin Modern puts the baseline in its line box
+   (ascent 1.127em, descent 0.29em). */
+.rz-sheet-wrap {
+  container-type: inline-size;
+}
+.rz-sheet {
+  --pt: clamp(1.15px, calc(100cqw / 595.28), 1.3333px);
+  width: min(100%, calc(595.28 * var(--pt)));
+  min-height: calc(841.89 * var(--pt));
+  margin-inline: auto;
+  padding: calc(36 * var(--pt)) min(calc(36 * var(--pt)), 6.05cqw) calc(48 * var(--pt));
+  background: #fff;
+  color: #000;
+  font-family: var(--font-cv), serif;
+  font-size: calc(9.96 * var(--pt));
+  line-height: calc(13.6 * var(--pt));
+  font-kerning: normal;
+  /* The .tex disables the f-ligatures (\DisableLigatures[f]). */
+  font-variant-ligatures: none;
+  text-align: left;
+  overflow-wrap: break-word;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 18px 50px -12px rgb(0 0 0 / 0.35);
+}
+:root[data-theme="paper"] .rz-sheet {
+  box-shadow:
+    0 0 0 1px rgb(20 20 24 / 0.06),
+    0 1px 2px rgb(20 20 24 / 0.06),
+    0 18px 50px -14px rgb(20 20 24 / 0.22);
+}
+.rz-sheet :where(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  list-style: none;
+}
+.rz-sheet a {
+  color: inherit;
+  /* \href with hidelinks: no styling in the PDF. On screen a hairline keeps links findable. */
+  text-decoration: underline;
+  text-decoration-thickness: calc(0.4 * var(--pt));
+  text-decoration-color: rgb(0 0 0 / 0.3);
+  text-underline-offset: calc(2 * var(--pt));
+}
+.rz-sheet a:hover {
+  text-decoration-color: currentColor;
+}
+.rz-sheet-name {
+  font-family: var(--font-cv-name), var(--font-cv), serif;
+  font-size: calc(24.79 * var(--pt));
+  font-weight: 700;
+  line-height: calc(13.58 * var(--pt));
+  text-align: center;
+}
+.rz-sheet-links {
+  margin-top: calc(6.85 * var(--pt));
+  line-height: calc(14 * var(--pt));
+  text-align: center;
+}
+.rz-sheet-links li {
+  display: inline;
+}
+.rz-sheet-links a {
+  /* \underline: a black 0.4pt rule ~3.4pt under the baseline. */
+  text-decoration-color: currentColor;
+  text-underline-offset: calc(3 * var(--pt));
+}
+.rz-sheet h2 {
+  font-family: var(--font-cv-caps), var(--font-cv), serif;
+  font-size: calc(11.96 * var(--pt));
+  line-height: calc(14 * var(--pt));
+  padding-bottom: calc(2.04 * var(--pt));
+  border-bottom: calc(0.4 * var(--pt)) solid #000;
+}
+.rz-sheet section {
+  margin-top: calc(10 * var(--pt));
+}
+.rz-sheet header + section {
+  margin-top: calc(13.03 * var(--pt));
+}
+.rz-sheet-list {
+  padding-left: calc(10.8 * var(--pt)); /* leftmargin=0.15in */
+}
+.rz-sheet-entry {
+  margin-top: calc(1.38 * var(--pt));
+}
+/* LaTeX leaves ~0.5pt more under the first section title. */
+.rz-sheet header + section .rz-sheet-entry:first-child {
+  margin-top: calc(1.88 * var(--pt));
+}
+.rz-sheet-project {
+  margin-top: calc(5.65 * var(--pt));
+}
+.rz-sheet-project:first-child {
+  margin-top: calc(2.98 * var(--pt));
+}
+.rz-sheet-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1em;
+  /* The tabular is 0.97\textwidth wide: dates stop just short of the rule's end. */
+  margin-right: calc(4.9 * var(--pt));
+}
+.rz-sheet-row > :last-child {
+  margin-left: auto;
+  text-align: right;
+}
+.rz-sheet-row-1 {
+  font-size: calc(10.91 * var(--pt));
+  line-height: calc(13.5 * var(--pt));
+}
+.rz-sheet-row-1 h3 {
+  font-weight: 700;
+}
+.rz-sheet-row-2 {
+  margin-top: calc(0.8 * var(--pt));
+  line-height: calc(13.5 * var(--pt));
+  font-style: italic;
+}
+.rz-sheet-row-p {
+  line-height: calc(13.5 * var(--pt));
+}
+.rz-sheet-row-p > :first-child h3 {
+  display: inline;
+  font-weight: 700;
+}
+.rz-sheet-row-p > :last-child {
+  font-size: calc(10.91 * var(--pt));
+}
+.rz-sheet-bullets {
+  margin-top: calc(0.1 * var(--pt));
+  padding-left: calc(24 * var(--pt));
+}
+.rz-sheet-row-p + .rz-sheet-bullets {
+  margin-top: calc(2.05 * var(--pt));
+}
+.rz-sheet-bullets li {
+  position: relative;
+}
+.rz-sheet-bullets li + li {
+  margin-top: calc(1.9 * var(--pt));
+}
+.rz-sheet-bullets li::before {
+  /* The template's tiny centred bullet (\tiny$\bullet$). */
+  content: "";
+  position: absolute;
+  top: calc(6.97 * var(--pt));
+  left: calc(-8.6 * var(--pt));
+  width: calc(2.4 * var(--pt));
+  height: calc(2.4 * var(--pt));
+  border-radius: 50%;
+  background: currentColor;
+}
+.rz-sheet-skills {
+  margin-top: calc(2.3 * var(--pt));
+  line-height: calc(11.95 * var(--pt));
+}
+/* TeX's sentence spacing: after "." or ":" (not after a capital) the space grows by the
+   font's extra space, 0.111em in Latin Modern. CvSheet wraps those spaces. */
+.rz-sheet .rz-sp {
+  word-spacing: 0.111em;
+}
+/* Bullets TeX squeezed in the PDF (cv.ts `tight`): word spaces shrunk, as TeX does, max 1/3. */
+.rz-sheet .rz-tight {
+  word-spacing: -0.1em;
+}
+.rz-sheet-skills strong {
+  font-weight: 700;
+}
+
 @media print {
-  @page {
-    size: A4;
-    margin: 16mm 16mm 18mm;
-  }
   :root,
   :root[data-theme="ink"],
   :root[data-theme="paper"] {
     color-scheme: light;
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --surface-2: #ffffff;
-    --line: #c8c8c8;
-    --text: #000000;
-    --text-2: #1a1a1a;
-    --muted: #444444;
-    --cm: #444444;
-    --signal-fg: #000000;
   }
   html,
   body {
     background: #ffffff !important;
   }
-  .rz-cv {
-    font-size: 10.5pt;
-    line-height: 1.45;
+  /* Print = the sheet alone, as the PDF: A4, no page margins (the sheet has its own 0.5in). */
+  @page cv {
+    size: A4;
+    margin: 0;
   }
-  .rz-cv a {
-    color: inherit;
-    text-decoration: none;
+  .rz-sheet-wrap {
+    container-type: normal;
   }
-  .rz-cv h2,
-  .rz-cv h3 {
-    break-after: avoid;
+  .rz-sheet {
+    page: cv;
+    --pt: 1pt;
+    width: 210mm;
+    min-height: 0;
+    padding: 36pt;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+  }
+  .rz-sheet a {
+    text-decoration-line: none;
+  }
+  .rz-sheet-links a {
+    text-decoration-line: underline;
   }
 }

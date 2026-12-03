@@ -1,0 +1,197 @@
+%-------------------------
+% Resume in LaTeX — based on Jake Gutierrez's "Jake's Resume" template (MIT License)
+%-------------------------
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
+\input{glyphtounicode}
+
+\hypersetup{
+  pdftitle={Rayen Zalila - Software Engineer - CV},
+  pdfauthor={Rayen Zalila},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={Software Engineer, Full-Stack, React, Next.js, TypeScript, React Native, Node.js, PostgreSQL}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Rayen Zalila} \\ \vspace{1pt}
+    \small \href{mailto:rayenzalila@gmail.com}{\underline{rayenzalila@gmail.com}} $|$
+    \href{https://rayenzalila.vercel.app}{\underline{rayenzalila.vercel.app}} $|$
+    \href{https://www.linkedin.com/in/rayen-zalila/}{\underline{linkedin.com/in/rayen-zalila}} $|$
+    \href{https://github.com/rayenzalila}{\underline{github.com/rayenzalila}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {École Polytechnique de Sousse}{Sousse, Tunisia}
+      {Bachelor's Degree (Licence) in Software Engineering}{Sep. 2024 -- June 2027 (expected)}
+      \resumeItemListStart
+        \resumeItem{Relevant coursework: SOA \& Web Services, Distributed Applications, Mobile Development, Cloud \& Virtualization, Big Data, Machine Learning, Cybersecurity, ERP \& IS Integration, Networks, Software Testing}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Frontend Development Intern}{June 2026 -- Sep. 2026}
+      {\href{https://freeness.tn}{Freeness.tn} -- Tunisian recruitment platform}{Tunisia}
+      \resumeItemListStart
+        \resumeItem{Built the Android \& iOS app with React Native, Expo and TypeScript: 6-screen onboarding, community feed, profiles}
+        \resumeItem{Rebuilt the web community feed (React, Vite, Tailwind, Framer Motion) with live Supabase profile data}
+        \resumeItem{Built a 6-step web onboarding wizard on Supabase RPCs and redesigned the CV Builder interface}
+        \resumeItem{Fixed Android UI parity issues and failing Netlify deploy previews in a monorepo}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Unilane} $|$ \emph{Next.js, TypeScript, Tailwind CSS, Express, PostgreSQL, Google OAuth}}{2026 -- Present}
+          \resumeItemListStart
+            \resumeItem{Study-abroad platform for Tunisian students: a personal roadmap from local documents to visa, with deadlines}
+            \resumeItem{University \& scholarship catalogue with profile-based matching and per-university document checklists}
+            \resumeItem{Express + PostgreSQL (Neon) backend with row-level security and Google sign-in; FR/AR/EN interface}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://rayenzalila.vercel.app}{Developer Portfolio}} $|$ \emph{Next.js, TypeScript, Tailwind CSS, GSAP, Resend, Playwright}}{Dec. 2026}
+          \resumeItemListStart
+            \resumeItem{Bilingual (EN/FR) compiler-themed portfolio with a hand-written lexer and a custom BM25 search engine}
+            \resumeItem{Built a contact form with a Server Action, zod validation, rate limiting and transactional emails via Resend}
+            \resumeItem{Lighthouse 100 in Accessibility, Best Practices and SEO; Vitest + Playwright tests; deployed on Vercel}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Vitanova} $|$ \emph{PHP, MySQL, JavaScript, HTML/CSS}}{2025}
+          \resumeItemListStart
+            \resumeItem{Solo-built French e-commerce site for a supplements brand (client): catalogue, cart, checkout, accounts}
+            \resumeItem{Built an admin panel to manage products and orders on a MySQL database, without frameworks}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Sales Data Warehouse \& BI Dashboard} $|$ \emph{Python, pandas, MariaDB, SQL, Power BI}}{2025 -- 2026}
+          \resumeItemListStart
+            \resumeItem{Python ETL pipeline into a star schema warehouse (1 fact, 4 dimensions) with 5,000+ transactions}
+            \resumeItem{Designed an interactive Power BI dashboard analysing sales, profit, regional performance and seasonality}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%-----------LEADERSHIP-----------
+\section{Leadership}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {AIESEC in Hadrumet}{Sousse, Tunisia}
+      {Student-run international youth organization}{Aug. 2025 -- Dec. 2026}
+      \resumeItemListStart
+        \resumeItem{Team Leader, incoming Global Volunteer (Jan. -- Dec. 2026): led a team of 5 through a full term}
+        \resumeItem{Organizing Committee President, local conference (Dec. 2025 -- Feb. 2026): led a committee of 15}
+        \resumeItem{Organizing Committee VP Marketing, local conference (Aug. -- Oct. 2025): led a marketing team of 3}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, PHP, SQL, HTML/CSS} \\
+     \textbf{Frameworks \& Libraries}{: React, Next.js, React Native, Expo, Node.js/Express, Tailwind, Framer Motion, GSAP} \\
+     \textbf{Databases}{: PostgreSQL, Supabase, MySQL, MariaDB, Oracle} \\
+     \textbf{Tools}{: Git, GitHub, Vercel, Netlify, Playwright, Vitest, Selenium, pandas, Power BI, UML} \\
+     \textbf{Spoken Languages}{: Arabic (native), English (fluent), French (intermediate)}
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}

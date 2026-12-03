@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
 const ROW =
@@ -12,7 +13,7 @@ const ROW =
 
 /**
  * Contact column next to the terminal: copy-email button (with a toast), LinkedIn, GitHub,
- * CV download EN / FR and the availability line.
+ * CV download EN / FR (+ the /cv page) and the availability line.
  */
 export function ContactLinks({
   email,
@@ -98,6 +99,11 @@ export function ContactLinks({
             </span>
           ))}
           {!cv.available && <span className="text-xs text-cm"> · {t("cvPending")}</span>}
+          <span className="text-muted"> · </span>
+          <Link href="/cv" className="rz-link hocus:text-signal-fg">
+            {t("cvPage")}
+            <span className="sr-only"> — {t("cvPageLabel")}</span>
+          </Link>
         </span>
         <span aria-hidden="true" className="text-muted">
           ↓

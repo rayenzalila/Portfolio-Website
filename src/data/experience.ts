@@ -39,8 +39,6 @@ export const ExperienceSchema = z.object({
   diff: z.array(z.object({ op: z.enum(["+", "~"]), text: Localized })),
   /** Optional git tag (milestone) shown on the commit. */
   tag: z.string().optional(),
-  /** Listed on the /cv page (IT roles + a short leadership section). false = left out. */
-  inCv: z.boolean().default(true),
 });
 
 export type Branch = z.infer<typeof BranchSchema>;
@@ -67,7 +65,6 @@ export const experience = z
   .parse([
     {
       id: "freeness-bdm",
-      inCv: false,
       kind: "work",
       branch: "freeness",
       role: { en: "Business Development Manager", fr: "Business Development Manager" },

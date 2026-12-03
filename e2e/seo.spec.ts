@@ -33,33 +33,15 @@ test("sitemap, robots, manifest", async ({ request }) => {
   expect((await request.get("/manifest.webmanifest")).ok()).toBe(true);
 });
 
-test("cv: printable, leadership last, no business role, chrome hidden in print", async ({
-  page,
-}) => {
-  await open(page, "/en/cv");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rayen Zalila");
-  await expect(page.locator("main")).toContainText("Frontend Development Intern");
-  await expect(page.locator("main")).not.toContainText("Business Development");
-  const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
-  expect(headings.at(-1)).toBe("Leadership");
-  await expect(page.locator("main")).toContainText("Organizing Committee President");
-  await page.emulateMedia({ media: "print" });
-  await expect(page.locator("header[data-topbar]")).toBeHidden();
-});
-
-test("OCVP Marketing reads Aug 2025 → Oct 2025 in the git log and on the CV, EN + FR", async ({
-  page,
-}) => {
+test("OCVP Marketing reads Aug 2025 → Oct 2025 in the git log, EN + FR", async ({ page }) => {
   const cases = [
-    { locale: "en", log: "Aug 2025 → Oct 2025", cv: "Aug 2025 – Oct 2025" },
-    { locale: "fr", log: "août 2025 → oct. 2025", cv: "août 2025 – oct. 2025" },
+    { locale: "en", log: "Aug 2025 → Oct 2025" },
+    { locale: "fr", log: "août 2025 → oct. 2025" },
   ];
-  for (const { locale, log, cv } of cases) {
+  for (const { locale, log } of cases) {
     await open(page, `/${locale}`);
     await expect(page.locator("#link li", { hasText: "OCVP Marketing" }).first()).toContainText(
       log,
     );
-    await open(page, `/${locale}/cv`);
-    await expect(page.locator("main li", { hasText: "OCVP Marketing" })).toContainText(cv);
   }
 });

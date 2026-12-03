@@ -209,6 +209,8 @@
       "cvPending": "pdf à venir",
       "cvEn": "Télécharger le CV en anglais",
       "cvFr": "Télécharger le CV en français",
+      "cvPage": "cv.html",
+      "cvPageLabel": "ouvrir la page du CV",
       "external": "(nouvel onglet)"
     }
   },
@@ -376,34 +378,17 @@
   },
   "cv": {
     "metaTitle": "CV — Rayen Zalila, ingénieur logiciel",
-    "metaDescription": "CV de Rayen Zalila, étudiant en génie logiciel à Sousse, en Tunisie : compétences, projets, expérience et formation.",
-    "label": "// cv.txt — version texte, prête à imprimer",
+    "metaDescription": "CV de Rayen Zalila, étudiant en génie logiciel à Sousse, en Tunisie : formation, expérience, projets, vie associative et compétences techniques. En français et en anglais, avec PDF à télécharger.",
+    "label": "// cv.txt — identique au PDF",
     "back": "cd ..",
     "backLabel": "Retour au portfolio",
-    "print": "Imprimer / enregistrer en PDF",
-    "pdf": "PDF",
-    "headline": "Ingénieur logiciel — Web et mobile",
-    "country": "Tunisie",
-    "summary": "Étudiant en troisième année de Génie Logiciel à l’École Polytechnique de Sousse, diplôme prévu en 2027. Je conçois des produits web et mobiles de bout en bout : base de données, API, interface. J’ai développé l’application mobile Freeness pour Android et iOS pendant mon stage, et je construis mon propre produit, Unilane, du schéma à l’interface.",
-    "headings": {
-      "summary": "Profil",
-      "skills": "Compétences",
-      "projects": "Projets",
-      "experience": "Expérience",
-      "education": "Formation",
-      "languages": "Langues",
-      "leadership": "Leadership"
+    "langLabel": "Langue du CV",
+    "langName": {
+      "en": "CV en anglais",
+      "fr": "CV en français"
     },
-    "present": "aujourd’hui",
-    "expected": "prévu",
-    "partTime": "temps partiel",
-    "stack": "Stack",
-    "levels": {
-      "native": "langue maternelle",
-      "fluent": "courant",
-      "intermediate": "intermédiaire",
-      "basic": "notions"
-    }
+    "pdf": "Télécharger le PDF",
+    "print": "Imprimer"
   },
   "fault": {
     "metaTitle": "404 · Erreur de segmentation",
