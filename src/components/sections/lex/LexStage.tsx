@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { useArmed } from "@/components/motion/useArmed";
 import { layoutBox } from "@/lib/layoutBox";
 import type { ChipType, ProseWord } from "@/lib/lexer/prose";
 
@@ -71,17 +72,18 @@ export function LexStage({
   const t = useTranslations("lex");
   const enabled = useMotionEnabled();
   const rootRef = useRef<HTMLDivElement>(null);
+  const armed = useArmed(rootRef);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const lockedRef = useRef(false);
   const [locked, setLocked] = useState(false);
   const [mode, setMode] = useState<Mode>("text");
 
   // Before the scroll sequence has played, the bio is shown as tokens.
-  const shown: Mode = enabled && !locked ? "tokens" : mode;
+  const shown: Mode = enabled && armed && !locked ? "tokens" : mode;
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!enabled || !root) return;
+    if (!enabled || !armed || !root) return;
     const bio = root.querySelector<HTMLElement>("[data-bio]")!;
     const stream = root.querySelector<HTMLElement>("[data-stream]")!;
     const prose = root.querySelector<HTMLElement>("[data-prose]")!;
@@ -226,7 +228,7 @@ export function LexStage({
       ctx.revert();
       tlRef.current = null;
     };
-  }, [enabled]);
+  }, [enabled, armed]);
 
   const toggle = () => {
     const next: Mode = shown === "tokens" ? "text" : "tokens";

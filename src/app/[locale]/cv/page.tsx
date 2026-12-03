@@ -81,11 +81,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
       {/* Toolbar: screen only. */}
       <div className="mx-auto mb-8 flex max-w-[860px] flex-wrap items-center justify-between gap-x-6 gap-y-3 font-mono text-label print:hidden">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Link
-            href="/"
-            aria-label={t("backLabel")}
-            className="group text-muted transition-colors hocus:text-fg"
-          >
+          <Link href="/" className="group text-muted transition-colors hocus:text-fg">
             <span
               aria-hidden="true"
               className="mr-1.5 inline-block transition-transform duration-200 group-hocus:-translate-x-1"
@@ -93,6 +89,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
               ←
             </span>
             {t("back")}
+            <span className="sr-only"> — {t("backLabel")}</span>
           </Link>
           <span className="text-cm">{t("label")}</span>
         </div>

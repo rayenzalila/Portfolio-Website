@@ -2,10 +2,12 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, LayoutGroup, motion, MotionConfig } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { useArmed } from "@/components/motion/useArmed";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { projectHref } from "../parse/types";
@@ -36,6 +38,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
   const enabled = useMotionEnabled();
   const [filter, setFilter] = useState<Filter>("all");
   const rootRef = useRef<HTMLDivElement>(null);
+  const armed = useArmed(rootRef);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const playedRef = useRef(false);
 
@@ -46,7 +49,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!enabled || !root || playedRef.current || window.location.hash.length > 1) return;
+    if (!enabled || !armed || !root || playedRef.current || window.location.hash.length > 1) return;
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root);
@@ -87,7 +90,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
       ctx.revert();
       tlRef.current = null;
     };
-  }, [enabled]);
+  }, [enabled, armed]);
 
   const choose = (next: Filter) => {
     // Filtering before the sequence has run: jump it to the end, the board is now in use.
@@ -127,7 +130,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
                     )}
                   >
                     {active && (
-                      <motion.span
+                      <m.span
                         layoutId="compile-filter-pill"
                         aria-hidden="true"
                         className="absolute inset-0 rounded-full bg-fg"
@@ -146,13 +149,13 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
         </p>
 
         {featured.length > 0 ? (
-          <motion.ul
+          <m.ul
             layout
             className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-5"
           >
             <AnimatePresence mode="popLayout" initial={false}>
               {featured.map((a) => (
-                <motion.li
+                <m.li
                   key={a.slug}
                   layout
                   initial={ENTER}
@@ -161,22 +164,22 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
                   className="min-w-0"
                 >
                   <ArtifactCard artifact={a} />
-                </motion.li>
+                </m.li>
               ))}
             </AnimatePresence>
-          </motion.ul>
+          </m.ul>
         ) : (
           <p className="rounded-[14px] border border-dashed border-line px-5 py-8 font-mono text-label text-cm">
             {t("emptyFeatured", { target: targetName })}
           </p>
         )}
 
-        <motion.div layout="position">
+        <m.div layout="position">
           <p className="mt-12 mb-3 font-mono text-xs text-cm">{t("other")}</p>
           <ul className="border-t border-line font-mono text-sm">
             <AnimatePresence mode="popLayout" initial={false}>
               {others.map((a) => (
-                <motion.li
+                <m.li
                   key={a.slug}
                   layout
                   initial={{ opacity: 0 }}
@@ -185,7 +188,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
                   className="border-b border-line"
                 >
                   <OtherRow artifact={a} />
-                </motion.li>
+                </m.li>
               ))}
             </AnimatePresence>
             {others.length === 0 && (
@@ -194,7 +197,7 @@ export function ArtifactBoard({ artifacts, title }: { artifacts: ArtifactView[];
               </li>
             )}
           </ul>
-        </motion.div>
+        </m.div>
       </div>
     </MotionConfig>
   );

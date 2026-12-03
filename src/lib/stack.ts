@@ -8,7 +8,9 @@ import { skills } from "@/data/skills";
  *   str → scripting
  *   num → the language itself (TypeScript), which spans both sides
  */
-export type StackToken = "fn" | "kw" | "str" | "num" | "cm";
+import { TOKEN_CLASS, type StackToken } from "./stackTokens";
+
+export { TOKEN_CLASS, type StackToken };
 
 const DOMAIN_TOKEN: Record<string, StackToken> = {
   frontend: "fn",
@@ -24,14 +26,6 @@ const TOOL_TOKEN: Record<string, StackToken> = {
 };
 
 /** Literal class names so Tailwind sees them. Plain module: usable from server components. */
-export const TOKEN_CLASS: Record<StackToken, string> = {
-  fn: "text-fn",
-  kw: "text-kw",
-  str: "text-str",
-  num: "text-num",
-  cm: "text-cm",
-};
-
 export type StackTag = { id: string; label: string; token: StackToken };
 
 const tagsById = new Map<string, { domain: string; label: string; labelFr?: string }>(

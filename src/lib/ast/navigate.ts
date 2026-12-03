@@ -1,4 +1,4 @@
-import type { Ast } from "./index";
+import type { Ast } from "./shared";
 
 export type NavKey = "ArrowUp" | "ArrowDown" | "ArrowLeft" | "ArrowRight" | "Home" | "End";
 

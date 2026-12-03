@@ -5,8 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { useArmed } from "@/components/motion/useArmed";
 import { Link } from "@/i18n/navigation";
-import { FONT, TYPE_LABEL, pathToRoot, textW, type Ast, type AstNode } from "@/lib/ast";
+import { FONT, TYPE_LABEL, pathToRoot, textW, type Ast, type AstNode } from "@/lib/ast/shared";
 import { navigate, type NavKey } from "@/lib/ast/navigate";
 import { cn } from "@/lib/cn";
 import { onSkillRequest } from "@/lib/skillSelection";
@@ -41,8 +42,10 @@ function NodeText({ node }: { node: AstNode }) {
       <tspan fontSize={FONT.type} letterSpacing={0.4} className="fill-cm">
         {type}
       </tspan>
-      <tspan dx={6} className="fill-current">
-        {node.label}
+      {/* A real space (then dx makes up the rest of the 6px gap), so the text reads
+          "MODULE Frontend", not "MODULEFrontend", to screen readers and voice control. */}
+      <tspan dx={6 - textW(" ", FONT.label)} className="fill-current">
+        {` ${node.label}`}
       </tspan>
     </text>
   );
@@ -67,6 +70,7 @@ export function SyntaxTree({
   const t = useTranslations("parse");
   const enabled = useMotionEnabled();
   const svgRef = useRef<SVGSVGElement>(null);
+  const armed = useArmed(svgRef);
   const panelRef = useRef<HTMLElement>(null);
   const nodeRefs = useRef(new Map<string, SVGGElement>());
   const playedRef = useRef(false);
@@ -88,7 +92,7 @@ export function SyntaxTree({
   /* ── Parse animation (once per page load; motion off or a #hash URL → final state) ── */
   useLayoutEffect(() => {
     const svg = svgRef.current;
-    if (!enabled || !svg || playedRef.current || window.location.hash.length > 1) return;
+    if (!enabled || !armed || !svg || playedRef.current || window.location.hash.length > 1) return;
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(svg);
@@ -134,7 +138,7 @@ export function SyntaxTree({
     }, svg);
 
     return () => ctx.revert();
-  }, [enabled]);
+  }, [enabled, armed]);
 
   /* ── Interaction ── */
   const focusNode = (id: string | null) => id && nodeRefs.current.get(id)?.focus();
@@ -267,7 +271,7 @@ export function SyntaxTree({
                           count: n.usedIn.length,
                         })
                       : n.kind === "domain"
-                        ? t("domainLabel", { label: n.label, count })
+                        ? t("domainLabel", { label: `${TYPE_LABEL.domain} ${n.label}`, count })
                         : `${TYPE_LABEL.program} ${n.label}`
                   }
                   tabIndex={n.id === focusId ? 0 : -1}

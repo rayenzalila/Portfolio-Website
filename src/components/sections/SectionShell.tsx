@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Stage } from "@/lib/stages";
 
-const GUTTER_LINES = 120;
+const GUTTER = Array.from({ length: 120 }, (_, i) => i + 1).join("\n");
 
 /**
  * Wrapper for one compiler stage: `// 01 — lex` label, editor-style line numbers in the left
@@ -34,14 +34,15 @@ export async function SectionShell({
       tabIndex={-1}
       className={cn("relative py-24 focus-visible:outline-none", className)}
     >
+      {/* Decorative, like the baseline grid: the numbers are painted by CSS from data-lines
+          (globals.css, .rz-gutter::before), so they're not text in the DOM or the
+          accessibility tree, and stay deliberately faint. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 bottom-0 -left-10 hidden w-7 overflow-hidden text-right font-mono text-micro leading-6 text-gutter select-none md:block"
-      >
-        {Array.from({ length: GUTTER_LINES }, (_, i) => (
-          <div key={i}>{i + 1}</div>
-        ))}
-      </div>
+        data-gutter
+        data-lines={GUTTER}
+        className="rz-gutter pointer-events-none absolute top-24 bottom-0 -left-10 hidden w-7 overflow-hidden text-right font-mono text-micro leading-6 text-gutter select-none md:block"
+      />
 
       <p
         id={labelId}

@@ -44,7 +44,7 @@
   --line: #d6d2c8;
   --text: #141418;
   --text-2: #3a3842;
-  --muted: #6b6875;
+  --muted: #65626d; /* spec #6B6875 is 4.4:1 on surface-2 */
   --signal: #ff4d2e;
   /* #FF4D2E is only 2.9:1 on paper, so signal-coloured text and focus rings use a darker red. */
   --signal-fg: #b83218;
@@ -73,7 +73,7 @@
     --line: #d6d2c8;
     --text: #141418;
     --text-2: #3a3842;
-    --muted: #6b6875;
+    --muted: #65626d; /* spec #6B6875 is 4.4:1 on surface-2 */
     --signal-fg: #b83218;
     --kw: #6a3bc4;
     --str: #256b30;
@@ -239,22 +239,44 @@
   }
 }
 
+/* Section gutter line numbers (SectionShell): painted from data-lines, one number per line. */
+.rz-gutter::before {
+  content: attr(data-lines);
+  white-space: pre;
+}
+
 /* ───────────────────────── 00 · Source (hero) ───────────────────────── */
+
+/* Desktop with motion on: the hero fills the first screen from the first paint. ScrollTrigger
+   adds its pin spacing (85% of the viewport) after hydration; with nothing below the hero
+   visible at that moment, that push is not a visible layout shift (CLS was 0.17). */
+@media (min-width: 1024px) {
+  :root[data-motion="on"] #source {
+    min-height: 100svh;
+  }
+}
 
 /* Before the hero's JS takes over (motion on only), keep what it will animate hidden, so the
    finished state never flashes before the load sequence. Fail-safe: if JS never arrives, a
    CSS animation reveals everything after 2.5s. With JS disabled, data-motion is never set,
-   so none of this applies and the page renders complete. */
+   so none of this applies and the page renders complete.
+   Text first: below 1024px the name, subtitle and CTAs are never hidden (they are the LCP
+   element on phones and must paint with the HTML); only the editor waits to be typed. The
+   name is hidden only on desktop, where it flies out of the editor on scroll. */
 @keyframes rz-failsafe {
   to {
     opacity: 1;
   }
 }
-:root[data-motion="on"]
-  [data-hero="ssr"]
-  :is([data-hero-editor], [data-hero-code], [data-hero-word], [data-hero-reveal]) {
+:root[data-motion="on"] [data-hero="ssr"] :is([data-hero-editor], [data-hero-code]) {
   opacity: 0;
   animation: rz-failsafe 0.3s 2.5s forwards;
+}
+@media (min-width: 1024px) {
+  :root[data-motion="on"] [data-hero="ssr"] :is([data-hero-word], [data-hero-reveal]) {
+    opacity: 0;
+    animation: rz-failsafe 0.3s 2.5s forwards;
+  }
 }
 
 @keyframes rz-blink {
@@ -332,166 +354,6 @@
 }
 :root[data-motion="on"] [data-divider]:not([data-passed]) .rz-tick-pending {
   opacity: 1;
-}
-
-/* Custom cursor (desktop, motion on): the native one is hidden only while ours is mounted,
-   and text fields keep the native I-beam for precise caret placement. */
-:root[data-cursor="on"],
-:root[data-cursor="on"] * {
-  cursor: none !important;
-}
-:root[data-cursor="on"]
-  :is(input:not([type="radio"], [type="checkbox"]), textarea, select, [contenteditable="true"]) {
-  cursor: text !important;
-}
-.rz-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  pointer-events: none;
-  color: var(--signal);
-  transition: opacity 0.15s;
-  will-change: transform;
-}
-.rz-cursor[data-contrast] {
-  color: var(--on-signal);
-}
-.rz-cursor[data-hidden] {
-  opacity: 0;
-}
-.rz-cursor > span {
-  position: absolute;
-  transition:
-    opacity 0.16s ease-out,
-    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.rz-cursor-caret {
-  left: -3px;
-  top: -7px;
-  width: 6px;
-  height: 14px;
-  background: currentColor;
-}
-.rz-cursor-beam {
-  left: -4px;
-  top: -10px;
-  width: 8px;
-  height: 20px;
-  /* I-beam: a 1.5px stem with short serifs, drawn with gradients (no image request). */
-  background:
-    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat,
-    linear-gradient(currentColor, currentColor) top / 100% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) bottom / 100% 1.5px no-repeat;
-}
-.rz-cursor-bracket {
-  top: -11px;
-  font: 500 18px/22px var(--font-mono);
-}
-.rz-cursor-bracket[data-side="l"] {
-  left: -6px;
-}
-.rz-cursor-bracket[data-side="r"] {
-  left: -5px;
-}
-.rz-cursor:not([data-kind="default"]) .rz-cursor-caret,
-.rz-cursor:not([data-kind="text"]) .rz-cursor-beam,
-.rz-cursor:not([data-kind="link"]) .rz-cursor-bracket {
-  opacity: 0;
-  transform: scale(0.6);
-}
-.rz-cursor[data-kind="link"] .rz-cursor-bracket[data-side="l"] {
-  transform: translateX(-9px);
-}
-.rz-cursor[data-kind="link"] .rz-cursor-bracket[data-side="r"] {
-  transform: translateX(9px);
-}
-.rz-cursor[data-down][data-kind="link"] .rz-cursor-bracket[data-side="l"] {
-  transform: translateX(-5px);
-}
-.rz-cursor[data-down][data-kind="link"] .rz-cursor-bracket[data-side="r"] {
-  transform: translateX(5px);
-}
-.rz-cursor[data-down] .rz-cursor-caret {
-  transform: scale(0.75);
-}
-
-/* Project-page skeleton: three pitch lines "typed" by a caret, then again. transform only.
-   With motion off the global rule collapses the animation to its last frame: lines drawn,
-   caret parked at the end. */
-@keyframes rz-type-1 {
-  0% {
-    transform: scaleX(0);
-  }
-  30%,
-  100% {
-    transform: scaleX(1);
-  }
-}
-@keyframes rz-type-2 {
-  0%,
-  30% {
-    transform: scaleX(0);
-  }
-  60%,
-  100% {
-    transform: scaleX(1);
-  }
-}
-@keyframes rz-type-3 {
-  0%,
-  60% {
-    transform: scaleX(0);
-  }
-  85%,
-  100% {
-    transform: scaleX(1);
-  }
-}
-@keyframes rz-type-caret {
-  0% {
-    transform: translate(0, 0);
-  }
-  30% {
-    transform: translate(92cqw, 0);
-  }
-  30.01% {
-    transform: translate(0, 28px);
-  }
-  60% {
-    transform: translate(76cqw, 28px);
-  }
-  60.01% {
-    transform: translate(0, 56px);
-  }
-  85%,
-  100% {
-    transform: translate(48cqw, 56px);
-  }
-}
-.rz-skel {
-  container-type: inline-size;
-}
-.rz-skel-line {
-  transform-origin: left;
-  /* Longhands on purpose: a name-less `animation` shorthand gets merged away by the CSS
-     minifier when the names come from the :nth-child rules below. */
-  animation-duration: 2.6s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-fill-mode: both;
-}
-.rz-skel-line:nth-child(1) {
-  animation-name: rz-type-1;
-}
-.rz-skel-line:nth-child(2) {
-  animation-name: rz-type-2;
-}
-.rz-skel-line:nth-child(3) {
-  animation-name: rz-type-3;
-}
-.rz-skel-caret {
-  animation: rz-type-caret 2.6s linear infinite both;
 }
 
 /* CV menu: native popover, anchored under its button where CSS anchor positioning exists. */

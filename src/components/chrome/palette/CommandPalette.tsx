@@ -510,7 +510,7 @@ export default function CommandPalette({
                     >
                       <span
                         className={cn(
-                          "hidden w-[8ch] shrink-0 text-micro uppercase opacity-80 sm:inline",
+                          "hidden w-[8ch] shrink-0 text-micro uppercase opacity-80 in-data-[theme=paper]:opacity-100 sm:inline",
                           KIND_CLASS[item.group],
                         )}
                       >

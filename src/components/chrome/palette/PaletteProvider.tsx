@@ -48,12 +48,17 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
     void loadSearch(locale).catch(() => {});
   }, [locale]);
 
-  // Fetch the palette's code once the page is idle, so a quick ⌘K + typing loses no keystrokes.
+  // Fetch the palette's code on the visitor's first interaction (a key, a pointer move, a
+  // scroll), so a quick ⌘K + typing loses no keystrokes. Not on idle: on a slow phone that
+  // put ~1s of script evaluation inside the page load for something most visitors never open.
   useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000));
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(() => void importPalette());
-    return () => cancel(id);
+    const events = ["keydown", "pointermove", "pointerdown", "touchstart", "wheel", "scroll"];
+    const warm = () => {
+      events.forEach((e) => window.removeEventListener(e, warm));
+      void importPalette();
+    };
+    events.forEach((e) => window.addEventListener(e, warm, { passive: true, once: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, warm));
   }, []);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { TYPE_LABEL, type Ast } from "@/lib/ast";
+import { TYPE_LABEL, type Ast } from "@/lib/ast/shared";
 import { projectHref, type ProjectRef } from "./types";
 
 const summaryBase =

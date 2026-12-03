@@ -1,25 +1,32 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
+import { useForm, type FieldErrors, type Resolver } from "react-hook-form";
 import { sendContact } from "@/app/actions/contact";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { useArmed } from "@/components/motion/useArmed";
 import { cn } from "@/lib/cn";
-import {
-  CONTACT_TYPES,
-  ContactSchema,
-  type ContactData,
-  type ContactField,
-  type ContactInput,
-  type ContactResult,
-} from "@/lib/contact/schema";
+import type { ContactData, ContactField, ContactInput, ContactResult } from "@/lib/contact/schema";
+import { CONTACT_TYPES } from "@/lib/contact/types";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/* zod and the resolver load when the visitor first touches the form (focus) or submits, not
+   with the page: they are ~60 KB gz that most visitors never need. The same schema still runs
+   on every validation, and again in the Server Action. */
+type FormResolver = Resolver<ContactInput, unknown, ContactData>;
+let resolverPromise: Promise<FormResolver> | null = null;
+const loadResolver = () =>
+  (resolverPromise ??= Promise.all([
+    import("@hookform/resolvers/zod"),
+    import("@/lib/contact/schema"),
+  ]).then(([{ zodResolver }, { ContactSchema }]) => zodResolver(ContactSchema) as FormResolver));
+const lazyResolver: FormResolver = async (values, context, options) =>
+  (await loadResolver())(values, context, options);
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; result: ContactResult };
 
@@ -43,6 +50,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
   const [summary, setSummary] = useState("");
   const [, startTransition] = useTransition();
   const rootRef = useRef<HTMLFormElement>(null);
+  const armed = useArmed(rootRef);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const playedRef = useRef(false);
 
@@ -53,7 +61,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
     reset,
     formState: { errors },
   } = useForm<ContactInput, unknown, ContactData>({
-    resolver: zodResolver(ContactSchema),
+    resolver: lazyResolver,
     defaultValues: { name: "", email: "", company: "", message: "", website: "", locale },
     reValidateMode: "onChange",
   });
@@ -61,7 +69,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
   /* ── typing sequence ── */
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!enabled || !root || playedRef.current || window.location.hash.length > 1) return;
+    if (!enabled || !armed || !root || playedRef.current || window.location.hash.length > 1) return;
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root);
@@ -97,7 +105,7 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
       ctx.revert();
       tlRef.current = null;
     };
-  }, [enabled]);
+  }, [enabled, armed]);
 
   const finish = () => {
     const tl = tlRef.current;
@@ -196,7 +204,10 @@ export function ContactTerminal({ locale, email }: { locale: "en" | "fr"; email:
       ref={rootRef}
       noValidate
       aria-label={t("formLabel")}
-      onFocusCapture={finish}
+      onFocusCapture={() => {
+        finish();
+        void loadResolver();
+      }}
       onSubmit={handleSubmit(onValid, onInvalid)}
       className={cn("relative rounded-[14px] border border-line bg-surface p-6", s.form)}
     >

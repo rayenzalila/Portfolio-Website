@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, type SyntheticEvent } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
+import { useArmed } from "@/components/motion/useArmed";
 import { cn } from "@/lib/cn";
 import type { CommitView, LaneColor } from "./types";
 
@@ -49,6 +50,7 @@ export function GitLog({ commits, colors }: { commits: CommitView[]; colors: Lan
   const t = useTranslations("link");
   const enabled = useMotionEnabled();
   const rootRef = useRef<HTMLOListElement>(null);
+  const armed = useArmed(rootRef);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const playedRef = useRef(false);
   const graphW = colors.length * LANE + (colors.length - 1) * GAP;
@@ -56,7 +58,7 @@ export function GitLog({ commits, colors }: { commits: CommitView[]; colors: Lan
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!enabled || !root || playedRef.current || window.location.hash.length > 1) return;
+    if (!enabled || !armed || !root || playedRef.current || window.location.hash.length > 1) return;
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root);
@@ -122,7 +124,7 @@ export function GitLog({ commits, colors }: { commits: CommitView[]; colors: Lan
       ctx.revert();
       tlRef.current = null;
     };
-  }, [enabled]);
+  }, [enabled, armed]);
 
   /** A row got focus before the sequence finished: show everything now. */
   const finish = () => {

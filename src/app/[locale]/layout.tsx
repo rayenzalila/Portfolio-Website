@@ -12,8 +12,10 @@ import { SkipLink } from "@/components/chrome/SkipLink";
 import { StatusBar } from "@/components/chrome/StatusBar";
 import { TopBar } from "@/components/chrome/TopBar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { Cursor } from "@/components/motion/Cursor";
 import { RouteWipe } from "@/components/motion/RouteWipe";
+import { ReadyMark } from "@/components/chrome/ReadyMark";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile } from "@/data/profile";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
@@ -74,11 +76,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
                 <Footer />
                 <StatusBar timeZone={profile.location.timezone} />
                 <RouteWipe />
-                <Cursor />
               </PaletteProvider>
             </ActiveStageProvider>
           </MotionProvider>
         </NextIntlClientProvider>
+        <ReadyMark />
+        {/* Vercel Web Analytics + Speed Insights: cookieless, a few KB, loaded after the page.
+            They only report on Vercel deployments (enable both in the Vercel dashboard). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

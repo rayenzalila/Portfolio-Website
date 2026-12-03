@@ -35,23 +35,26 @@ const ROLE_COLOR: Record<SyntaxRole, string> = {
   plain: C.text,
 };
 
-let fontsPromise: Promise<NonNullable<ConstructorParameters<typeof ImageResponse>[1]>["fonts"]>;
-
-// Each path is spelled out in full so the bundler only traces these four files.
-function loadFonts() {
-  fontsPromise ??= Promise.all([
-    readFile(join(process.cwd(), "src/fonts/og/ClashDisplay-Semibold.ttf")),
-    readFile(join(process.cwd(), "src/fonts/og/GeneralSans-Regular.ttf")),
-    readFile(join(process.cwd(), "src/fonts/og/GeistMono-Regular.ttf")),
-    readFile(join(process.cwd(), "src/fonts/og/GeistMono-Medium.ttf")),
-  ]).then(([clash, general, mono, monoMedium]) => [
-    { name: "Clash Display", data: clash, weight: 600 as const, style: "normal" as const },
-    { name: "General Sans", data: general, weight: 400 as const, style: "normal" as const },
-    { name: "Geist Mono", data: mono, weight: 400 as const, style: "normal" as const },
-    { name: "Geist Mono", data: monoMedium, weight: 500 as const, style: "normal" as const },
-  ]);
-  return fontsPromise;
-}
+/*
+ * Fonts are read once, at module load (top-level await), as in the Next docs. They used to be
+ * read lazily inside the render: with Cache Components the image routes are prerendered, and a
+ * readFile during that render is "uncached IO", so the very first request of each cold server
+ * failed with a 500 (DYNAMIC_SERVER_USAGE). The second one worked only because the promise was
+ * already resolved in memory. Module-scope IO happens before the render and isn't tracked.
+ * Each path is spelled out in full so the bundler only traces these four files.
+ */
+const [clash, general, mono, monoMedium] = await Promise.all([
+  readFile(join(process.cwd(), "src/fonts/og/ClashDisplay-Semibold.ttf")),
+  readFile(join(process.cwd(), "src/fonts/og/GeneralSans-Regular.ttf")),
+  readFile(join(process.cwd(), "src/fonts/og/GeistMono-Regular.ttf")),
+  readFile(join(process.cwd(), "src/fonts/og/GeistMono-Medium.ttf")),
+]);
+const FONTS: NonNullable<ConstructorParameters<typeof ImageResponse>[1]>["fonts"] = [
+  { name: "Clash Display", data: clash, weight: 600, style: "normal" },
+  { name: "General Sans", data: general, weight: 400, style: "normal" },
+  { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
+  { name: "Geist Mono", data: monoMedium, weight: 500, style: "normal" },
+];
 
 /** Cuts at a word boundary so long one-liners stay on two lines. */
 function clip(text: string, max: number): string {
@@ -79,9 +82,8 @@ export type OgCard = {
   building?: boolean;
 };
 
-export async function renderOgCard(card: OgCard): Promise<ImageResponse> {
+export function renderOgCard(card: OgCard): ImageResponse {
   const lines = highlight(card.source);
-  const fonts = await loadFonts();
 
   return new ImageResponse(
     <div
@@ -231,7 +233,7 @@ export async function renderOgCard(card: OgCard): Promise<ImageResponse> {
         </div>
       </div>
     </div>,
-    { ...OG_SIZE, fonts },
+    { ...OG_SIZE, fonts: FONTS },
   );
 }
 

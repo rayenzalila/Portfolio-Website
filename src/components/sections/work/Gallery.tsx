@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -201,7 +202,7 @@ function Lightbox({
 
             <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-6 md:px-24">
               <AnimatePresence mode="popLayout" initial={false} custom={shift}>
-                <motion.div
+                <m.div
                   key={image.src}
                   custom={shift}
                   variants={SLIDE}
@@ -219,7 +220,7 @@ function Lightbox({
                     sizes="100vw"
                     className="max-h-full w-auto max-w-full rounded-lg border border-line object-contain"
                   />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
 
               {total > 1 && (

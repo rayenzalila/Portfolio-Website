@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
@@ -61,15 +62,12 @@ export function ContactLinks({
   return (
     <div className={cn("flex flex-col gap-3 font-mono text-sm", className)}>
       <h3 className="sr-only">{t("label")}</h3>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={t("copyLabel", { email })}
-        className={cn(ROW, "bg-surface text-left text-fg")}
-      >
+      <button type="button" onClick={copy} className={cn(ROW, "bg-surface text-left text-fg")}>
+        {/* Named by its visible text ("rayenzalila@… copy"), so voice control can say it. */}
         <span className="min-w-0 truncate">{email}</span>
-        <span aria-hidden="true" className="shrink-0 text-muted">
-          {t("copy")} ⧉
+        <span className="shrink-0 text-muted">
+          <span className="sr-only">, </span>
+          {t("copy")} <span aria-hidden="true">⧉</span>
         </span>
       </button>
       {external(linkedin, t("linkedin"))}
@@ -87,10 +85,10 @@ export function ContactLinks({
                   download
                   hrefLang={lang}
                   type="application/pdf"
-                  aria-label={t(lang === "en" ? "cvEn" : "cvFr")}
                   className="rz-link hocus:text-signal-fg"
                 >
                   {lang.toUpperCase()}
+                  <span className="sr-only"> — {t(lang === "en" ? "cvEn" : "cvFr")}</span>
                 </a>
               ) : (
                 <span aria-disabled="true" className="text-muted">
@@ -119,7 +117,7 @@ export function ContactLinks({
       >
         <AnimatePresence>
           {toast && (
-            <motion.p
+            <m.p
               key={toast.id}
               initial={enabled ? { opacity: 0, y: 8 } : false}
               animate={{ opacity: 1, y: 0 }}
@@ -131,7 +129,7 @@ export function ContactLinks({
                 ✓{" "}
               </span>
               {toast.text}
-            </motion.p>
+            </m.p>
           )}
         </AnimatePresence>
       </div>

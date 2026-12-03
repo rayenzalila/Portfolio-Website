@@ -39,7 +39,6 @@ export function PaletteButton({
     onPointerEnter: preload,
     onFocus: preload,
     "aria-haspopup": "dialog" as const,
-    "aria-label": t("paletteLabel"),
     "aria-keyshortcuts": "Meta+K Control+K /",
   };
 
@@ -52,8 +51,11 @@ export function PaletteButton({
           className,
         )}
       >
-        <kbd className="font-mono">{shortcut}</kbd>
+        <kbd aria-hidden="true" className="font-mono">
+          {shortcut}
+        </kbd>
         <span>{t("palette")}</span>
+        <span className="sr-only"> — {t("paletteLabel")}</span>
       </button>
     );
   }
@@ -69,7 +71,10 @@ export function PaletteButton({
       <span aria-hidden="true" className="text-signal-fg">
         &gt;_
       </span>
-      <kbd className="ml-1.5 hidden font-mono lg:inline">{shortcut}</kbd>
+      <kbd aria-hidden="true" className="ml-1.5 hidden font-mono lg:inline">
+        {shortcut}
+      </kbd>
+      <span className="sr-only">{t("paletteLabel")}</span>
     </button>
   );
 }

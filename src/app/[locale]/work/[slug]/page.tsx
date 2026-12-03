@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { hasLocale, useTranslations } from "next-intl";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Gallery } from "@/components/sections/work/Gallery";
 import { getProject, nextProject, projectPattern, projects } from "@/data/projects";
@@ -13,6 +12,14 @@ import { stackTag, TOKEN_CLASS } from "@/lib/stack";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { projectGraph } from "@/lib/seo/structuredData";
+
+/**
+ * A blocking route on purpose: the artifact reads `params` outside <Suspense> so its content is
+ * in the HTML itself (readable without JS), not a streamed segment. Every page is prerendered
+ * and project links prefetch it, so navigations stay instant in practice. This opts the route
+ * out of Partial Prefetching's dev-time "instant shell" check.
+ */
+export const instant = false;
 
 /** Every slug, prerendered for each locale (the [locale] layout supplies en and fr). */
 export function generateStaticParams() {
@@ -52,10 +59,9 @@ const LINK_KINDS = ["live", "repo"] as const;
  * /[locale]/work/[slug] — one build artifact, short and visual (CLAUDE.md):
  * title + pitch → facts → gallery → what it does → stack → links → next artifact.
  *
- * Partial Prefetching: the shell (<main>) doesn't depend on the URL, so it's shared by every
- * project link; the artifact reads `params` inside <Suspense>. Every slug × locale is still
- * prerendered in full (generateStaticParams), and links to it use prefetch={true}, so the
- * fallback only shows on a slow, un-prefetched navigation.
+ * Every slug × locale is prerendered in full (generateStaticParams) and project links use
+ * prefetch, so navigations are instant. No <Suspense> around the artifact: its content would
+ * then be emitted as a hidden, script-revealed segment, unreadable with JS disabled.
  */
 export default function WorkPage({ params }: PageProps<"/[locale]/work/[slug]">) {
   return (
@@ -64,47 +70,8 @@ export default function WorkPage({ params }: PageProps<"/[locale]/work/[slug]">)
       tabIndex={-1}
       className="mx-auto max-w-[1320px] px-4 focus-visible:outline-none md:px-10"
     >
-      <Suspense fallback={<ArtifactLinking />}>
-        <Artifact params={params} />
-      </Suspense>
+      <Artifact params={params} />
     </main>
-  );
-}
-
-const SKEL = "rounded-[3px] bg-surface-2";
-
-/**
- * Loading state: the page's outline as skeleton lines (title, pitch, facts, gallery), with a
- * caret "typing" the pitch. Same layout as the real page, so nothing jumps when it arrives.
- */
-function ArtifactLinking() {
-  const t = useTranslations("work");
-  return (
-    <div className="min-h-[80svh] pt-10 pb-20 md:pt-14">
-      <p role="status" className="mb-10 font-mono text-label text-cm md:mb-14">
-        {t("linking")}
-      </p>
-      <div aria-hidden="true">
-        <div className={cn(SKEL, "h-[clamp(48px,9vw,128px)] w-[min(70%,640px)]")} />
-        <div className="rz-skel relative mt-8 max-w-[48ch] md:mt-10">
-          <div className="flex flex-col gap-[18px]">
-            <div className={cn(SKEL, "rz-skel-line h-2.5 w-[92%]")} />
-            <div className={cn(SKEL, "rz-skel-line h-2.5 w-[76%]")} />
-            <div className={cn(SKEL, "rz-skel-line h-2.5 w-[48%]")} />
-          </div>
-          <span className="rz-skel-caret absolute -top-1.5 left-0 h-[22px] w-0.5 bg-signal" />
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-5 md:mt-16 md:grid-cols-4">
-          {[40, 70, 55, 45].map((w) => (
-            <div key={w} className="flex flex-col gap-2.5">
-              <div className={cn(SKEL, "h-2 w-10")} />
-              <div className={cn(SKEL, "h-2.5")} style={{ width: `${w}%` }} />
-            </div>
-          ))}
-        </div>
-        <div className="mt-14 aspect-[16/9] w-full rounded-[14px] border border-line bg-surface md:mt-20" />
-      </div>
-    </div>
   );
 }
 
@@ -147,7 +114,6 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
         <div className="mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-label md:mb-14">
           <Link
             href={{ pathname: "/", hash: "compile" }}
-            aria-label={t("work.backLabel")}
             className="group text-muted transition-colors hocus:text-fg"
           >
             <span
@@ -157,6 +123,7 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
               ←
             </span>
             {t("work.back")}
+            <span className="sr-only"> — {t("work.backLabel")}</span>
           </Link>
           <span className="text-cm">
             {`// 03 — ${t("stages.compile")}`}

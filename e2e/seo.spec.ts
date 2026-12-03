@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { open } from "./helpers";
 
 test("home: canonical, hreflang, OG card and Person JSON-LD", async ({ page }) => {
-  await page.goto("/fr");
+  await open(page, "/fr");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr$/);
   for (const lang of ["en", "fr", "x-default"]) {
     await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);
@@ -15,7 +16,7 @@ test("home: canonical, hreflang, OG card and Person JSON-LD", async ({ page }) =
 });
 
 test("project page: own OG card and SoftwareSourceCode JSON-LD", async ({ page, request }) => {
-  await page.goto("/en/work/unilane");
+  await open(page, "/en/work/unilane");
   const og = await page.locator('meta[property="og:image"]').getAttribute("content");
   expect(og).toMatch(/\/en\/work\/unilane\/opengraph-image\/card$/);
   const img = await request.get("/en/work/unilane/opengraph-image/card");
@@ -35,7 +36,7 @@ test("sitemap, robots, manifest", async ({ request }) => {
 test("cv: printable, leadership last, no business role, chrome hidden in print", async ({
   page,
 }) => {
-  await page.goto("/en/cv");
+  await open(page, "/en/cv");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rayen Zalila");
   await expect(page.locator("main")).toContainText("Frontend Development Intern");
   await expect(page.locator("main")).not.toContainText("Business Development");
@@ -54,11 +55,11 @@ test("OCVP Marketing reads Aug 2025 → Oct 2025 in the git log and on the CV, E
     { locale: "fr", log: "août 2025 → oct. 2025", cv: "août 2025 – oct. 2025" },
   ];
   for (const { locale, log, cv } of cases) {
-    await page.goto(`/${locale}`);
+    await open(page, `/${locale}`);
     await expect(page.locator("#link li", { hasText: "OCVP Marketing" }).first()).toContainText(
       log,
     );
-    await page.goto(`/${locale}/cv`);
+    await open(page, `/${locale}/cv`);
     await expect(page.locator("main li", { hasText: "OCVP Marketing" })).toContainText(cv);
   }
 });

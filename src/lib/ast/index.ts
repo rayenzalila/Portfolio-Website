@@ -2,6 +2,18 @@ import { hierarchy, tree, type HierarchyNode } from "d3-hierarchy";
 import { z } from "zod";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
+import {
+  FONT,
+  TYPE_LABEL,
+  textW,
+  type Ast,
+  type AstEdge,
+  type AstKind,
+  type AstNode,
+  type Locale,
+} from "./shared";
+
+export * from "./shared";
 
 /**
  * The skills tree of 02 · Parse, as data: Program → domains → tools, each tool carrying the
@@ -12,9 +24,6 @@ import { skills } from "@/data/skills";
  * under their domain like the mockup (a 20-leaf horizontal row wouldn't fit 900px). React
  * renders the SVG from these coordinates — d3 never touches the DOM.
  */
-
-export type Locale = "en" | "fr";
-export type AstKind = "program" | "domain" | "tool";
 
 /** Every slug in projects.ts. `usedIn` may only contain these (checked at build time). */
 const projectSlugs = projects.map((p) => p.slug) as [string, ...string[]];
@@ -36,25 +45,6 @@ const AstNodeSchema = z.object({
   usedIn: z.array(SlugSchema),
 });
 
-export type AstNode = z.infer<typeof AstNodeSchema>;
-
-export type AstEdge = {
-  /** `${parent}>${child}` */
-  id: string;
-  from: string;
-  to: string;
-  depth: 1 | 2;
-  /** SVG path in viewBox units. */
-  d: string;
-};
-
-export type Ast = {
-  width: number;
-  height: number;
-  nodes: AstNode[];
-  edges: AstEdge[];
-};
-
 /* ── Geometry (viewBox units ≈ CSS px: the tree is drawn ~900px wide on desktop) ── */
 export const AST_WIDTH = 900;
 const ROOT_H = 40;
@@ -64,12 +54,6 @@ const DOMAIN_H = 32;
 const TOOL_Y = DOMAIN_Y + DOMAIN_H + 16;
 const TOOL_H = 22;
 const TOOL_STEP = 27;
-/** Geist Mono advance width is 0.6em, so label widths are exact without measuring the DOM. */
-const MONO_ADVANCE = 0.6;
-export const FONT = { label: 12, type: 9.5 } as const;
-export const TYPE_LABEL = { program: "PROGRAM", domain: "MODULE" } as const;
-
-export const textW = (s: string, size: number) => s.length * size * MONO_ADVANCE;
 
 type Datum = { id: string; label: string; kind: AstKind; children?: Datum[] };
 
@@ -172,14 +156,6 @@ export function getAst(locale: Locale): Ast {
   let ast = cache.get(locale);
   if (!ast) cache.set(locale, (ast = build(locale)));
   return ast;
-}
-
-/** Ids from a node up to the root, node first. */
-export function pathToRoot(ast: Ast, id: string): string[] {
-  const byId = new Map(ast.nodes.map((n) => [n.id, n]));
-  const out: string[] = [];
-  for (let n = byId.get(id); n; n = n.parentId ? byId.get(n.parentId) : undefined) out.push(n.id);
-  return out;
 }
 
 /** The tool used by the most projects (first in data order on ties): the panel's default. */

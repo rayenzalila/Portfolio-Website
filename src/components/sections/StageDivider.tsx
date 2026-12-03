@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import type { StageId } from "@/lib/stages";
 
@@ -18,25 +17,20 @@ export function StageDivider({ from, to }: { from: StageId; to: StageId }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const pass = () => (el.dataset.passed = "");
-    // Already above the 3/4 line (a #hash link or the rail jumped past it)? Checked on every
-    // ScrollTrigger refresh too, since the hero's pin spacing can shift the page after mount.
-    const check = () => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.75) pass();
-    };
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: "top 75%",
-      once: true,
-      onEnter: pass,
-    });
-    ScrollTrigger.addEventListener("refresh", check);
-    const frame = requestAnimationFrame(check);
-    return () => {
-      cancelAnimationFrame(frame);
-      ScrollTrigger.removeEventListener("refresh", check);
-      trigger.kill();
-    };
+    // Passed once its top crosses the 3/4 line, or if it's already above it (a #hash link or
+    // the rail jumped past it). An IntersectionObserver reports the current state on observe
+    // and follows layout changes (the hero's pin spacing) without forcing a layout itself.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          el.dataset.passed = "";
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   return (

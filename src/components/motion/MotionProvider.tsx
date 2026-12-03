@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { LazyMotion } from "motion/react";
 import {
   createContext,
   useCallback,
@@ -25,6 +26,9 @@ import {
 } from "@/lib/prefs";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/* Motion features (~25 KB gz) load after hydration instead of with the page; see motionFeatures. */
+const loadMotionFeatures = () => import("./motionFeatures").then((mod) => mod.default);
 
 type MotionContextValue = {
   enabled: boolean;
@@ -115,7 +119,14 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ enabled, setEnabled, lenisRef }), [enabled, setEnabled]);
 
-  return <MotionContext.Provider value={value}>{children}</MotionContext.Provider>;
+  return (
+    <MotionContext.Provider value={value}>
+      {/* strict: a stray `motion.*` (which would pull the full bundle back in) throws in dev. */}
+      <LazyMotion features={loadMotionFeatures} strict>
+        {children}
+      </LazyMotion>
+    </MotionContext.Provider>
+  );
 }
 
 function useMotionContext() {

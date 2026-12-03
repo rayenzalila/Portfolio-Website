@@ -44,7 +44,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     >
       <Hero />
       {/* Each stage boundary is a divider line (the mockup's border-top between sections,
-          with the stage that just compiled and the one coming next written on it). */}
+          with the stage that just compiled and the one coming next written on it).
+          No <Suspense> around the stages: their async server components would then stream
+          as hidden out-of-order segments, unreadable without JS. */}
       <StageDivider from="source" to="lex" />
       <Lex />
       <StageDivider from="lex" to="parse" />

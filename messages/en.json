@@ -31,7 +31,7 @@
     "open": "open to opportunities",
     "language": "Language",
     "theme": {
-      "label": "Switch theme, current: {theme}",
+      "prefix": "Switch theme, current:",
       "ink": "ink",
       "paper": "paper"
     },
@@ -201,7 +201,6 @@
     "links": {
       "label": "Other ways to reach me",
       "copy": "copy",
-      "copyLabel": "Copy email address {email}",
       "copied": "copied to clipboard",
       "copyFailed": "couldn't copy, select the address instead",
       "linkedin": "LinkedIn",

@@ -1,12 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-async function setMotion(page: Page, motion: "on" | "off") {
-  await page.addInitScript((m) => {
-    try {
-      localStorage.setItem("rz-motion", m);
-    } catch {}
-  }, motion);
-}
+import { approach, open, setMotion } from "./helpers";
 
 const form = (page: Page) => page.locator("#run form");
 const box = (page: Page, name: string) => form(page).getByRole("textbox", { name, exact: true });
@@ -16,7 +9,7 @@ test.describe("desktop", () => {
 
   test("errors are shown per field, announced, and the first one is focused", async ({ page }) => {
     await setMotion(page, "off");
-    await page.goto("/en#run");
+    await open(page, "/en#run");
     await form(page)
       .getByRole("button", { name: /execute/ })
       .click();
@@ -31,7 +24,7 @@ test.describe("desktop", () => {
 
   test("submit → sending… ✓ delivered, then run again", async ({ page }) => {
     await setMotion(page, "off");
-    await page.goto("/en#run");
+    await open(page, "/en#run");
     await box(page, "name").fill("Amira Ben Salah");
     await box(page, "email").fill("amira@company.tn");
     await form(page).getByRole("radio", { name: "freelance project" }).check({ force: true });
@@ -50,7 +43,7 @@ test.describe("desktop", () => {
 
   test("honeypot is out of reach and classic view keeps the same form", async ({ page }) => {
     await setMotion(page, "off");
-    await page.goto("/en#run");
+    await open(page, "/en#run");
     await expect(page.locator("#contact-website")).toHaveAttribute("tabindex", "-1");
     await form(page).getByRole("button", { name: "use classic form" }).click();
     await expect(form(page).getByRole("button", { name: "Send message" })).toBeVisible();
@@ -60,16 +53,18 @@ test.describe("desktop", () => {
   test("copy email shows a toast", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await setMotion(page, "off");
-    await page.goto("/en#run");
-    await page.getByRole("button", { name: /Copy email address/ }).click();
+    await open(page, "/en#run");
+    await page.getByRole("button", { name: /^rayenzalila@gmail\.com\W+copy$/ }).click();
     await expect(page.getByText("copied to clipboard")).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("rayenzalila@gmail.com");
   });
 
   test("motion on: the command types itself once", async ({ page }) => {
     await setMotion(page, "on");
-    await page.goto("/en");
+    await open(page, "/en");
     const firstChar = page.locator("#run [data-char]").first();
+    await expect(firstChar).toHaveCSS("opacity", "1"); // readable until armed
+    await approach(page, "#run form");
     await expect(firstChar).toHaveCSS("opacity", "0");
     await page.locator("#run form").scrollIntoViewIfNeeded();
     await expect(page.locator("#run [data-char]").last()).toHaveCSS("opacity", "1", {
@@ -83,7 +78,7 @@ test.describe("mobile", () => {
 
   test("FR labels, footer exit 0, no horizontal scroll", async ({ page }) => {
     await setMotion(page, "off");
-    await page.goto("/fr#run");
+    await open(page, "/fr#run");
     await expect(box(page, "nom")).toBeVisible();
     await expect(page.locator("footer")).toContainText("exit 0");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

@@ -1,12 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-async function setMotion(page: Page, motion: "on" | "off") {
-  await page.addInitScript((m) => {
-    try {
-      localStorage.setItem("rz-motion", m);
-    } catch {}
-  }, motion);
-}
+import { open, setMotion } from "./helpers";
 
 const visibleWords = (page: Page) =>
   page.evaluate(
@@ -18,7 +11,7 @@ const visibleWords = (page: Page) =>
 
 test("motion off: final text + symbol table, toggle swaps instantly", async ({ page }) => {
   await setMotion(page, "off");
-  await page.goto("/en");
+  await open(page, "/en");
   const total = await page.locator("[data-word]").count();
   expect(total).toBeGreaterThan(20);
   expect(await visibleWords(page)).toBe(total);
@@ -45,7 +38,7 @@ test("motion on: tokens assemble once, then stay as text when scrolling back up"
 }) => {
   await setMotion(page, "on");
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/en");
+  await open(page, "/en");
   await page.waitForTimeout(2200);
   const total = await page.locator("[data-word]").count();
 
@@ -78,7 +71,7 @@ test("motion on: tokens assemble once, then stay as text when scrolling back up"
 
 test("a #lex URL lands on the final text", async ({ page }) => {
   await setMotion(page, "on");
-  await page.goto("/en#lex");
+  await open(page, "/en#lex");
   await page.waitForTimeout(1500);
   expect(await visibleWords(page)).toBe(await page.locator("[data-word]").count());
 });

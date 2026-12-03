@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { usePathname } from "@/i18n/navigation";
@@ -41,7 +42,7 @@ export function RouteWipe() {
   return (
     <AnimatePresence>
       {enabled && run && (
-        <motion.div
+        <m.div
           key={run.id}
           aria-hidden="true"
           initial={{ y: "0%" }}
@@ -60,7 +61,7 @@ export function RouteWipe() {
               <span className="truncate text-cm">{t("wipeTarget", { target: run.target })}</span>
             </p>
             <div className="mt-3 h-px bg-line">
-              <motion.div
+              <m.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: HOLD, ease: "easeOut" }}
@@ -68,7 +69,7 @@ export function RouteWipe() {
               />
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,14 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { open, ready, setMotion } from "./helpers";
 
 const WIDTHS = [1280, 1536, 1920] as const;
-
-async function setMotion(page: Page, motion: "on" | "off") {
-  await page.addInitScript((m) => {
-    try {
-      localStorage.setItem("rz-motion", m);
-    } catch {}
-  }, motion);
-}
 
 /** Geometry of the hero in its current state. */
 function heroMetrics(page: Page) {
@@ -39,7 +32,7 @@ for (const width of WIDTHS) {
   }) => {
     await setMotion(page, "off");
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/en");
+    await open(page, "/en");
     await page.evaluate(() => document.fonts.ready);
     const m = await heroMetrics(page);
     console.log(width, `name ${m.fontPx}px = ${((m.fontPx / m.vw) * 100).toFixed(1)}vw`, {
@@ -58,7 +51,7 @@ for (const width of WIDTHS) {
 
 test("mobile 360px: no horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/en");
+  await open(page, "/en");
   await page.waitForTimeout(2200);
   const m = await heroMetrics(page);
   expect(m.docWidth).toBeLessThanOrEqual(m.clientWidth);
@@ -72,7 +65,7 @@ test.describe("scroll sequence (motion on)", () => {
   });
 
   test("plays once: locks in the final state without a scroll jump", async ({ page }) => {
-    await page.goto("/en");
+    await open(page, "/en");
     await page.waitForTimeout(2200); // load sequence done
     await expect(page.locator(".pin-spacer")).toHaveCount(1);
 
@@ -124,11 +117,12 @@ test.describe("scroll sequence (motion on)", () => {
   });
 
   test("a refresh mid-sequence starts again at the top, in the editor state", async ({ page }) => {
-    await page.goto("/en");
+    await open(page, "/en");
     await page.waitForTimeout(2200);
     await page.evaluate(() => window.scrollTo(0, 300));
     await page.waitForTimeout(500);
     await page.reload();
+    await ready(page);
     await page.waitForTimeout(2200);
     const state = await page.evaluate(() => ({
       y: window.scrollY,
@@ -139,7 +133,7 @@ test.describe("scroll sequence (motion on)", () => {
   });
 
   test("a #section URL jumps straight to the final state", async ({ page }) => {
-    await page.goto("/en#lex");
+    await open(page, "/en#lex");
     await page.waitForTimeout(1500);
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
     const state = await page.evaluate(() => ({

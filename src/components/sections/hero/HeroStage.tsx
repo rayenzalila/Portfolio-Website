@@ -269,15 +269,11 @@ export function HeroStage({
     });
 
     mm.add("(max-width: 1023.98px)", () => {
-      // Already played (or locked on desktop): the plain layout is the final state here.
-      if (lockedRef.current) return;
-      // Mobile: no pin, no flight, just a short fade/slide in, once.
+      // Phones and tablets: no pin, no flight and no entrance. The name and CTAs are painted
+      // with the HTML (they're the LCP element); the editor typing is the only load motion.
+      // Coming down from desktop mid-sequence, gsap.matchMedia has already reverted the
+      // desktop tweens, so the plain layout is the final state.
       lockedRef.current = true;
-      gsap.fromTo(
-        [...words.map((w) => w.word), ...reveals],
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, delay: 0.1 },
-      );
     });
 
     // Clash Display changes the name's size when it loads: re-measure.

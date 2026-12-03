@@ -10,7 +10,7 @@ import { routing } from "./i18n/routing";
  *    /{locale}/segfault, the "segmentation fault" page, with a real 404 status, inside the
  *    site layout and in the visitor's language. Rewriting here is needed because the project page
  *    reads its slug inside <Suspense> (Partial Prefetching): a notFound() there arrives after a
- *    200 has been sent. lib/routes lists every page route: add new routes there.
+ *    200 has been sent. lib/routes holds the route table; project slugs come from projects.ts.
  */
 const intl = createMiddleware(routing);
 

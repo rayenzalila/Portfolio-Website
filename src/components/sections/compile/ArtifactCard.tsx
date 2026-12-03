@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { useMotionEnabled } from "@/components/motion/MotionProvider";
 import { Link } from "@/i18n/navigation";
-import { TOKEN_CLASS } from "@/lib/stack";
+import { TOKEN_CLASS } from "@/lib/stackTokens";
 import { projectHref } from "../parse/types";
 import { ArtifactVisual } from "./ArtifactVisual";
 import type { ArtifactView } from "./types";

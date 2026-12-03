@@ -25,10 +25,8 @@ export function StatusBar({ timeZone }: { timeZone: string }) {
   const pathname = usePathname();
   const active = useActiveStage();
   const stage = STAGES.find((s) => s.id === active) ?? STAGES[0];
-  const { theme, toggle: toggleTheme } = useTheme();
+  const { toggle: toggleTheme } = useTheme();
   const motion = useMotionToggle();
-
-  const themeName = t(`status.theme.${theme}`);
 
   return (
     <aside
@@ -74,12 +72,8 @@ export function StatusBar({ timeZone }: { timeZone: string }) {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={t("status.theme.label", { theme: themeName })}
-          className={item}
-        >
+        <button type="button" onClick={toggleTheme} className={item}>
+          <span className="sr-only">{t("status.theme.prefix")} </span>
           <span aria-hidden="true">◐&nbsp;</span>
           {/* Both names are rendered and CSS picks one from <html data-theme>, so the label is
               right on first paint instead of flipping after hydration. */}

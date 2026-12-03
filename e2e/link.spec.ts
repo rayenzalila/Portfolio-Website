@@ -1,12 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-async function setMotion(page: Page, motion: "on" | "off") {
-  await page.addInitScript((m) => {
-    try {
-      localStorage.setItem("rz-motion", m);
-    } catch {}
-  }, motion);
-}
+import { approach, open, setMotion } from "./helpers";
 
 const commits = (page: Page) => page.locator("#link [data-commit]");
 
@@ -15,7 +8,7 @@ test.describe("desktop", () => {
 
   test("git log: one commit per role, graph lanes, click expands the diff", async ({ page }) => {
     await setMotion(page, "off");
-    await page.goto("/en#link");
+    await open(page, "/en#link");
     await expect(commits(page)).toHaveCount(6);
     await expect(commits(page).first()).toContainText("HEAD");
     await expect(commits(page).first()).toContainText(/[0-9a-f]{7}/);
@@ -31,8 +24,11 @@ test.describe("desktop", () => {
 
   test("draw-down: commits appear as the line reaches them, once", async ({ page }) => {
     await setMotion(page, "on");
-    await page.goto("/en");
+    await open(page, "/en");
     const last = page.locator("#link [data-commit]:last-child summary");
+    // Fully readable until the section is about a screen away (useArmed), then the start state.
+    await expect(last).toHaveCSS("opacity", "1");
+    await approach(page, "#link");
     await expect(last).toHaveCSS("opacity", "0");
     await page.locator("#run").scrollIntoViewIfNeeded();
     await expect(last).toHaveCSS("opacity", "1", { timeout: 5000 });
@@ -44,7 +40,7 @@ test.describe("mobile", () => {
 
   test("FR, single column with branch borders, no horizontal scroll", async ({ page }) => {
     await setMotion(page, "off");
-    await page.goto("/fr#link");
+    await open(page, "/fr#link");
     await expect(page.locator("#link [data-rail]").first()).toBeVisible();
     await expect(commits(page).nth(3)).toContainText("Président du comité d’organisation");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
