@@ -9,10 +9,11 @@ import type { ArtifactView } from "./types";
 const SIZES = "(min-width: 1180px) 400px, (min-width: 768px) 50vw, 100vw";
 
 /**
- * The screenshot area of an artifact card. With screenshots: cover image, and on hover the
- * second image (or the muted loop) slides in. Without: a generated SVG pattern + monogram
- * (TODO(rayen) in projects.ts), whose pattern pans on hover. Hover effects are CSS transforms
- * on `group-lit/card` (hover, or keyboard focus on the card link), so they cost nothing until used and vanish with motion off.
+ * The screenshot area of an artifact card, at the screenshots' own 1780×930 ratio so nothing is
+ * cropped. With screenshots: cover image, and on hover the second image (or the muted loop)
+ * slides in. Without: a generated SVG pattern + monogram, which pans on hover. Hover effects are
+ * CSS transforms on `group-lit/card` (hover, or keyboard focus on the card link), so they vanish
+ * with motion off.
  */
 export function ArtifactVisual({
   artifact,
@@ -25,23 +26,17 @@ export function ArtifactVisual({
   const [cover, hover] = artifact.images;
 
   return (
-    <div className="relative h-[220px] overflow-hidden border-b border-line bg-visual-base">
+    <div className="relative aspect-[178/93] overflow-hidden border-b border-line bg-visual-base">
       {cover ? (
         <>
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            fill
-            sizes={SIZES}
-            className="object-cover object-top transition-transform duration-500 ease-out group-lit/card:-translate-y-2"
-          />
+          <Image src={cover.src} alt={cover.alt} fill sizes={SIZES} className="object-cover" />
           {hover && !artifact.loop && (
             <Image
               src={hover.src}
               alt=""
               fill
               sizes={SIZES}
-              className="translate-y-4 object-cover object-top opacity-0 transition duration-500 ease-out group-lit/card:translate-y-0 group-lit/card:opacity-100"
+              className="translate-y-4 object-cover opacity-0 transition duration-500 ease-out group-lit/card:translate-y-0 group-lit/card:opacity-100"
             />
           )}
           {artifact.loop && (

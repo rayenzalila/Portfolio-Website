@@ -49,8 +49,14 @@ export const ProjectSchema = z.object({
     repo: z.string().url().optional(),
     // No store links (App Store / Google Play) for any project, by choice.
   }),
-  /** Empty array → generated placeholder visual. images[0] = card cover, images[1] = hover. */
+  /** Gallery, in display order. Empty array → generated placeholder visual. */
   images: z.array(ImageSchema),
+  /** Which two gallery images the card shows (by src). Default: the first two. */
+  card: z.object({ cover: z.string(), hover: z.string() }).optional(),
+  /** Demo video shown above the gallery. Never autoplays; starts muted. */
+  video: z
+    .object({ src: z.string().startsWith("/"), poster: z.string().startsWith("/") })
+    .optional(),
   /** Optional short muted loop (webm/mp4 under /public) played on card hover. */
   loop: z.string().startsWith("/").optional(),
 });
@@ -68,6 +74,11 @@ export const ProjectsSchema = z.array(ProjectSchema).superRefine((projects, ctx)
         });
       }
     }
+    for (const src of p.card ? [p.card.cover, p.card.hover] : []) {
+      if (!p.images.some((img) => img.src === src)) {
+        ctx.addIssue({ code: "custom", message: `${p.slug}: card image "${src}" not in images` });
+      }
+    }
     if (p.links.repo && !p.codePublic) {
       ctx.addIssue({ code: "custom", message: `${p.slug}: repo link on a private project` });
     }
@@ -82,6 +93,19 @@ export const ProjectsSchema = z.array(ProjectSchema).superRefine((projects, ctx)
 });
 
 export type Project = z.infer<typeof ProjectSchema>;
+
+/**
+ * Screenshots in /public/work/<slug>/, named <slug>-<file>.png. All are exported already framed
+ * at 1780×930, so the site adds no frame and never crops them. Each row: [file, alt en, alt fr].
+ */
+function shots(slug: string, rows: [file: string, en: string, fr: string][]) {
+  return rows.map(([file, en, fr]) => ({
+    src: `/work/${slug}/${slug}-${file}.png`,
+    alt: { en, fr },
+    width: 1780,
+    height: 930,
+  }));
+}
 
 export const projects = ProjectsSchema.parse([
   {
@@ -104,9 +128,31 @@ export const projects = ProjectsSchema.parse([
     targets: ["mobile", "web"],
     featured: true,
     codePublic: false,
-    links: { live: "https://freeness.tn" },
-    // TODO(rayen): add screenshots to /public/work/freeness/ (2nd image = card hover)
-    images: [],
+    links: {},
+    images: shots("freeness", [
+      ["1-onboarding-goal", "Onboarding: choosing a work goal", "Onboarding : choix de l’objectif"],
+      [
+        "2-onboarding-domain",
+        "Onboarding: choosing job domains",
+        "Onboarding : choix des domaines",
+      ],
+      [
+        "3-onboarding-location",
+        "Onboarding: work mode and cities",
+        "Onboarding : mode de travail et villes",
+      ],
+      ["4-jobs", "Job offers with search and filters", "Offres d’emploi avec recherche et filtres"],
+      ["5-community", "Community feed", "Fil de la communauté"],
+      [
+        "6-mobile",
+        "Mobile app: swiping job offers and reading one",
+        "Application mobile : tri des offres par balayage et détail d’une offre",
+      ],
+    ]),
+    card: {
+      cover: "/work/freeness/freeness-6-mobile.png",
+      hover: "/work/freeness/freeness-1-onboarding-goal.png",
+    },
   },
   {
     slug: "unilane",
@@ -141,8 +187,49 @@ export const projects = ProjectsSchema.parse([
     featured: true,
     codePublic: false,
     links: {},
-    // TODO(rayen): add screenshots to /public/work/unilane/ (2nd image = card hover)
-    images: [],
+    images: shots("unilane", [
+      ["01-home-dark", "Home page, dark theme", "Page d’accueil, thème sombre"],
+      ["02-home-light", "Home page, light theme", "Page d’accueil, thème clair"],
+      [
+        "03-programmes",
+        "Programme catalogue with filters",
+        "Catalogue des formations avec filtres",
+      ],
+      [
+        "04-programme-page",
+        "Programme page with tuition and next deadline",
+        "Fiche d’une formation avec frais et prochaine échéance",
+      ],
+      ["05-scholarships", "Scholarship search", "Recherche de bourses"],
+      ["06-dashboard-light", "Student dashboard, light theme", "Tableau de bord, thème clair"],
+      ["07-dashboard-dark", "Student dashboard, dark theme", "Tableau de bord, thème sombre"],
+      ["08-route", "Step-by-step route", "Parcours étape par étape"],
+      ["09-documents", "Document tracker", "Suivi des documents"],
+      [
+        "10-ask-unilane",
+        "AI assistant answering with cited sources",
+        "Assistant IA qui répond en citant ses sources",
+      ],
+      ["11-compare", "Side-by-side programme comparison", "Comparaison de formations"],
+      [
+        "12-mobile-light",
+        "Mobile screens, light theme: home, programme and documents",
+        "Écrans mobiles, thème clair : accueil, formation et documents",
+      ],
+      [
+        "13-mobile-dark",
+        "Mobile screens, dark theme: route, assistant and deadlines",
+        "Écrans mobiles, thème sombre : parcours, assistant et échéances",
+      ],
+    ]),
+    card: {
+      cover: "/work/unilane/unilane-01-home-dark.png",
+      hover: "/work/unilane/unilane-06-dashboard-light.png",
+    },
+    video: {
+      src: "/work/unilane/unilane-ad.mp4",
+      poster: "/work/unilane/unilane-01-home-dark.png",
+    },
   },
   {
     slug: "vitanova",
@@ -169,8 +256,26 @@ export const projects = ProjectsSchema.parse([
     featured: true,
     codePublic: false,
     links: {},
-    // TODO(rayen): add screenshots to /public/work/vitanova/ (2nd image = card hover)
-    images: [],
+    images: shots("vitanova", [
+      ["1-home", "Home page: featured products", "Accueil : produits phares"],
+      ["2-shop", "Shop with search and filters", "Boutique avec recherche et filtres"],
+      ["3-product", "Product page", "Fiche produit"],
+      ["4-cart", "Cart with order summary", "Panier et récapitulatif"],
+      ["5-checkout", "Checkout with delivery details", "Commande et informations de livraison"],
+      ["6-confirmation", "Order confirmation", "Confirmation de commande"],
+      ["7-account", "Customer account with order history", "Compte client et historique"],
+      ["8-admin-dashboard", "Admin analytics dashboard", "Back-office : tableau de bord"],
+      ["9-admin-products", "Admin product management", "Back-office : gestion des produits"],
+      [
+        "10-mobile",
+        "Mobile screens: home and product page",
+        "Écrans mobiles : accueil et fiche produit",
+      ],
+    ]),
+    card: {
+      cover: "/work/vitanova/vitanova-1-home.png",
+      hover: "/work/vitanova/vitanova-8-admin-dashboard.png",
+    },
   },
   {
     slug: "bi-pipeline",
@@ -205,6 +310,13 @@ export const projects = ProjectsSchema.parse([
     images: [], // placeholder visual by choice
   },
 ]);
+
+/** The card's [cover, hover] images. Empty when the project has no screenshots. */
+export function cardImages(project: Project): Project["images"] {
+  const { images, card } = project;
+  if (!card) return images.slice(0, 2);
+  return [card.cover, card.hover].map((src) => images.find((img) => img.src === src)!);
+}
 
 /** Skill id → projects that use it. Feeds the "used in" panel of the skills tree. */
 export function projectsUsing(toolId: string): Project[] {

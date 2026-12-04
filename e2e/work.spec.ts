@@ -59,3 +59,35 @@ test("rail link from a project page goes home to that stage", async ({ page }) =
   await expect(page).toHaveURL(/\/fr#parse$/);
   await expect(page.locator("#parse")).toBeInViewport();
 });
+
+test("project media: video first, whole gallery, lightbox, no live links", async ({ page }) => {
+  await setMotion(page, "off");
+  for (const [slug, count] of [
+    ["unilane", 13],
+    ["freeness", 6],
+    ["vitanova", 10],
+  ] as const) {
+    await open(page, `/en/work/${slug}`);
+    const shots = page.getByRole("link", { name: /^Open screenshot/ });
+    await expect(shots).toHaveCount(count);
+    await expect(page.getByRole("link", { name: /open live site/ })).toHaveCount(0);
+    await expect(page.locator("main video")).toHaveCount(slug === "unilane" ? 1 : 0);
+
+    await shots.first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    // The screenshot fills the stage (1280 wide minus the arrow gutters), not its file's size.
+    await expect.poll(async () => (await dialog.locator("img").boundingBox())?.width).toBe(1088);
+    await page.keyboard.press("ArrowLeft");
+    await expect(dialog).toContainText(`${String(count).padStart(2, "0")} /`);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+
+  await open(page, "/en/work/unilane");
+  const video = page.locator("main video");
+  await expect(video).toHaveAttribute("poster", /unilane-01-home-dark/);
+  expect(
+    await video.evaluate((v: HTMLVideoElement) => [v.muted, v.controls, v.autoplay, v.paused]),
+  ).toEqual([true, true, false, true]);
+});

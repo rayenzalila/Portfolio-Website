@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { projectPattern, projects } from "@/data/projects";
+import { cardImages, projectPattern, projects } from "@/data/projects";
 import { stackTag } from "@/lib/stack";
 import { STAGES } from "@/lib/stages";
 import { SectionShell } from "../SectionShell";
@@ -37,7 +37,7 @@ export async function Compile() {
     stack: p.stack.map((id) => stackTag(id, locale)),
     featured: p.featured,
     pattern: projectPattern(p.slug),
-    images: p.images.map((img) => ({ ...img, alt: img.alt[locale] })),
+    images: cardImages(p).map((img) => ({ ...img, alt: img.alt[locale] })),
     loop: p.loop,
   }));
 

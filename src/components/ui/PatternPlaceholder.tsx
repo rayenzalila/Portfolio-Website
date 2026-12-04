@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 /**
  * Generated stand-in for a missing screenshot: one of four SVG patterns (mockup: diagonal
  * stripes, dot grid, rules, graph paper) + the project's monogram. Decorative (aria-hidden).
- * Used by the 03 · compile cards and the /work/[slug] gallery. TODO(rayen) in projects.ts.
+ * Used by the 03 · compile cards and the /work/[slug] gallery.
  */
 export function PatternPlaceholder({
   monogram,

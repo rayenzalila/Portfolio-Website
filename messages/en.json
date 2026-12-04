@@ -242,6 +242,8 @@
       "status": "status"
     },
     "gallery": "// screenshots",
+    "videoLabel": "Demo video",
+    "video": "{name} demo video",
     "galleryLabel": "Screenshots",
     "pending": "// screenshots pending — generated preview",
     "open": "Open screenshot {n} of {total}",
@@ -261,7 +263,7 @@
     },
     "noLinks": {
       "in-build": "// in build — not public yet",
-      "private": "// source: private · no public build"
+      "private": "// source: private · screenshots only"
     },
     "next": "next artifact",
     "backToWork": "back to work",

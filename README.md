@@ -79,8 +79,10 @@ Everything comes from typed data, validated with zod at build time.
    `targets` (`web` / `mobile` / `data`), `featured`, `codePublic` and `links`.
    Exactly three projects must be `featured: true`, or the build fails and says so.
 2. **Images (optional).** Put screenshots in `public/work/<slug>/` and list them in `images`
-   with width, height and alt text in both languages. `images[0]` is the card cover,
-   `images[1]` the hover image. With no images, a generated pattern is used.
+   (gallery order) with width, height and alt text in both languages; the `shots()` helper does
+   this for 1780×930 exports. `card: { cover, hover }` picks the card's two images (default: the
+   first two). `video: { src, poster }` adds a demo video above the gallery. With no images, a
+   generated pattern is used.
 3. **Done.** The card, the project page `/en/work/<slug>` and `/fr/work/<slug>`, its share
    image, the sitemap, the palette search, the "used in" links of the skills tree and the 404
    routing (`src/lib/routes`) all pick the new slug up automatically.

@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Gallery } from "@/components/sections/work/Gallery";
+import { ProjectVideo } from "@/components/sections/work/ProjectVideo";
 import { getProject, nextProject, projectPattern, projects } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -57,7 +58,7 @@ const LINK_KINDS = ["live", "repo"] as const;
 
 /**
  * /[locale]/work/[slug] — one build artifact, short and visual (CLAUDE.md):
- * title + pitch → facts → gallery → what it does → stack → links → next artifact.
+ * title + pitch → facts → video (if any) → gallery → what it does → stack → links → next artifact.
  *
  * Every slug × locale is prerendered in full (generateStaticParams) and project links use
  * prefetch, so navigations are instant. No <Suspense> around the artifact: its content would
@@ -169,13 +170,28 @@ async function Artifact({ params }: Pick<PageProps<"/[locale]/work/[slug]">, "pa
         ))}
       </dl>
 
+      {/* ── Demo video ── */}
+      {project.video && (
+        <section aria-label={t("work.videoLabel")} className="mt-14 md:mt-20">
+          <ProjectVideo
+            src={project.video.src}
+            poster={project.video.poster}
+            label={t("work.video", { name: project.name })}
+          />
+        </section>
+      )}
+
       {/* ── Gallery ── */}
-      <section aria-label={t("work.galleryLabel")} className="mt-14 md:mt-20">
+      <section
+        aria-label={t("work.galleryLabel")}
+        className={project.video ? "mt-4" : "mt-14 md:mt-20"}
+      >
         <Gallery
           images={project.images.map((img) => ({ ...img, alt: img.alt[locale] }))}
           name={project.name}
           monogram={project.monogram}
           pattern={projectPattern(project.slug)}
+          eager={!project.video}
         />
       </section>
 

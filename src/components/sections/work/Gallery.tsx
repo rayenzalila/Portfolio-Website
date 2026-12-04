@@ -18,6 +18,9 @@ const SLIDE = {
   exit: (shift: number) => ({ opacity: 0, x: -shift }),
 };
 
+/** An already framed screenshot: its own ratio, rounded, nothing drawn around it. */
+const shot = "relative block aspect-[178/93] overflow-hidden rounded-lg outline-offset-[3px]";
+/** The generated stand-in does need a frame. */
 const frame =
   "relative block overflow-hidden rounded-[14px] border border-line bg-visual-base outline-offset-[3px]";
 
@@ -25,18 +28,22 @@ const frame =
  * Screenshot gallery: a large first image, then a grid. Each image is a real link to the file
  * (works without JS); with JS it opens a lightbox (native <dialog>: focus trap, Esc and focus
  * return come from the browser) browsed with ← →.
- * No screenshots yet → generated pattern frames (TODO(rayen) in projects.ts).
+ * Screenshots come already framed (1780×930): shown at that ratio, with no border of our own.
+ * No screenshots → generated pattern frames.
  */
 export function Gallery({
   images,
   name,
   monogram,
   pattern,
+  eager = true,
 }: {
   images: GalleryImage[];
   name: string;
   monogram: string;
   pattern: number;
+  /** Preload the large first image. Off when something else (the video) sits above it. */
+  eager?: boolean;
 }) {
   const t = useTranslations("work");
   const [index, setIndex] = useState<number | null>(null);
@@ -79,37 +86,32 @@ export function Gallery({
   return (
     <>
       <div className="grid gap-4">
-        <a
-          href={first.src}
-          onClick={open(0)}
-          aria-label={label(0)}
-          className={cn(frame, "group aspect-[16/9]")}
-        >
+        <a href={first.src} onClick={open(0)} aria-label={label(0)} className={cn(shot, "group")}>
           <Image
             src={first.src}
             alt={first.alt}
             fill
-            priority
+            priority={eager}
             sizes="(min-width: 1320px) 1240px, calc(100vw - 32px)"
-            className="object-contain transition-transform duration-500 ease-out group-hocus:scale-[1.01]"
+            className="object-cover transition-transform duration-500 ease-out group-hocus:scale-[1.01]"
           />
         </a>
         {rest.length > 0 && (
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-3">
             {rest.map((img, i) => (
               <li key={img.src}>
                 <a
                   href={img.src}
                   onClick={open(i + 1)}
                   aria-label={label(i + 1)}
-                  className={cn(frame, "group aspect-[16/10]")}
+                  className={cn(shot, "group")}
                 >
                   <Image
                     src={img.src}
                     alt={img.alt}
                     fill
                     sizes="(min-width: 1024px) 400px, 50vw"
-                    className="object-contain transition-transform duration-500 ease-out group-hocus:scale-[1.02]"
+                    className="object-cover transition-transform duration-500 ease-out group-hocus:scale-[1.02]"
                   />
                 </a>
               </li>
@@ -200,7 +202,7 @@ function Lightbox({
               </button>
             </div>
 
-            <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-6 md:px-24">
+            <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 py-6 md:px-24">
               <AnimatePresence mode="popLayout" initial={false} custom={shift}>
                 <m.div
                   key={image.src}
@@ -210,7 +212,7 @@ function Lightbox({
                   animate="center"
                   exit="exit"
                   transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="pointer-events-auto relative flex size-full items-center justify-center"
+                  className="[container-type:size] pointer-events-auto relative flex size-full items-center justify-center"
                 >
                   <Image
                     src={image.src}
@@ -218,7 +220,10 @@ function Lightbox({
                     width={image.width}
                     height={image.height}
                     sizes="100vw"
-                    className="max-h-full w-auto max-w-full rounded-lg border border-line object-contain"
+                    // Largest box of the image's ratio that fits the stage. Not `w-auto`: that
+                    // sizes from the loaded file, which shrinks when it's narrower than asked.
+                    style={{ width: `min(100cqw, 100cqh * ${image.width / image.height})` }}
+                    className="h-auto rounded-lg"
                   />
                 </m.div>
               </AnimatePresence>

@@ -242,6 +242,8 @@
       "status": "statut"
     },
     "gallery": "// captures",
+    "videoLabel": "Vidéo de démonstration",
+    "video": "Vidéo de démonstration de {name}",
     "galleryLabel": "Captures d’écran",
     "pending": "// captures à venir — aperçu généré",
     "open": "Ouvrir la capture {n} sur {total}",
@@ -261,7 +263,7 @@
     },
     "noLinks": {
       "in-build": "// en construction — pas encore public",
-      "private": "// code privé · pas de version publique"
+      "private": "// code privé · captures uniquement"
     },
     "next": "artefact suivant",
     "backToWork": "retour aux projets",
