@@ -481,14 +481,18 @@
 }
 .rz-sheet a {
   color: inherit;
-  /* \href with hidelinks: no styling in the PDF. On screen a hairline keeps links findable. */
+  /* \underline: a black, unbroken 0.4pt rule just under the text's depth… */
   text-decoration: underline;
   text-decoration-thickness: calc(0.4 * var(--pt));
-  text-decoration-color: rgb(0 0 0 / 0.3);
-  text-underline-offset: calc(2 * var(--pt));
+  text-decoration-skip-ink: none;
+  text-underline-offset: calc(1.4 * var(--pt));
+}
+/* …so it sits lower under words with descenders. */
+.rz-sheet a.rz-deep {
+  text-underline-offset: calc(3 * var(--pt));
 }
 .rz-sheet a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-thickness: calc(1 * var(--pt));
 }
 .rz-sheet-name {
   font-family: var(--font-cv-name), var(--font-cv), serif;
@@ -504,11 +508,6 @@
 }
 .rz-sheet-links li {
   display: inline;
-}
-.rz-sheet-links a {
-  /* \underline: a black 0.4pt rule ~3.4pt under the baseline. */
-  text-decoration-color: currentColor;
-  text-underline-offset: calc(3 * var(--pt));
 }
 .rz-sheet h2 {
   font-family: var(--font-cv-caps), var(--font-cv), serif;
@@ -611,6 +610,13 @@
 .rz-sheet .rz-tight {
   word-spacing: -0.1em;
 }
+/* Latin Modern's no-break space is 0.5em; TeX's tie is a normal 0.333em space. */
+.rz-sheet .rz-nbsp {
+  word-spacing: -0.167em;
+}
+.rz-sheet .rz-tight .rz-nbsp {
+  word-spacing: -0.267em;
+}
 .rz-sheet-skills strong {
   font-weight: 700;
 }
@@ -641,11 +647,5 @@
     padding: 36pt;
     box-shadow: none !important;
     print-color-adjust: exact;
-  }
-  .rz-sheet a {
-    text-decoration-line: none;
-  }
-  .rz-sheet-links a {
-    text-decoration-line: underline;
   }
 }

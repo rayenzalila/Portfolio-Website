@@ -17,7 +17,7 @@ import { z } from "zod";
 const Bullet = z.union([z.string(), z.object({ text: z.string(), tight: z.literal(true) })]);
 export type CvBullet = z.infer<typeof Bullet>;
 
-/** A run of text, optionally a link (rendered like the PDF's \href, i.e. not underlined). */
+/** A run of text, optionally a link (underlined, like the PDF's \href{…}{\underline{…}}). */
 const Segment = z.union([z.string(), z.object({ text: z.string(), href: z.string().url() })]);
 export type CvSegment = z.infer<typeof Segment>;
 
@@ -63,6 +63,8 @@ const Cv = z.object({
 export type Cv = z.infer<typeof Cv>;
 
 const NAME = "Rayen Zalila";
+/** The live site, as the PDFs link to it. The /cv page turns these into same-tab paths. */
+export const SITE = "https://rayenzalila.vercel.app";
 const LINKS = [
   { text: "rayenzalila@gmail.com", href: "mailto:rayenzalila@gmail.com" },
   { text: "rayenzalila.vercel.app", href: "https://rayenzalila.vercel.app" },
@@ -70,7 +72,6 @@ const LINKS = [
   { text: "github.com/rayenzalila", href: "https://github.com/rayenzalila" },
 ];
 const FREENESS = { text: "Freeness.tn", href: "https://freeness.tn" };
-const PORTFOLIO_URL = "https://rayenzalila.vercel.app";
 const STACK = {
   unilane: "Next.js, TypeScript, Tailwind CSS, Express, PostgreSQL, Google OAuth",
   portfolio: "Next.js, TypeScript, Tailwind CSS, GSAP, Resend, Playwright",
@@ -107,10 +108,10 @@ const en = {
           subtitle: [FREENESS, " – Tunisian recruitment platform"],
           subtitleRight: "Tunisia",
           bullets: [
-            "Built the Android & iOS app with React Native, Expo and TypeScript: 6-screen onboarding, community feed, profiles",
-            "Rebuilt the web community feed (React, Vite, Tailwind, Framer Motion) with live Supabase profile data",
-            "Built a 6-step web onboarding wizard on Supabase RPCs and redesigned the CV Builder interface",
-            "Fixed Android UI parity issues and failing Netlify deploy previews in a monorepo",
+            "Shipped the Android & iOS app (6-screen onboarding, feed, profiles) using React Native, Expo and TypeScript",
+            "Rebuilt the web community feed with live Supabase profiles using React, Vite, Tailwind and Framer Motion",
+            "Turned sign-up into a 6-step guided onboarding by wiring a web wizard to Supabase RPCs with draft saving",
+            "Unified Android/iOS UI and fixed failing Netlify deploy previews by resolving safe-area, font and build issues",
           ],
         },
       ],
@@ -121,41 +122,44 @@ const en = {
       projects: [
         {
           name: "Unilane",
+          href: `${SITE}/en/work/unilane`,
           stack: STACK.unilane,
           date: "2026 – Present",
           bullets: [
-            "Study-abroad platform for Tunisian students: a personal roadmap from local documents to visa, with deadlines",
-            "University & scholarship catalogue with profile-based matching and per-university document checklists",
-            "Express + PostgreSQL (Neon) backend with row-level security and Google sign-in; FR/AR/EN interface",
+            "Built a study-abroad platform guiding Tunisian students from local documents to visa with a dated roadmap",
+            "Created a 3-country university & scholarship catalogue with profile matching and document checklists",
+            "Secured user data with PostgreSQL row-level security and Google sign-in on an Express + Neon backend",
           ],
         },
         {
           name: "Developer Portfolio",
-          href: PORTFOLIO_URL,
+          href: `${SITE}/en`,
           stack: STACK.portfolio,
           date: "Dec. 2026",
           bullets: [
-            "Bilingual (EN/FR) compiler-themed portfolio with a hand-written lexer and a custom BM25 search engine",
-            "Built a contact form with a Server Action, zod validation, rate limiting and transactional emails via Resend",
-            "Lighthouse 100 in Accessibility, Best Practices and SEO; Vitest + Playwright tests; deployed on Vercel",
+            "Built a bilingual compiler-themed portfolio with a hand-written lexer and a custom BM25 search engine",
+            "Reached Lighthouse 100 (Accessibility, Best Practices, SEO), backed by 78 unit and 71 end-to-end tests",
+            "Built a contact pipeline with a Server Action, zod validation, rate limiting and transactional emails via Resend",
           ],
         },
         {
           name: "Vitanova",
+          href: `${SITE}/en/work/vitanova`,
           stack: STACK.vitanova,
           date: "2025",
           bullets: [
-            "Solo-built French e-commerce site for a supplements brand (client): catalogue, cart, checkout, accounts",
-            "Built an admin panel to manage products and orders on a MySQL database, without frameworks",
+            "Delivered solo a client e-commerce site: catalogue, cart, checkout, accounts and admin panel",
+            "Hardened security with server-side prices, CSRF tokens, safe file uploads and output escaping",
           ],
         },
         {
           name: "Sales Data Warehouse & BI Dashboard",
+          href: `${SITE}/en/work/bi-pipeline`,
           stack: STACK.bi,
           date: "2025 – 2026",
           bullets: [
-            "Python ETL pipeline into a star schema warehouse (1 fact, 4 dimensions) with 5,000+ transactions",
-            "Designed an interactive Power BI dashboard analysing sales, profit, regional performance and seasonality",
+            "Loaded 5,000+ transactions into a star schema warehouse (1 fact, 4 dimensions) via a Python ETL pipeline",
+            "Answered 5 business questions (sales, profit, regions, seasonality) with an interactive Power BI dashboard",
           ],
         },
       ],
@@ -192,6 +196,10 @@ const en = {
           label: "Tools",
           value:
             ": Git, GitHub, Vercel, Netlify, Playwright, Vitest, Selenium, pandas, Power BI, UML",
+        },
+        {
+          label: "AI-Assisted Development",
+          value: ": Claude Code, Claude, Antigravity, MCP, prompt engineering",
         },
         {
           label: "Spoken Languages",
@@ -234,13 +242,10 @@ const fr = {
           subtitle: [FREENESS, " – plateforme tunisienne de recrutement"],
           subtitleRight: "Tunisie",
           bullets: [
-            {
-              text: "Développé l’application mobile Android/iOS (React Native, Expo, TypeScript) : onboarding, fil communautaire, profils",
-              tight: true,
-            },
-            "Refondu le fil communautaire web (React, Vite, Tailwind, Framer Motion) avec des profils Supabase",
-            "Développé un onboarding web en 6 étapes basé sur des RPC Supabase et refondu l’interface du CV Builder",
-            "Corrigé les écarts d’interface sur Android et les échecs des déploiements de prévisualisation Netlify (monorepo)",
+            "Livré l’app Android et iOS (onboarding en 6 écrans, fil, profils) en React Native, Expo et TypeScript",
+            "Refondu le fil communautaire web avec profils Supabase en direct (React, Vite, Tailwind, Framer Motion)",
+            "Simplifié l’inscription en un onboarding guidé en 6 étapes relié à des RPC Supabase, avec brouillon",
+            "Unifié l’interface Android/iOS et rétabli les déploiements Netlify (safe-area, polices, build du monorepo)",
           ],
         },
       ],
@@ -251,44 +256,44 @@ const fr = {
       projects: [
         {
           name: "Unilane",
+          href: `${SITE}/fr/work/unilane`,
           stack: STACK.unilane,
           date: "2026 – Aujourd’hui",
           bullets: [
-            "Plateforme d’accompagnement aux études à l’étranger : feuille de route personnalisée, des documents au visa",
-            "Catalogue d’universités et de bourses avec recommandations selon le profil et documents requis par université",
-            "Backend Express + PostgreSQL (Neon) avec Row-Level Security et connexion Google ; interface FR/AR/EN",
+            "Créé une plateforme qui guide les étudiants tunisiens des documents locaux au visa avec une feuille de route",
+            "Conçu un catalogue d’universités et de bourses sur 3 pays, avec recommandations et documents requis",
+            "Sécurisé les données (Row-Level Security PostgreSQL, connexion Google) sur un backend Express + Neon",
           ],
         },
         {
           name: "Portfolio développeur",
-          href: PORTFOLIO_URL,
+          href: `${SITE}/fr`,
           stack: STACK.portfolio,
           date: "Déc. 2026",
           bullets: [
-            "Portfolio bilingue (EN/FR) sur le thème d’un compilateur, avec analyseur lexical et moteur de recherche BM25 maison",
-            "Formulaire de contact : Server Action, validation zod, limitation de débit et e-mails via Resend",
-            {
-              text: "Score Lighthouse de 100 en accessibilité, bonnes pratiques et SEO ; tests Vitest + Playwright ; déployé sur Vercel",
-              tight: true,
-            },
+            "Créé un portfolio bilingue sur le thème d’un compilateur, avec analyseur lexical et moteur BM25 maison",
+            "Atteint un score Lighthouse de 100 (accessibilité, bonnes pratiques, SEO) avec 149 tests automatisés",
+            "Mis en place un formulaire de contact : Server Action, validation zod, limitation de débit, e-mails Resend",
           ],
         },
         {
           name: "Vitanova",
+          href: `${SITE}/fr/work/vitanova`,
           stack: STACK.vitanova,
           date: "2025",
           bullets: [
-            "Site e-commerce en français pour une marque de compléments naturels, réalisé seul pour un client",
-            "Catalogue, panier, commande, comptes utilisateurs et back-office de gestion sur MySQL, sans framework",
+            "Livré seul un site e-commerce client : catalogue, panier, commande, comptes et back-office",
+            "Renforcé la sécurité : prix vérifiés côté serveur, jetons CSRF, uploads sécurisés, échappement des sorties",
           ],
         },
         {
           name: "Entrepôt de données et tableau de bord BI",
+          href: `${SITE}/fr/work/bi-pipeline`,
           stack: STACK.bi,
           date: "2025 – 2026",
           bullets: [
-            "Pipeline ETL en Python vers un entrepôt en étoile (1 table de faits, 4 dimensions), 5 000+ transactions",
-            "Tableau de bord Power BI interactif : ventes, profit, performance régionale et saisonnalité",
+            "Chargé 5 000+ transactions dans un entrepôt en étoile (1 fait, 4 dimensions) via un ETL en Python",
+            "Répondu à 5 questions métier (ventes, profit, régions, saisonnalité) avec un tableau de bord Power BI",
           ],
         },
       ],
@@ -328,6 +333,10 @@ const fr = {
           label: "Outils",
           value:
             " : Git, GitHub, Vercel, Netlify, Playwright, Vitest, Selenium, pandas, Power BI, UML",
+        },
+        {
+          label: "Développement assisté par IA",
+          value: " : Claude Code, Claude, Antigravity, MCP, prompt engineering",
         },
         {
           label: "Langues",

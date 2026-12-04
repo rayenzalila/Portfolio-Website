@@ -1,5 +1,12 @@
 import { Fragment, type ReactNode } from "react";
-import type { Cv, CvBullet, CvLang, CvSection, CvSegment } from "@/data/cv";
+import {
+  SITE,
+  type Cv,
+  type CvBullet,
+  type CvLang,
+  type CvSection,
+  type CvSegment,
+} from "@/data/cv";
 import { cn } from "@/lib/cn";
 import { lmRoman, lmRomanCaps, lmRomanName } from "./fonts";
 
@@ -24,7 +31,9 @@ export function CvSheet({ cv, lang }: { cv: Cv; lang: CvLang }) {
           {cv.links.map((link, i) => (
             <li key={link.href}>
               {i > 0 && <span aria-hidden="true"> | </span>}
-              <a href={link.href}>{link.text}</a>
+              <SheetLink href={link.href} lang={lang}>
+                {link.text}
+              </SheetLink>
             </li>
           ))}
         </ul>
@@ -32,14 +41,14 @@ export function CvSheet({ cv, lang }: { cv: Cv; lang: CvLang }) {
       {cv.sections.map((section) => (
         <section key={section.title}>
           <h2>{section.title}</h2>
-          <SectionBody section={section} />
+          <SectionBody section={section} lang={lang} />
         </section>
       ))}
     </article>
   );
 }
 
-function SectionBody({ section }: { section: CvSection }) {
+function SectionBody({ section, lang }: { section: CvSection; lang: CvLang }) {
   switch (section.kind) {
     case "entries":
       return (
@@ -51,7 +60,7 @@ function SectionBody({ section }: { section: CvSection }) {
                 <span>{tex(e.titleRight)}</span>
               </div>
               <div className="rz-sheet-row rz-sheet-row-2">
-                <span>{segments(e.subtitle)}</span>
+                <span>{segments(e.subtitle, lang)}</span>
                 <span>{tex(e.subtitleRight)}</span>
               </div>
               <Bullets items={e.bullets} />
@@ -66,7 +75,15 @@ function SectionBody({ section }: { section: CvSection }) {
             <li key={p.name} className="rz-sheet-project">
               <div className="rz-sheet-row rz-sheet-row-p">
                 <div>
-                  <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+                  <h3>
+                    {p.href ? (
+                      <SheetLink href={p.href} lang={lang}>
+                        {p.name}
+                      </SheetLink>
+                    ) : (
+                      p.name
+                    )}
+                  </h3>
                   <span aria-hidden="true"> | </span>
                   <em>{p.stack}</em>
                 </div>
@@ -115,6 +132,19 @@ function Bullets({ items }: { items: CvBullet[] }) {
 const SENTENCE_SPACE = /(?<![A-ZÀ-Ý]\)*)([.:?!]\)*) (?=\S)/;
 
 function tex(text: string): ReactNode {
+  // No-break spaces (French "clés :", "5 000") get a span too: the font draws them half an em
+  // wide, the PDF sets them like any other space (.rz-nbsp in globals.css).
+  return text.split(" ").flatMap((chunk, i) => [
+    i > 0 && (
+      <span key={`nbsp-${i}`} className="rz-nbsp">
+        {" "}
+      </span>
+    ),
+    <Fragment key={i}>{sentenceSpaced(chunk)}</Fragment>,
+  ]);
+}
+
+function sentenceSpaced(text: string): ReactNode {
   const parts = text.split(SENTENCE_SPACE);
   if (parts.length === 1) return text;
   // split() keeps the captured punctuation: [before, punct, after, punct, after, …]
@@ -132,14 +162,43 @@ function tex(text: string): ReactNode {
   return out;
 }
 
-function segments(parts: CvSegment[]): ReactNode {
+function segments(parts: CvSegment[], lang: CvLang): ReactNode {
   return parts.map((part, i) =>
     typeof part === "string" ? (
       <Fragment key={i}>{tex(part)}</Fragment>
     ) : (
-      <a key={i} href={part.href}>
+      <SheetLink key={i} href={part.href} lang={lang}>
         {part.text}
-      </a>
+      </SheetLink>
     ),
+  );
+}
+
+/** Letters that hang below the baseline: TeX's \underline then draws its rule under them. */
+const DESCENDER = /[gjpqy]/;
+
+/**
+ * A link on the sheet, underlined as in the PDF. Links to this site become paths and open in the
+ * same tab (the bare domain goes to the home page in the CV's language); mailto: is left alone;
+ * every other site opens in a new tab.
+ */
+function SheetLink({ href, lang, children }: { href: string; lang: CvLang; children: string }) {
+  const className = DESCENDER.test(children) ? "rz-deep" : undefined;
+  if (href === SITE || href.startsWith(`${SITE}/`)) {
+    return (
+      <a href={href.slice(SITE.length) || `/${lang}`} className={className}>
+        {children}
+      </a>
+    );
+  }
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      className={className}
+      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+    >
+      {children}
+    </a>
   );
 }

@@ -57,24 +57,35 @@ test("cv: EN | FR switches only the CV, in the URL, with lang on the sheet", asy
   await expect(sheet(page)).toHaveAttribute("lang", "fr");
 });
 
-test("cv: every link is clickable and points where the PDF does", async ({ page }) => {
-  await open(page, "/en/cv");
-  const hrefs = await sheet(page)
-    .locator("a")
-    .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(hrefs).toEqual(
-    expect.arrayContaining([
-      "mailto:rayenzalila@gmail.com",
-      "https://rayenzalila.vercel.app",
-      "https://www.linkedin.com/in/rayen-zalila/",
-      "https://github.com/rayenzalila",
-      "https://freeness.tn",
-    ]),
-  );
-  await expect(sheet(page).getByRole("link", { name: "Developer Portfolio" })).toHaveAttribute(
-    "href",
-    "https://rayenzalila.vercel.app",
-  );
+test("cv: every link is clickable and points where the PDF does", async ({ page, request }) => {
+  for (const lang of ["en", "fr"]) {
+    await open(page, `/en/cv?lang=${lang}`);
+    const links = await sheet(page)
+      .locator("a")
+      .evaluateAll((as) =>
+        as.map((a) => [
+          a.getAttribute("href"),
+          a.getAttribute("target"),
+          getComputedStyle(a).textDecorationLine,
+        ]),
+      );
+    expect(links).toEqual(
+      [
+        ["mailto:rayenzalila@gmail.com", null],
+        [`/${lang}`, null],
+        ["https://www.linkedin.com/in/rayen-zalila/", "_blank"],
+        ["https://github.com/rayenzalila", "_blank"],
+        ["https://freeness.tn", "_blank"],
+        [`/${lang}/work/unilane`, null],
+        [`/${lang}`, null],
+        [`/${lang}/work/vitanova`, null],
+        [`/${lang}/work/bi-pipeline`, null],
+      ].map((link) => [...link, "underline"]),
+    );
+    for (const [href] of links) {
+      if (href!.startsWith("/")) expect((await request.get(href!)).status(), href!).toBe(200);
+    }
+  }
 });
 
 test("cv: both PDFs are served, and the hero menu and contact row link to them and to /cv", async ({
